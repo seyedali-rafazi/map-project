@@ -1,13 +1,17 @@
 import { useState } from 'react'
+import { Provider } from 'react-redux'
+import { store } from './store'
+import { useAppDispatch, useAppSelector } from './store/hooks'
+import { setMapTheme } from './store/settingsSlice'
 import Map, { type OsmLayersState } from './components/Map'
 import Sidebar, { type SidebarPanelId } from './components/Sidebar'
 import { MapLayersProvider } from './context/MapLayersContext'
-import type { ThemeId } from './style/mapStyle'
 
 const MARTIN_SERVER_URL = 'http://localhost:3000'
 
-export default function App() {
-  const [theme, setTheme] = useState<ThemeId>('osm')
+function AppContent() {
+  const dispatch = useAppDispatch()
+  const theme = useAppSelector((state) => state.settings.mapTheme)
   const [activePanel, setActivePanel] = useState<SidebarPanelId>(null)
 
   const [layersState, setLayersState] = useState<OsmLayersState>({
@@ -25,14 +29,12 @@ export default function App() {
         <Sidebar
           activePanel={activePanel}
           onPanelChange={setActivePanel}
-          theme={theme}
-          setTheme={setTheme}
         />
 
         <main className="map-view-area">
           <Map
             theme={theme}
-            onThemeChange={setTheme}
+            onThemeChange={(nextTheme) => dispatch(setMapTheme(nextTheme))}
             serverUrl={MARTIN_SERVER_URL}
             layersState={layersState}
             setLayersState={setLayersState}
@@ -40,5 +42,13 @@ export default function App() {
         </main>
       </div>
     </MapLayersProvider>
+  )
+}
+
+export default function App() {
+  return (
+    <Provider store={store}>
+      <AppContent />
+    </Provider>
   )
 }

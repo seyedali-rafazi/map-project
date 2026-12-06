@@ -1,4 +1,8 @@
-import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+import type {
+  DataDrivenPropertyValueSpecification,
+  GeoJSONSource,
+  Map as MapLibreMap,
+} from 'maplibre-gl'
 import type { FeatureCollection, Point } from 'geojson'
 import type {
   AircraftEntity,
@@ -31,6 +35,8 @@ const SOURCE_IDS = {
   maritimeTowers: 'ase-src-maritimeTowers',
 } as const
 
+import type { LayerDisplaySettings } from '../store/settingsSlice'
+
 export interface SyncLayersInput {
   aircrafts: AircraftEntity[]
   airports: AirportEntity[]
@@ -38,8 +44,30 @@ export interface SyncLayersInput {
   maritimeTowers: MaritimeTowerEntity[]
   categoryEnabled: Record<LayerCategory, boolean>
   categoryLabels: Record<LayerCategory, boolean>
+  layerSettings: Record<LayerCategory, LayerDisplaySettings>
   isItemVisible: (category: LayerCategory, id: string) => boolean
   theme: ThemeId
+}
+
+/**
+ * Registered sprites are 128x128 with pixelRatio: 2 -> 64px base CSS size at icon-size 1.0.
+ * Convert desired pixel size (e.g. 32px) to MapLibre zoom-interpolated icon-size expression.
+ */
+function buildIconSizeExpression(
+  iconSizePx: number
+): DataDrivenPropertyValueSpecification<number> {
+  const baseScale = Math.max(0.15, iconSizePx / 64)
+  return [
+    'interpolate',
+    ['linear'],
+    ['zoom'],
+    2,
+    Number((baseScale * 0.72).toFixed(3)),
+    5,
+    Number(baseScale.toFixed(3)),
+    10,
+    Number((baseScale * 1.32).toFixed(3)),
+  ] as DataDrivenPropertyValueSpecification<number>
 }
 
 function getLabelColors(theme: ThemeId) {
@@ -373,7 +401,7 @@ async function runSyncEntitiesOnMap(
     })
   }
 
-  // Apply visibility & theme label colors
+  // Apply visibility, dynamic icon size from Redux, & theme label colors
   const setVisibility = (layerId: string, visible: boolean) => {
     if (map.getLayer(layerId)) {
       map.setLayoutProperty(layerId, 'visibility', visible ? 'visible' : 'none')
@@ -388,10 +416,22 @@ async function runSyncEntitiesOnMap(
   ]
   for (const cat of categories) {
     const enabled = input.categoryEnabled[cat]
-    const showLabels = enabled && input.categoryLabels[cat]
-    setVisibility(`ase-${cat}-icon`, enabled)
-    setVisibility(`ase-${cat}-label`, showLabels)
+    const settings = input.layerSettings[cat]
+    const showLabels = enabled && (settings?.showLabels ?? input.categoryLabels[cat])
+    const iconLayer = `ase-${cat}-icon`
     const labelLayer = `ase-${cat}-label`
+
+    setVisibility(iconLayer, enabled)
+    setVisibility(labelLayer, showLabels)
+
+    if (map.getLayer(iconLayer) && settings?.iconSize) {
+      map.setLayoutProperty(
+        iconLayer,
+        'icon-size',
+        buildIconSizeExpression(settings.iconSize)
+      )
+    }
+
     if (map.getLayer(labelLayer)) {
       map.setPaintProperty(labelLayer, 'text-color', labelColors.textColor)
       map.setPaintProperty(labelLayer, 'text-halo-color', labelColors.haloColor)

@@ -11,6 +11,7 @@ import {
   toast,
 } from '../map-tools'
 import { useMapLayers } from '../context/MapLayersContext'
+import { useAppSelector } from '../store/hooks'
 import {
   INTERACTIVE_LAYER_IDS,
   getCategoryFromLayerId,
@@ -52,6 +53,8 @@ export default function Map({
   const [mapInstance, setMapInstance] = useState<maplibregl.Map | null>(null)
   const [activeTool, setActiveTool] = useState<string | null>(null)
 
+  const layerSettings = useAppSelector((state) => state.settings.layers)
+
   const {
     aircrafts,
     airports,
@@ -76,6 +79,7 @@ export default function Map({
     maritimeTowers,
     categoryEnabled,
     categoryLabels,
+    layerSettings,
     isItemVisible,
     theme,
   })
@@ -86,6 +90,7 @@ export default function Map({
     maritimeTowers,
     categoryEnabled,
     categoryLabels,
+    layerSettings,
     isItemVisible,
     theme,
   }
@@ -216,6 +221,7 @@ export default function Map({
       maritimeTowers,
       categoryEnabled,
       categoryLabels,
+      layerSettings,
       isItemVisible,
       theme,
     })
@@ -227,6 +233,7 @@ export default function Map({
     maritimeTowers,
     categoryEnabled,
     categoryLabels,
+    layerSettings,
     itemVisibility,
     isItemVisible,
     theme,

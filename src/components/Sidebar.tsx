@@ -1,16 +1,7 @@
-import {
-  Home,
-  Settings,
-  Globe2,
-  CheckCircle2,
-  ShieldCheck,
-  Eye,
-  X,
-  Layers,
-} from 'lucide-react'
-import { THEMES, type ThemeId } from '../style/mapStyle'
+import { Home, Settings, X, Layers } from 'lucide-react'
 import { useMapLayers } from '../context/MapLayersContext'
 import LayersPanel from './LayersPanel'
+import SettingsPanel from './SettingsPanel'
 
 export type SidebarPanelId = 'layers' | 'settings' | null
 
@@ -22,15 +13,11 @@ const PANEL_TITLES: Record<Exclude<SidebarPanelId, null>, string> = {
 export interface SidebarProps {
   activePanel: SidebarPanelId
   onPanelChange: (panel: SidebarPanelId) => void
-  theme: ThemeId
-  setTheme: (theme: ThemeId) => void
 }
 
 export default function Sidebar({
   activePanel = null,
   onPanelChange,
-  theme,
-  setTheme,
 }: SidebarProps) {
   const isDrawerOpen = Boolean(activePanel)
   const { categoryEnabled } = useMapLayers()
@@ -107,60 +94,7 @@ export default function Sidebar({
             </div>
 
             {activePanel === 'layers' && <LayersPanel />}
-
-            {activePanel === 'settings' && (
-              <div className="drawer-body">
-                <div className="drawer-settings-card">
-                  <div className="brand-badge">
-                    <Globe2 className="brand-icon" size={20} />
-                    <div>
-                      <div className="brand-title">MapStack Offline</div>
-                      <span className="brand-sub">React + MapLibre + Martin (OSM)</span>
-                    </div>
-                  </div>
-                  <div className="status-pill status-online">
-                    <ShieldCheck size={14} />
-                    <span className="status-text">100% Offline (Zero Foreign Requests)</span>
-                  </div>
-                </div>
-
-                <div className="drawer-section-label">MAP STYLE THEME</div>
-
-                <div className="drawer-list">
-                  {(Object.keys(THEMES) as ThemeId[]).map((key) => {
-                    const t = THEMES[key]
-                    const isSelected = theme === t.id
-                    return (
-                      <div
-                        key={t.id}
-                        className={`drawer-list-row ${isSelected ? 'is-selected' : ''}`}
-                        onClick={() => setTheme(t.id)}
-                      >
-                        <div className="drawer-row-text">
-                          <div className="drawer-row-title-wrap">
-                            <span
-                              className="theme-swatch-dot"
-                              style={{
-                                background: `linear-gradient(135deg, ${t.ocean} 0%, ${t.earth} 55%, ${t.roads} 100%)`,
-                              }}
-                            />
-                            <span className="drawer-row-title">{t.name}</span>
-                          </div>
-                          <span className="drawer-row-sub">{t.desc}</span>
-                        </div>
-                        <span className={`row-eye-btn ${isSelected ? 'is-visible' : ''}`}>
-                          {isSelected ? <CheckCircle2 size={17} /> : <Eye size={17} />}
-                        </span>
-                      </div>
-                    )
-                  })}
-                </div>
-
-                <div className="drawer-footer">
-                  Air-gapped Ready • OpenStreetMap PMTiles + PostGIS
-                </div>
-              </div>
-            )}
+            {activePanel === 'settings' && <SettingsPanel />}
           </div>
         )}
       </div>

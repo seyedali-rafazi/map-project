@@ -1387,3 +1387,168 @@ body, html {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Settings Accordions (asemanha-main / MUI dark accordion style) */
+.ase-settings-scroll {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ase-settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ase-accordion-card {
+  background: #1d1f20;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.ase-accordion-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+
+.ase-accordion-header:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ase-accordion-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ase-accordion-icon {
+  color: #1976d2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ase-accordion-title {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ase-accordion-chevron {
+  color: rgba(255, 255, 255, 0.7);
+  display: inline-flex;
+  align-items: center;
+}
+
+.ase-accordion-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 6px 14px 16px;
+}
+
+.ase-slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ase-slider-label {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.ase-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.ase-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1976d2;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ase-range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px rgba(25, 118, 210, 0.22);
+}
+
+.ase-range-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1976d2;
+  border: none;
+  cursor: pointer;
+}
+
+.ase-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ase-pill-switch {
+  position: relative;
+  width: 34px;
+  height: 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.26);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ase-pill-switch.is-on {
+  background: rgba(25, 118, 210, 0.5);
+}
+
+.ase-pill-switch-thumb {
+  position: absolute;
+  top: -3px;
+  left: -1px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ase-pill-switch.is-on .ase-pill-switch-thumb {
+  transform: translateX(16px);
+  background: #1976d2;
+}
+
+.ase-toggle-label {
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.92);
+}

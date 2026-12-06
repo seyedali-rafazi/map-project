@@ -13,6 +13,8 @@ import {
   MOCK_MARITIME_TOWERS,
   MOCK_SHIPS,
 } from '../mock'
+import { useAppDispatch, useAppSelector } from '../store/hooks'
+import { toggleLayerLabels as toggleLayerLabelsAction } from '../store/settingsSlice'
 import type {
   AircraftEntity,
   AirportEntity,
@@ -54,6 +56,9 @@ interface MapLayersContextValue {
 const MapLayersContext = createContext<MapLayersContextValue | null>(null)
 
 export function MapLayersProvider({ children }: { children: ReactNode }) {
+  const dispatch = useAppDispatch()
+  const reduxLayersSettings = useAppSelector((state) => state.settings.layers)
+
   const [aircrafts] = useState<AircraftEntity[]>(MOCK_AIRCRAFTS)
   const [airports] = useState<AirportEntity[]>(MOCK_AIRPORTS)
   const [ships] = useState<ShipEntity[]>(MOCK_SHIPS)
@@ -89,14 +94,15 @@ export function MapLayersProvider({ children }: { children: ReactNode }) {
     maritimeTowers: true,
   })
 
-  const [categoryLabels, setCategoryLabels] = useState<
-    Record<LayerCategory, boolean>
-  >({
-    aircrafts: true,
-    airports: true,
-    ships: false,
-    maritimeTowers: false,
-  })
+  const categoryLabels = useMemo<Record<LayerCategory, boolean>>(
+    () => ({
+      aircrafts: reduxLayersSettings.aircrafts.showLabels,
+      airports: reduxLayersSettings.airports.showLabels,
+      ships: reduxLayersSettings.ships.showLabels,
+      maritimeTowers: reduxLayersSettings.maritimeTowers.showLabels,
+    }),
+    [reduxLayersSettings]
+  )
 
   const [categoryDefaultVisible, setCategoryDefaultVisible] = useState<
     Record<LayerCategory, boolean>
@@ -136,12 +142,12 @@ export function MapLayersProvider({ children }: { children: ReactNode }) {
     }))
   }, [])
 
-  const toggleCategoryLabels = useCallback((category: LayerCategory) => {
-    setCategoryLabels((prev) => ({
-      ...prev,
-      [category]: !prev[category],
-    }))
-  }, [])
+  const toggleCategoryLabels = useCallback(
+    (category: LayerCategory) => {
+      dispatch(toggleLayerLabelsAction(category))
+    },
+    [dispatch]
+  )
 
   const toggleItemVisibility = useCallback(
     (category: LayerCategory, id: string) => {
