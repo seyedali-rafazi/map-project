@@ -1,0 +1,1208 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "dataset": "airports",
+    "title": "Global & Regional Airports",
+    "source": "mock",
+    "updatedAt": "2026-12-06T11:30:00Z"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [51.1522, 35.4161] },
+      "properties": {
+        "id": "APT-001",
+        "icao": "OIIE",
+        "iata": "IKA",
+        "name": "Imam Khomeini International Airport",
+        "city": "Tehran",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "international",
+        "elevationFt": 3305,
+        "runways": 2,
+        "longestRunwayM": 4249,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [51.3134, 35.6892] },
+      "properties": {
+        "id": "APT-002",
+        "icao": "OIII",
+        "iata": "THR",
+        "name": "Mehrabad International Airport",
+        "city": "Tehran",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "domestic",
+        "elevationFt": 3962,
+        "runways": 2,
+        "longestRunwayM": 4038,
+        "terminals": 6,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [59.6409, 36.2352] },
+      "properties": {
+        "id": "APT-003",
+        "icao": "OIMM",
+        "iata": "MHD",
+        "name": "Mashhad Shahid Hashemi Nejad Airport",
+        "city": "Mashhad",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "international",
+        "elevationFt": 3263,
+        "runways": 2,
+        "longestRunwayM": 3920,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [52.5898, 29.5392] },
+      "properties": {
+        "id": "APT-004",
+        "icao": "OISS",
+        "iata": "SYZ",
+        "name": "Shiraz Shahid Dastghaib International Airport",
+        "city": "Shiraz",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "international",
+        "elevationFt": 4920,
+        "runways": 2,
+        "longestRunwayM": 4334,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [51.8613, 32.7508] },
+      "properties": {
+        "id": "APT-005",
+        "icao": "OIFM",
+        "iata": "IFN",
+        "name": "Isfahan Shahid Beheshti International Airport",
+        "city": "Isfahan",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "international",
+        "elevationFt": 5059,
+        "runways": 2,
+        "longestRunwayM": 4397,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [46.2350, 38.1339] },
+      "properties": {
+        "id": "APT-006",
+        "icao": "OITT",
+        "iata": "TBZ",
+        "name": "Tabriz Shahid Madani International Airport",
+        "city": "Tabriz",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "international",
+        "elevationFt": 4459,
+        "runways": 2,
+        "longestRunwayM": 3600,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [56.3778, 27.2183] },
+      "properties": {
+        "id": "APT-007",
+        "icao": "OIKB",
+        "iata": "BND",
+        "name": "Bandar Abbas International Airport",
+        "city": "Bandar Abbas",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "international",
+        "elevationFt": 22,
+        "runways": 2,
+        "longestRunwayM": 3660,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [53.9802, 26.5262] },
+      "properties": {
+        "id": "APT-008",
+        "icao": "OIBK",
+        "iata": "KIH",
+        "name": "Kish Island International Airport",
+        "city": "Kish Island",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "international",
+        "elevationFt": 101,
+        "runways": 2,
+        "longestRunwayM": 3659,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [55.9022, 26.7547] },
+      "properties": {
+        "id": "APT-009",
+        "icao": "OIKQ",
+        "iata": "GSM",
+        "name": "Qeshm International Airport",
+        "city": "Qeshm Island",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "international",
+        "elevationFt": 46,
+        "runways": 1,
+        "longestRunwayM": 3845,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [48.7620, 31.3374] },
+      "properties": {
+        "id": "APT-010",
+        "icao": "OIAW",
+        "iata": "AWZ",
+        "name": "Ahvaz International Airport",
+        "city": "Ahvaz",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "international",
+        "elevationFt": 66,
+        "runways": 1,
+        "longestRunwayM": 3398,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [56.9511, 30.2744] },
+      "properties": {
+        "id": "APT-011",
+        "icao": "OIKK",
+        "iata": "KER",
+        "name": "Kerman Airport",
+        "city": "Kerman",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "domestic",
+        "elevationFt": 5741,
+        "runways": 2,
+        "longestRunwayM": 3845,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [60.9062, 29.4757] },
+      "properties": {
+        "id": "APT-012",
+        "icao": "OIZH",
+        "iata": "ZAH",
+        "name": "Zahedan International Airport",
+        "city": "Zahedan",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "international",
+        "elevationFt": 4564,
+        "runways": 2,
+        "longestRunwayM": 4265,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [60.3821, 25.4433] },
+      "properties": {
+        "id": "APT-013",
+        "icao": "OIZC",
+        "iata": "ZBR",
+        "name": "Chabahar Konarak Airport",
+        "city": "Chabahar",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "regional",
+        "elevationFt": 43,
+        "runways": 2,
+        "longestRunwayM": 3875,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [49.6058, 37.3253] },
+      "properties": {
+        "id": "APT-014",
+        "icao": "OIGG",
+        "iata": "RAS",
+        "name": "Rasht Sardar Jangal Airport",
+        "city": "Rasht",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "domestic",
+        "elevationFt": -40,
+        "runways": 1,
+        "longestRunwayM": 2917,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [53.1936, 36.6358] },
+      "properties": {
+        "id": "APT-015",
+        "icao": "OINZ",
+        "iata": "SRY",
+        "name": "Sari Dasht-e Naz Airport",
+        "city": "Sari",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "domestic",
+        "elevationFt": 35,
+        "runways": 1,
+        "longestRunwayM": 2650,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [54.2765, 31.9049] },
+      "properties": {
+        "id": "APT-016",
+        "icao": "OIYY",
+        "iata": "AZD",
+        "name": "Yazd Shahid Sadooghi Airport",
+        "city": "Yazd",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "domestic",
+        "elevationFt": 4054,
+        "runways": 1,
+        "longestRunwayM": 4098,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [50.8346, 28.9448] },
+      "properties": {
+        "id": "APT-017",
+        "icao": "OIBB",
+        "iata": "BUZ",
+        "name": "Bushehr Airport",
+        "city": "Bushehr",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "regional",
+        "elevationFt": 68,
+        "runways": 2,
+        "longestRunwayM": 4470,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [47.1581, 34.3458] },
+      "properties": {
+        "id": "APT-018",
+        "icao": "OICC",
+        "iata": "KSH",
+        "name": "Kermanshah Shahid Ashrafi Esfahani Airport",
+        "city": "Kermanshah",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "domestic",
+        "elevationFt": 4339,
+        "runways": 1,
+        "longestRunwayM": 3419,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [52.7377, 27.3796] },
+      "properties": {
+        "id": "APT-019",
+        "icao": "OIBP",
+        "iata": "PGU",
+        "name": "Persian Gulf Airport (Asaluyeh)",
+        "city": "Asaluyeh",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "regional",
+        "elevationFt": 27,
+        "runways": 1,
+        "longestRunwayM": 4000,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [55.3644, 25.2528] },
+      "properties": {
+        "id": "APT-020",
+        "icao": "OMDB",
+        "iata": "DXB",
+        "name": "Dubai International Airport",
+        "city": "Dubai",
+        "country": "UAE",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 62,
+        "runways": 2,
+        "longestRunwayM": 4447,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [54.6511, 24.4330] },
+      "properties": {
+        "id": "APT-021",
+        "icao": "OMAA",
+        "iata": "AUH",
+        "name": "Zayed International Airport",
+        "city": "Abu Dhabi",
+        "country": "UAE",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 88,
+        "runways": 2,
+        "longestRunwayM": 4100,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [51.6081, 25.2731] },
+      "properties": {
+        "id": "APT-022",
+        "icao": "OTHH",
+        "iata": "DOH",
+        "name": "Hamad International Airport",
+        "city": "Doha",
+        "country": "Qatar",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 13,
+        "runways": 2,
+        "longestRunwayM": 4850,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [58.2844, 23.5933] },
+      "properties": {
+        "id": "APT-023",
+        "icao": "OOMS",
+        "iata": "MCT",
+        "name": "Muscat International Airport",
+        "city": "Muscat",
+        "country": "Oman",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 48,
+        "runways": 2,
+        "longestRunwayM": 4000,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [47.9689, 29.2266] },
+      "properties": {
+        "id": "APT-024",
+        "icao": "OKKK",
+        "iata": "KWI",
+        "name": "Kuwait International Airport",
+        "city": "Kuwait City",
+        "country": "Kuwait",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 206,
+        "runways": 2,
+        "longestRunwayM": 3500,
+        "terminals": 5,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [50.6336, 26.2708] },
+      "properties": {
+        "id": "APT-025",
+        "icao": "OBBI",
+        "iata": "BAH",
+        "name": "Bahrain International Airport",
+        "city": "Manama",
+        "country": "Bahrain",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 6,
+        "runways": 2,
+        "longestRunwayM": 3964,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [44.2346, 33.2625] },
+      "properties": {
+        "id": "APT-026",
+        "icao": "ORBI",
+        "iata": "BGW",
+        "name": "Baghdad International Airport",
+        "city": "Baghdad",
+        "country": "Iraq",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 114,
+        "runways": 2,
+        "longestRunwayM": 4000,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [46.6988, 24.9576] },
+      "properties": {
+        "id": "APT-027",
+        "icao": "OERK",
+        "iata": "RUH",
+        "name": "King Khalid International Airport",
+        "city": "Riyadh",
+        "country": "Saudi Arabia",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 2049,
+        "runways": 2,
+        "longestRunwayM": 4205,
+        "terminals": 5,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [39.1565, 21.6796] },
+      "properties": {
+        "id": "APT-028",
+        "icao": "OEJN",
+        "iata": "JED",
+        "name": "King Abdulaziz International Airport",
+        "city": "Jeddah",
+        "country": "Saudi Arabia",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 48,
+        "runways": 3,
+        "longestRunwayM": 4000,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [35.9932, 31.7226] },
+      "properties": {
+        "id": "APT-029",
+        "icao": "OJAI",
+        "iata": "AMM",
+        "name": "Queen Alia International Airport",
+        "city": "Amman",
+        "country": "Jordan",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 2395,
+        "runways": 2,
+        "longestRunwayM": 3660,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [31.4056, 30.1219] },
+      "properties": {
+        "id": "APT-030",
+        "icao": "HECA",
+        "iata": "CAI",
+        "name": "Cairo International Airport",
+        "city": "Cairo",
+        "country": "Egypt",
+        "region": "Africa",
+        "type": "international",
+        "elevationFt": 382,
+        "runways": 3,
+        "longestRunwayM": 4000,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [28.7519, 41.2753] },
+      "properties": {
+        "id": "APT-031",
+        "icao": "LTFM",
+        "iata": "IST",
+        "name": "Istanbul Airport",
+        "city": "Istanbul",
+        "country": "Turkey",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 325,
+        "runways": 5,
+        "longestRunwayM": 4100,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [50.0467, 40.4675] },
+      "properties": {
+        "id": "APT-032",
+        "icao": "UBBB",
+        "iata": "GYD",
+        "name": "Heydar Aliyev International Airport",
+        "city": "Baku",
+        "country": "Azerbaijan",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 10,
+        "runways": 2,
+        "longestRunwayM": 4000,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [44.9547, 41.6692] },
+      "properties": {
+        "id": "APT-033",
+        "icao": "UGTB",
+        "iata": "TBS",
+        "name": "Tbilisi International Airport",
+        "city": "Tbilisi",
+        "country": "Georgia",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 1624,
+        "runways": 2,
+        "longestRunwayM": 3000,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [44.3959, 40.1473] },
+      "properties": {
+        "id": "APT-034",
+        "icao": "UDYZ",
+        "iata": "EVN",
+        "name": "Zvartnots International Airport",
+        "city": "Yerevan",
+        "country": "Armenia",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 2838,
+        "runways": 1,
+        "longestRunwayM": 3850,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [69.2812, 41.2579] },
+      "properties": {
+        "id": "APT-035",
+        "icao": "UTTT",
+        "iata": "TAS",
+        "name": "Islam Karimov Tashkent International Airport",
+        "city": "Tashkent",
+        "country": "Uzbekistan",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 1417,
+        "runways": 2,
+        "longestRunwayM": 4000,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-0.4543, 51.4700] },
+      "properties": {
+        "id": "APT-036",
+        "icao": "EGLL",
+        "iata": "LHR",
+        "name": "London Heathrow Airport",
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 83,
+        "runways": 2,
+        "longestRunwayM": 3902,
+        "terminals": 4,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [2.5479, 49.0097] },
+      "properties": {
+        "id": "APT-037",
+        "icao": "LFPG",
+        "iata": "CDG",
+        "name": "Paris Charles de Gaulle Airport",
+        "city": "Paris",
+        "country": "France",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 392,
+        "runways": 4,
+        "longestRunwayM": 4215,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [8.5622, 50.0379] },
+      "properties": {
+        "id": "APT-038",
+        "icao": "EDDF",
+        "iata": "FRA",
+        "name": "Frankfurt am Main Airport",
+        "city": "Frankfurt",
+        "country": "Germany",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 364,
+        "runways": 4,
+        "longestRunwayM": 4000,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [4.7683, 52.3105] },
+      "properties": {
+        "id": "APT-039",
+        "icao": "EHAM",
+        "iata": "AMS",
+        "name": "Amsterdam Airport Schiphol",
+        "city": "Amsterdam",
+        "country": "Netherlands",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": -11,
+        "runways": 6,
+        "longestRunwayM": 3800,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-3.5676, 40.4983] },
+      "properties": {
+        "id": "APT-040",
+        "icao": "LEMD",
+        "iata": "MAD",
+        "name": "Adolfo Suarez Madrid-Barajas Airport",
+        "city": "Madrid",
+        "country": "Spain",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 2000,
+        "runways": 4,
+        "longestRunwayM": 4349,
+        "terminals": 4,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [12.2389, 41.8003] },
+      "properties": {
+        "id": "APT-041",
+        "icao": "LIRF",
+        "iata": "FCO",
+        "name": "Leonardo da Vinci-Fiumicino Airport",
+        "city": "Rome",
+        "country": "Italy",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 15,
+        "runways": 3,
+        "longestRunwayM": 3900,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [8.5555, 47.4582] },
+      "properties": {
+        "id": "APT-042",
+        "icao": "LSZH",
+        "iata": "ZRH",
+        "name": "Zurich Airport",
+        "city": "Zurich",
+        "country": "Switzerland",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 1416,
+        "runways": 3,
+        "longestRunwayM": 3700,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [16.5697, 48.1103] },
+      "properties": {
+        "id": "APT-043",
+        "icao": "LOWW",
+        "iata": "VIE",
+        "name": "Vienna International Airport",
+        "city": "Vienna",
+        "country": "Austria",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 600,
+        "runways": 2,
+        "longestRunwayM": 3600,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [23.9445, 37.9364] },
+      "properties": {
+        "id": "APT-044",
+        "icao": "LGAV",
+        "iata": "ATH",
+        "name": "Athens International Airport",
+        "city": "Athens",
+        "country": "Greece",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 308,
+        "runways": 2,
+        "longestRunwayM": 4000,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [37.4146, 55.9726] },
+      "properties": {
+        "id": "APT-045",
+        "icao": "UUEE",
+        "iata": "SVO",
+        "name": "Sheremetyevo International Airport",
+        "city": "Moscow",
+        "country": "Russia",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 622,
+        "runways": 3,
+        "longestRunwayM": 3700,
+        "terminals": 5,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [77.1000, 28.5562] },
+      "properties": {
+        "id": "APT-046",
+        "icao": "VIDP",
+        "iata": "DEL",
+        "name": "Indira Gandhi International Airport",
+        "city": "New Delhi",
+        "country": "India",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 777,
+        "runways": 4,
+        "longestRunwayM": 4430,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [72.8679, 19.0896] },
+      "properties": {
+        "id": "APT-047",
+        "icao": "VABB",
+        "iata": "BOM",
+        "name": "Chhatrapati Shivaji Maharaj International Airport",
+        "city": "Mumbai",
+        "country": "India",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 39,
+        "runways": 2,
+        "longestRunwayM": 3445,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [103.9915, 1.3644] },
+      "properties": {
+        "id": "APT-048",
+        "icao": "WSSS",
+        "iata": "SIN",
+        "name": "Singapore Changi Airport",
+        "city": "Singapore",
+        "country": "Singapore",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 22,
+        "runways": 3,
+        "longestRunwayM": 4000,
+        "terminals": 4,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [100.7501, 13.6900] },
+      "properties": {
+        "id": "APT-049",
+        "icao": "VTBS",
+        "iata": "BKK",
+        "name": "Suvarnabhumi Airport",
+        "city": "Bangkok",
+        "country": "Thailand",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 5,
+        "runways": 3,
+        "longestRunwayM": 4000,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [113.9185, 22.3080] },
+      "properties": {
+        "id": "APT-050",
+        "icao": "VHHH",
+        "iata": "HKG",
+        "name": "Hong Kong International Airport",
+        "city": "Hong Kong",
+        "country": "China",
+        "region": "Asia-Pacific",
+        "type": "cargo_hub",
+        "elevationFt": 28,
+        "runways": 3,
+        "longestRunwayM": 3800,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [121.8083, 31.1443] },
+      "properties": {
+        "id": "APT-051",
+        "icao": "ZSPD",
+        "iata": "PVG",
+        "name": "Shanghai Pudong International Airport",
+        "city": "Shanghai",
+        "country": "China",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 13,
+        "runways": 5,
+        "longestRunwayM": 4000,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [116.5975, 40.0799] },
+      "properties": {
+        "id": "APT-052",
+        "icao": "ZBAA",
+        "iata": "PEK",
+        "name": "Beijing Capital International Airport",
+        "city": "Beijing",
+        "country": "China",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 116,
+        "runways": 3,
+        "longestRunwayM": 3800,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [126.4407, 37.4602] },
+      "properties": {
+        "id": "APT-053",
+        "icao": "RKSI",
+        "iata": "ICN",
+        "name": "Incheon International Airport",
+        "city": "Seoul",
+        "country": "South Korea",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 23,
+        "runways": 4,
+        "longestRunwayM": 4000,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [139.7798, 35.5494] },
+      "properties": {
+        "id": "APT-054",
+        "icao": "RJTT",
+        "iata": "HND",
+        "name": "Tokyo Haneda Airport",
+        "city": "Tokyo",
+        "country": "Japan",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 21,
+        "runways": 4,
+        "longestRunwayM": 3360,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [151.1753, -33.9399] },
+      "properties": {
+        "id": "APT-055",
+        "icao": "YSSY",
+        "iata": "SYD",
+        "name": "Sydney Kingsford Smith Airport",
+        "city": "Sydney",
+        "country": "Australia",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 21,
+        "runways": 3,
+        "longestRunwayM": 3962,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-73.7781, 40.6413] },
+      "properties": {
+        "id": "APT-056",
+        "icao": "KJFK",
+        "iata": "JFK",
+        "name": "John F. Kennedy International Airport",
+        "city": "New York",
+        "country": "United States",
+        "region": "Americas",
+        "type": "international",
+        "elevationFt": 13,
+        "runways": 4,
+        "longestRunwayM": 4423,
+        "terminals": 5,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-118.4085, 33.9416] },
+      "properties": {
+        "id": "APT-057",
+        "icao": "KLAX",
+        "iata": "LAX",
+        "name": "Los Angeles International Airport",
+        "city": "Los Angeles",
+        "country": "United States",
+        "region": "Americas",
+        "type": "international",
+        "elevationFt": 128,
+        "runways": 4,
+        "longestRunwayM": 3939,
+        "terminals": 9,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-87.9073, 41.9742] },
+      "properties": {
+        "id": "APT-058",
+        "icao": "KORD",
+        "iata": "ORD",
+        "name": "Chicago O'Hare International Airport",
+        "city": "Chicago",
+        "country": "United States",
+        "region": "Americas",
+        "type": "international",
+        "elevationFt": 680,
+        "runways": 8,
+        "longestRunwayM": 3962,
+        "terminals": 4,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-84.4277, 33.6407] },
+      "properties": {
+        "id": "APT-059",
+        "icao": "KATL",
+        "iata": "ATL",
+        "name": "Hartsfield-Jackson Atlanta International Airport",
+        "city": "Atlanta",
+        "country": "United States",
+        "region": "Americas",
+        "type": "international",
+        "elevationFt": 1026,
+        "runways": 5,
+        "longestRunwayM": 3776,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-79.6248, 43.6777] },
+      "properties": {
+        "id": "APT-060",
+        "icao": "CYYZ",
+        "iata": "YYZ",
+        "name": "Toronto Pearson International Airport",
+        "city": "Toronto",
+        "country": "Canada",
+        "region": "Americas",
+        "type": "international",
+        "elevationFt": 569,
+        "runways": 5,
+        "longestRunwayM": 3389,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-46.4731, -23.4356] },
+      "properties": {
+        "id": "APT-061",
+        "icao": "SBGR",
+        "iata": "GRU",
+        "name": "Sao Paulo Guarulhos International Airport",
+        "city": "Sao Paulo",
+        "country": "Brazil",
+        "region": "Americas",
+        "type": "international",
+        "elevationFt": 2461,
+        "runways": 2,
+        "longestRunwayM": 3700,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [38.7993, 8.9779] },
+      "properties": {
+        "id": "APT-062",
+        "icao": "HAAB",
+        "iata": "ADD",
+        "name": "Addis Ababa Bole International Airport",
+        "city": "Addis Ababa",
+        "country": "Ethiopia",
+        "region": "Africa",
+        "type": "international",
+        "elevationFt": 7656,
+        "runways": 2,
+        "longestRunwayM": 3800,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [28.2460, -26.1392] },
+      "properties": {
+        "id": "APT-063",
+        "icao": "FAOR",
+        "iata": "JNB",
+        "name": "O.R. Tambo International Airport",
+        "city": "Johannesburg",
+        "country": "South Africa",
+        "region": "Africa",
+        "type": "international",
+        "elevationFt": 5558,
+        "runways": 2,
+        "longestRunwayM": 4418,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    }
+  ]
+}

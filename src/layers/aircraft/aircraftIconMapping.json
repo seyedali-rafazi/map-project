@@ -1,0 +1,1530 @@
+{
+  "A10": {
+    "x": 4,
+    "y": 4,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A124": {
+    "x": 140,
+    "y": 4,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A19N": {
+    "x": 276,
+    "y": 4,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A20N": {
+    "x": 412,
+    "y": 4,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A21N": {
+    "x": 548,
+    "y": 4,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A225": {
+    "x": 684,
+    "y": 4,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A306": {
+    "x": 820,
+    "y": 4,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A310": {
+    "x": 956,
+    "y": 4,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A318": {
+    "x": 1092,
+    "y": 4,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A320": {
+    "x": 1228,
+    "y": 4,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A321": {
+    "x": 1364,
+    "y": 4,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A332": {
+    "x": 1500,
+    "y": 4,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A333": {
+    "x": 1636,
+    "y": 4,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A337": {
+    "x": 1772,
+    "y": 4,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A338": {
+    "x": 4,
+    "y": 140,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A339": {
+    "x": 140,
+    "y": 140,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A342": {
+    "x": 276,
+    "y": 140,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A343": {
+    "x": 412,
+    "y": 140,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A345": {
+    "x": 548,
+    "y": 140,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A346": {
+    "x": 684,
+    "y": 140,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A359": {
+    "x": 820,
+    "y": 140,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A35K": {
+    "x": 956,
+    "y": 140,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A388": {
+    "x": 1092,
+    "y": 140,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A3ST": {
+    "x": 1228,
+    "y": 140,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A4": {
+    "x": 1364,
+    "y": 140,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "A400": {
+    "x": 1500,
+    "y": 140,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "AJET": {
+    "x": 1636,
+    "y": 140,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "AN12": {
+    "x": 1772,
+    "y": 140,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "AN26": {
+    "x": 4,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "AS21": {
+    "x": 140,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "AS32": {
+    "x": 276,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "AS65": {
+    "x": 412,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "AT45": {
+    "x": 548,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "AT75": {
+    "x": 684,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "ATP": {
+    "x": 820,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B1_fast": {
+    "x": 956,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B1_slow": {
+    "x": 1092,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B190": {
+    "x": 1228,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B29": {
+    "x": 1364,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B350": {
+    "x": 1500,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B38M": {
+    "x": 1636,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B39M": {
+    "x": 1772,
+    "y": 276,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B52": {
+    "x": 4,
+    "y": 412,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B703": {
+    "x": 140,
+    "y": 412,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B712": {
+    "x": 276,
+    "y": 412,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B722": {
+    "x": 412,
+    "y": 412,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B733": {
+    "x": 548,
+    "y": 412,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B734": {
+    "x": 684,
+    "y": 412,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B735": {
+    "x": 820,
+    "y": 412,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B737": {
+    "x": 956,
+    "y": 412,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B738": {
+    "x": 1092,
+    "y": 412,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B739": {
+    "x": 1228,
+    "y": 412,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B742": {
+    "x": 1364,
+    "y": 412,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B744": {
+    "x": 1500,
+    "y": 412,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B748": {
+    "x": 1636,
+    "y": 412,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B74S": {
+    "x": 1772,
+    "y": 412,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B752": {
+    "x": 4,
+    "y": 548,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B753": {
+    "x": 140,
+    "y": 548,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B762": {
+    "x": 276,
+    "y": 548,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B763": {
+    "x": 412,
+    "y": 548,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B764": {
+    "x": 548,
+    "y": 548,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B772": {
+    "x": 684,
+    "y": 548,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B773": {
+    "x": 820,
+    "y": 548,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B779": {
+    "x": 956,
+    "y": 548,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B77L": {
+    "x": 1092,
+    "y": 548,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B77W": {
+    "x": 1228,
+    "y": 548,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B788": {
+    "x": 1364,
+    "y": 548,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B789": {
+    "x": 1500,
+    "y": 548,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "B78X": {
+    "x": 1636,
+    "y": 548,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "BALL": {
+    "x": 1772,
+    "y": 548,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "BCS1": {
+    "x": 4,
+    "y": 684,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "BCS3": {
+    "x": 140,
+    "y": 684,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "BLCF": {
+    "x": 276,
+    "y": 684,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "BN2P": {
+    "x": 412,
+    "y": 684,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "business_jet": {
+    "x": 548,
+    "y": 684,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "C130": {
+    "x": 684,
+    "y": 684,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "C160": {
+    "x": 820,
+    "y": 684,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "C17": {
+    "x": 956,
+    "y": 684,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "C172": {
+    "x": 1092,
+    "y": 684,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "C2": {
+    "x": 1228,
+    "y": 684,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "C208": {
+    "x": 1364,
+    "y": 684,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "C25B": {
+    "x": 1500,
+    "y": 684,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "C295": {
+    "x": 1636,
+    "y": 684,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "C5M": {
+    "x": 1772,
+    "y": 684,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "C750": {
+    "x": 4,
+    "y": 820,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "cargo": {
+    "x": 140,
+    "y": 820,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "CL2T": {
+    "x": 276,
+    "y": 820,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "CN35": {
+    "x": 412,
+    "y": 820,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "commercial_airliner": {
+    "x": 548,
+    "y": 820,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "CRJ2": {
+    "x": 684,
+    "y": 820,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "CRJ7": {
+    "x": 820,
+    "y": 820,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "CRJ9": {
+    "x": 956,
+    "y": 820,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "CRJX": {
+    "x": 1092,
+    "y": 820,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "CVN-65": {
+    "x": 1228,
+    "y": 820,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "D228": {
+    "x": 1364,
+    "y": 820,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "D328": {
+    "x": 1500,
+    "y": 820,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "DA42": {
+    "x": 1636,
+    "y": 820,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "DC10": {
+    "x": 1772,
+    "y": 820,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "DC3": {
+    "x": 4,
+    "y": 956,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "DC87": {
+    "x": 140,
+    "y": 956,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "DH8C": {
+    "x": 276,
+    "y": 956,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "DH8D": {
+    "x": 412,
+    "y": 956,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "DO27": {
+    "x": 548,
+    "y": 956,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "DO28": {
+    "x": 684,
+    "y": 956,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "E170": {
+    "x": 820,
+    "y": 956,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "E195": {
+    "x": 956,
+    "y": 956,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "E300": {
+    "x": 1092,
+    "y": 956,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "E35L": {
+    "x": 1228,
+    "y": 956,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "E390": {
+    "x": 1364,
+    "y": 956,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "E3CF": {
+    "x": 1500,
+    "y": 956,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "E3TF": {
+    "x": 1636,
+    "y": 956,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "E737": {
+    "x": 1772,
+    "y": 956,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "E8": {
+    "x": 4,
+    "y": 1092,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "EC20": {
+    "x": 140,
+    "y": 1092,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "EC35": {
+    "x": 276,
+    "y": 1092,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "EC45": {
+    "x": 412,
+    "y": 1092,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "EUFI": {
+    "x": 548,
+    "y": 1092,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "F15": {
+    "x": 684,
+    "y": 1092,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "F16": {
+    "x": 820,
+    "y": 1092,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "F18H": {
+    "x": 956,
+    "y": 1092,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "F18S": {
+    "x": 1092,
+    "y": 1092,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "F22": {
+    "x": 1228,
+    "y": 1092,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "F35": {
+    "x": 1364,
+    "y": 1092,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "F406": {
+    "x": 1500,
+    "y": 1092,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "F5": {
+    "x": 1636,
+    "y": 1092,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "F50": {
+    "x": 1772,
+    "y": 1092,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "FA7X": {
+    "x": 4,
+    "y": 1228,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "GAZL": {
+    "x": 140,
+    "y": 1228,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "GL5T": {
+    "x": 276,
+    "y": 1228,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "GLF6": {
+    "x": 412,
+    "y": 1228,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "GYRO": {
+    "x": 548,
+    "y": 1228,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "H47": {
+    "x": 684,
+    "y": 1228,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "H60": {
+    "x": 820,
+    "y": 1228,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "H64": {
+    "x": 956,
+    "y": 1228,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "HAWK": {
+    "x": 1092,
+    "y": 1228,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "helicopter": {
+    "x": 1228,
+    "y": 1228,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "HUNT": {
+    "x": 1364,
+    "y": 1228,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "IL62": {
+    "x": 1500,
+    "y": 1228,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "IL76": {
+    "x": 1636,
+    "y": 1228,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "J328": {
+    "x": 1772,
+    "y": 1228,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "K35E": {
+    "x": 4,
+    "y": 1364,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "KC2": {
+    "x": 140,
+    "y": 1364,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "KC46": {
+    "x": 276,
+    "y": 1364,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "L159": {
+    "x": 412,
+    "y": 1364,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "large_passenger": {
+    "x": 548,
+    "y": 1364,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "LJ35": {
+    "x": 684,
+    "y": 1364,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "LYNX": {
+    "x": 820,
+    "y": 1364,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "M326": {
+    "x": 956,
+    "y": 1364,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "MD11": {
+    "x": 1092,
+    "y": 1364,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "MI24": {
+    "x": 1228,
+    "y": 1364,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "military": {
+    "x": 1364,
+    "y": 1364,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "MIRA": {
+    "x": 1500,
+    "y": 1364,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "MRF1": {
+    "x": 1636,
+    "y": 1364,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "NH90": {
+    "x": 1772,
+    "y": 1364,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "P1": {
+    "x": 4,
+    "y": 1500,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "P180": {
+    "x": 140,
+    "y": 1500,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "P28A": {
+    "x": 276,
+    "y": 1500,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "P3": {
+    "x": 412,
+    "y": 1500,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "P8": {
+    "x": 548,
+    "y": 1500,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "PA46": {
+    "x": 684,
+    "y": 1500,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "PC12": {
+    "x": 820,
+    "y": 1500,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "PC6T": {
+    "x": 956,
+    "y": 1500,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "PC9": {
+    "x": 1092,
+    "y": 1500,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "Q4": {
+    "x": 1228,
+    "y": 1500,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "R135": {
+    "x": 1364,
+    "y": 1500,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "R44": {
+    "x": 1500,
+    "y": 1500,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "RFAL": {
+    "x": 1636,
+    "y": 1500,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "RJ85": {
+    "x": 1772,
+    "y": 1500,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "S61": {
+    "x": 4,
+    "y": 1636,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "SB39": {
+    "x": 140,
+    "y": 1636,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "SC7": {
+    "x": 276,
+    "y": 1636,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "SF25": {
+    "x": 412,
+    "y": 1636,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "SF34": {
+    "x": 548,
+    "y": 1636,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "SGUP": {
+    "x": 684,
+    "y": 1636,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "small_passenger": {
+    "x": 820,
+    "y": 1636,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "SR22": {
+    "x": 956,
+    "y": 1636,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "ST75": {
+    "x": 1092,
+    "y": 1636,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "SU95": {
+    "x": 1228,
+    "y": 1636,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "T204": {
+    "x": 1364,
+    "y": 1636,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "T38": {
+    "x": 1500,
+    "y": 1636,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "TIGR": {
+    "x": 1636,
+    "y": 1636,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "TOR_fast": {
+    "x": 1772,
+    "y": 1636,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "TOR_slow": {
+    "x": 4,
+    "y": 1772,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "turboprop": {
+    "x": 140,
+    "y": 1772,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "U2": {
+    "x": 276,
+    "y": 1772,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "UH1": {
+    "x": 412,
+    "y": 1772,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "Unidentified": {
+    "x": 548,
+    "y": 1772,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "unknown": {
+    "x": 684,
+    "y": 1772,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "V22_fast": {
+    "x": 820,
+    "y": 1772,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "V22_slow": {
+    "x": 956,
+    "y": 1772,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  },
+  "VF35": {
+    "x": 1092,
+    "y": 1772,
+    "width": 128,
+    "height": 128,
+    "anchorX": 64,
+    "anchorY": 64
+  }
+}

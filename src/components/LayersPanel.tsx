@@ -1,0 +1,371 @@
+import { useMemo, type ReactNode } from 'react'
+import {
+  Plane,
+  Building2,
+  Ship,
+  RadioTower,
+  Search,
+  Eye,
+  EyeOff,
+  Tag,
+} from 'lucide-react'
+import { useMapLayers } from '../context/MapLayersContext'
+import type {
+  AircraftEntity,
+  AirportEntity,
+  LayerCategory,
+  MapEntity,
+  MaritimeTowerEntity,
+  ShipEntity,
+} from '../types/entities'
+
+const CATEGORY_CONFIG: Record<
+  LayerCategory,
+  { label: string; shortLabel: string; icon: ReactNode; color: string }
+> = {
+  aircrafts: {
+    label: 'Aircrafts',
+    shortLabel: 'Aircrafts',
+    icon: <Plane size={15} />,
+    color: '#f2fa0a',
+  },
+  airports: {
+    label: 'Airports',
+    shortLabel: 'Airports',
+    icon: <Building2 size={15} />,
+    color: '#60a5fa',
+  },
+  ships: {
+    label: 'Ships',
+    shortLabel: 'Ships',
+    icon: <Ship size={15} />,
+    color: '#34d399',
+  },
+  maritimeTowers: {
+    label: 'Maritime Towers',
+    shortLabel: 'Towers',
+    icon: <RadioTower size={15} />,
+    color: '#a78bfa',
+  },
+}
+
+function getItemLabel(category: LayerCategory, item: MapEntity) {
+  if (category === 'aircrafts') {
+    const a = item as AircraftEntity
+    return {
+      primary: a.callsign,
+      secondary: `${a.airline} · ${a.aircraftType} · ${a.origin}→${a.destination}`,
+    }
+  }
+  if (category === 'airports') {
+    const a = item as AirportEntity
+    const codes = [a.iata, a.icao].filter(Boolean).join(' / ')
+    const location = [a.city, a.country].filter(Boolean).join(', ')
+    return {
+      primary: a.name,
+      secondary: [codes, location].filter(Boolean).join(' · '),
+    }
+  }
+  if (category === 'ships') {
+    const s = item as ShipEntity
+    return {
+      primary: s.name,
+      secondary: `${s.vesselType} · ${s.originPort}→${s.destinationPort} · ${s.speedKnots} kn`,
+    }
+  }
+  const t = item as MaritimeTowerEntity
+  return {
+    primary: t.name,
+    secondary: `${t.code} · ${t.waterBody} · ${t.radarRangeNm} NM`,
+  }
+}
+
+function matchesSearch(
+  category: LayerCategory,
+  item: MapEntity,
+  query: string
+): boolean {
+  const q = query.toLowerCase().trim()
+  if (!q) return true
+  const { primary, secondary } = getItemLabel(category, item)
+  if (
+    primary.toLowerCase().includes(q) ||
+    secondary.toLowerCase().includes(q) ||
+    item.id.toLowerCase().includes(q)
+  ) {
+    return true
+  }
+  return JSON.stringify(item).toLowerCase().includes(q)
+}
+
+export default function LayersPanel() {
+  const {
+    activeCategory,
+    setActiveCategory,
+    categoryEnabled,
+    toggleCategory,
+    categoryLabels,
+    toggleCategoryLabels,
+    isItemVisible,
+    toggleItemVisibility,
+    setCategoryItemsVisibility,
+    searchQuery,
+    setSearchQuery,
+    selectedEntity,
+    focusEntity,
+    aircrafts,
+    airports,
+    ships,
+    maritimeTowers,
+    getEntityData,
+  } = useMapLayers()
+
+  const items = useMemo(() => {
+    const data: MapEntity[] =
+      activeCategory === 'aircrafts'
+        ? aircrafts
+        : activeCategory === 'airports'
+        ? airports
+        : activeCategory === 'ships'
+        ? ships
+        : maritimeTowers
+    return data.filter((item) =>
+      matchesSearch(activeCategory, item, searchQuery[activeCategory])
+    )
+  }, [
+    activeCategory,
+    aircrafts,
+    airports,
+    ships,
+    maritimeTowers,
+    searchQuery,
+  ])
+
+  const visibleCount = useMemo(
+    () =>
+      items.reduce(
+        (acc, item) => acc + (isItemVisible(activeCategory, item.id) ? 1 : 0),
+        0
+      ),
+    [items, isItemVisible, activeCategory]
+  )
+
+  const selectedData = selectedEntity
+    ? getEntityData(selectedEntity.category, selectedEntity.id)
+    : null
+
+  return (
+    <div className="drawer-body">
+      {/* Segmented 4-category selector modeled after asemanha-main LayersPanel */}
+      <div
+        className="drawer-segmented-tabs"
+        style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}
+      >
+        {(Object.keys(CATEGORY_CONFIG) as LayerCategory[]).map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            className={`drawer-seg-tab ${activeCategory === cat ? 'is-active' : ''}`}
+            onClick={() => setActiveCategory(cat)}
+            title={CATEGORY_CONFIG[cat].label}
+          >
+            <span
+              style={{
+                color:
+                  activeCategory === cat
+                    ? CATEGORY_CONFIG[cat].color
+                    : 'inherit',
+                display: 'inline-flex',
+              }}
+            >
+              {CATEGORY_CONFIG[cat].icon}
+            </span>
+            <span>{CATEGORY_CONFIG[cat].shortLabel}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Category Switch + Count */}
+      <div className="drawer-control-row">
+        <label className="drawer-switch-label">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={categoryEnabled[activeCategory]}
+            className={`drawer-switch ${categoryEnabled[activeCategory] ? 'is-on' : ''}`}
+            onClick={() => toggleCategory(activeCategory)}
+          >
+            <span className="drawer-switch-thumb" />
+          </button>
+          <span className="drawer-switch-text">
+            Show {CATEGORY_CONFIG[activeCategory].label}
+          </span>
+        </label>
+        <span className="drawer-count-badge">
+          {visibleCount.toLocaleString()}/{items.length.toLocaleString()}
+        </span>
+      </div>
+
+      {/* Quick Actions: Show All / Hide All / Labels / Radar Coverage */}
+      <div className="drawer-circle-actions">
+        <button
+          type="button"
+          className="circle-action-btn"
+          title="Show all items"
+          onClick={() => setCategoryItemsVisibility(activeCategory, true)}
+        >
+          <Eye size={15} />
+        </button>
+        <button
+          type="button"
+          className="circle-action-btn"
+          title="Hide all items"
+          onClick={() => setCategoryItemsVisibility(activeCategory, false)}
+        >
+          <EyeOff size={15} />
+        </button>
+        <button
+          type="button"
+          className={`circle-action-btn ${categoryLabels[activeCategory] ? 'is-highlighted' : ''}`}
+          title="Toggle map labels"
+          onClick={() => toggleCategoryLabels(activeCategory)}
+        >
+          <Tag size={14} />
+        </button>
+      </div>
+
+      {/* Search Box */}
+      <div className="drawer-search-box">
+        <Search size={15} className="drawer-search-icon" />
+        <input
+          type="text"
+          className="drawer-search-input"
+          placeholder={`Search ${CATEGORY_CONFIG[activeCategory].label.toLowerCase()}...`}
+          value={searchQuery[activeCategory]}
+          onChange={(e) => setSearchQuery(activeCategory, e.target.value)}
+        />
+      </div>
+
+      {/* Scrollable Entity List */}
+      <div className="drawer-list">
+        {items.length === 0 ? (
+          <div className="empty-state">
+            No {CATEGORY_CONFIG[activeCategory].label.toLowerCase()} found
+          </div>
+        ) : (
+          items.map((item) => {
+            const { primary, secondary } = getItemLabel(activeCategory, item)
+            const visible = isItemVisible(activeCategory, item.id)
+            const isSelected =
+              selectedEntity?.category === activeCategory &&
+              selectedEntity?.id === item.id
+
+            return (
+              <div
+                key={item.id}
+                className={`drawer-list-row ${isSelected ? 'is-selected' : ''}`}
+                style={{ opacity: visible ? 1 : 0.45 }}
+                onClick={() => focusEntity(activeCategory, item.id)}
+              >
+                <div className="drawer-row-text">
+                  <div className="drawer-row-title-wrap">
+                    <span className="drawer-row-title">{primary}</span>
+                  </div>
+                  <span className="drawer-row-sub">{secondary}</span>
+                </div>
+                <button
+                  type="button"
+                  className={`row-eye-btn ${visible ? 'is-visible' : ''}`}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    toggleItemVisibility(activeCategory, item.id)
+                  }}
+                  title={visible ? 'Hide item' : 'Show item'}
+                >
+                  {visible ? <Eye size={16} /> : <EyeOff size={16} />}
+                </button>
+              </div>
+            )
+          })
+        )}
+      </div>
+
+      {/* Pinned SELECTED Card (from asemanha-main LayersPanel) */}
+      {selectedData && selectedEntity && (
+        <div className="ase-selected-card">
+          <div className="ase-selected-header">
+            <span
+              className="ase-selected-icon"
+              style={{ color: CATEGORY_CONFIG[selectedEntity.category].color }}
+            >
+              {CATEGORY_CONFIG[selectedEntity.category].icon}
+            </span>
+            <span className="ase-selected-label">SELECTED</span>
+            <span className="ase-selected-id-chip">{selectedEntity.id}</span>
+          </div>
+
+          {selectedEntity.category === 'aircrafts' && (() => {
+            const ac = selectedData as AircraftEntity
+            return (
+              <>
+                <div className="ase-selected-name">{ac.callsign}</div>
+                <div className="ase-selected-meta">{ac.airline}</div>
+                <div className="ase-selected-meta" style={{ marginTop: 4 }}>
+                  {ac.originName} → {ac.destinationName}
+                </div>
+                <div className="ase-selected-meta">
+                  Alt: {ac.altitudeFt.toLocaleString()} ft · {ac.speedKnots} kts
+                </div>
+              </>
+            )
+          })()}
+
+          {selectedEntity.category === 'airports' && (() => {
+            const ap = selectedData as AirportEntity
+            return (
+              <>
+                <div className="ase-selected-name">{ap.name}</div>
+                <div className="ase-selected-meta">
+                  {ap.iata} / {ap.icao}
+                </div>
+                <div className="ase-selected-meta" style={{ marginTop: 4 }}>
+                  {ap.city} · {ap.runways} runways
+                </div>
+              </>
+            )
+          })()}
+
+          {selectedEntity.category === 'ships' && (() => {
+            const shp = selectedData as ShipEntity
+            return (
+              <>
+                <div className="ase-selected-name">{shp.name}</div>
+                <div className="ase-selected-meta">
+                  {shp.vesselType} · MMSI {shp.mmsi}
+                </div>
+                <div className="ase-selected-meta" style={{ marginTop: 4 }}>
+                  {shp.originPort} → {shp.destinationPort} · {shp.speedKnots} kn
+                </div>
+              </>
+            )
+          })()}
+
+          {selectedEntity.category === 'maritimeTowers' && (() => {
+            const twr = selectedData as MaritimeTowerEntity
+            return (
+              <>
+                <div className="ase-selected-name">{twr.name}</div>
+                <div className="ase-selected-meta">
+                  {twr.code} · {twr.towerType}
+                </div>
+                <div className="ase-selected-meta" style={{ marginTop: 4 }}>
+                  Range: {twr.radarRangeNm} NM · {twr.status}
+                </div>
+              </>
+            )
+          })()}
+        </div>
+      )}
+    </div>
+  )
+}

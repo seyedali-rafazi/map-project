@@ -1,0 +1,695 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "dataset": "maritimeTowers",
+    "title": "Maritime Watchtowers & VTS Radar Stations",
+    "source": "mock",
+    "updatedAt": "2026-12-06T11:30:00Z"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [56.2830, 27.1450] },
+      "properties": {
+        "id": "MWT-001",
+        "code": "VTS-BND-01",
+        "name": "Bandar Abbas (Shahid Rajaee) VTS Control Tower",
+        "towerType": "VTS Control Center",
+        "country": "Iran",
+        "waterBody": "Strait of Hormuz",
+        "radarRangeNm": 48,
+        "aisRangeNm": 70,
+        "heightM": 68,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band & S-Band Radar",
+        "operator": "PMO Iran",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [56.4580, 27.0680] },
+      "properties": {
+        "id": "MWT-002",
+        "code": "RDR-HRM-02",
+        "name": "Hormuz Island Strait Surveillance Watchtower",
+        "towerType": "Coastal Radar Station",
+        "country": "Iran",
+        "waterBody": "Strait of Hormuz",
+        "radarRangeNm": 42,
+        "aisRangeNm": 65,
+        "heightM": 54,
+        "vhfChannel": "CH 16 / CH 71",
+        "frequencyBand": "S-Band Solid State",
+        "operator": "PMO Iran",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [56.3560, 26.8540] },
+      "properties": {
+        "id": "MWT-003",
+        "code": "MWT-LRK-03",
+        "name": "Larak Island Traffic Separation Watchtower",
+        "towerType": "Naval Watchtower",
+        "country": "Iran",
+        "waterBody": "Strait of Hormuz",
+        "radarRangeNm": 45,
+        "aisRangeNm": 68,
+        "heightM": 62,
+        "vhfChannel": "CH 16 / CH 69",
+        "frequencyBand": "X-Band Coastal Radar",
+        "operator": "PMO / Coastal Command",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [56.2710, 26.9560] },
+      "properties": {
+        "id": "MWT-004",
+        "code": "AIS-QSM-04",
+        "name": "Qeshm East Cape VTS & Lighthouse Station",
+        "towerType": "AIS & Lighthouse Station",
+        "country": "Iran",
+        "waterBody": "Strait of Hormuz",
+        "radarRangeNm": 32,
+        "aisRangeNm": 55,
+        "heightM": 41,
+        "vhfChannel": "CH 16 / CH 14",
+        "frequencyBand": "X-Band + AIS Base",
+        "operator": "PMO Iran",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [55.2840, 26.5260] },
+      "properties": {
+        "id": "MWT-005",
+        "code": "MWT-KSH-05",
+        "name": "Bandar Lengeh Coastal Radar Watchtower",
+        "towerType": "Coastal Radar Station",
+        "country": "Iran",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 36,
+        "aisRangeNm": 60,
+        "heightM": 48,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band / S-Band",
+        "operator": "PMO Iran",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [53.9800, 26.5120] },
+      "properties": {
+        "id": "MWT-006",
+        "code": "VTS-KIH-06",
+        "name": "Kish Island Maritime Surveillance Tower",
+        "towerType": "VTS Control Center",
+        "country": "Iran",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 38,
+        "aisRangeNm": 62,
+        "heightM": 52,
+        "vhfChannel": "CH 16 / CH 11",
+        "frequencyBand": "S-Band Solid State",
+        "operator": "Kish Port Authority",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [52.6140, 27.4720] },
+      "properties": {
+        "id": "MWT-007",
+        "code": "VTS-ASL-07",
+        "name": "Asaluyeh Pars Energy Port VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "Iran",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 44,
+        "aisRangeNm": 65,
+        "heightM": 64,
+        "vhfChannel": "CH 16 / CH 13",
+        "frequencyBand": "X-Band & S-Band Radar",
+        "operator": "PSEEZ Marine Control",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [50.8180, 28.9720] },
+      "properties": {
+        "id": "MWT-008",
+        "code": "VTS-BUZ-08",
+        "name": "Bushehr Port & Coastal Watchtower",
+        "towerType": "VTS Control Center",
+        "country": "Iran",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 40,
+        "aisRangeNm": 60,
+        "heightM": 55,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "S-Band Coastal Radar",
+        "operator": "PMO Iran",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [50.3240, 29.2420] },
+      "properties": {
+        "id": "MWT-009",
+        "code": "RDR-KHK-09",
+        "name": "Kharg Island Oil Terminal Radar Tower",
+        "towerType": "Coastal Radar Station",
+        "country": "Iran",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 46,
+        "aisRangeNm": 70,
+        "heightM": 60,
+        "vhfChannel": "CH 16 / CH 09",
+        "frequencyBand": "X-Band Dual Radar",
+        "operator": "IOTC Marine Control",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [49.0850, 30.4310] },
+      "properties": {
+        "id": "MWT-010",
+        "code": "VTS-BIK-10",
+        "name": "Bandar Imam Khomeini VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "Iran",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 36,
+        "aisRangeNm": 55,
+        "heightM": 58,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band Harbor Radar",
+        "operator": "PMO Iran",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [57.7680, 25.6390] },
+      "properties": {
+        "id": "MWT-011",
+        "code": "RDR-JSK-11",
+        "name": "Bandar-e Jask Sea of Oman Watchtower",
+        "towerType": "Coastal Radar Station",
+        "country": "Iran",
+        "waterBody": "Gulf of Oman",
+        "radarRangeNm": 52,
+        "aisRangeNm": 75,
+        "heightM": 58,
+        "vhfChannel": "CH 16 / CH 71",
+        "frequencyBand": "S-Band Long Range",
+        "operator": "PMO Iran",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [60.6120, 25.2910] },
+      "properties": {
+        "id": "MWT-012",
+        "code": "VTS-CHB-12",
+        "name": "Chabahar Shahid Beheshti VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "Iran",
+        "waterBody": "Gulf of Oman",
+        "radarRangeNm": 48,
+        "aisRangeNm": 72,
+        "heightM": 63,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band & S-Band Radar",
+        "operator": "PMO Iran",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [49.4710, 37.4790] },
+      "properties": {
+        "id": "MWT-013",
+        "code": "VTS-ANZ-13",
+        "name": "Bandar Anzali Caspian VTS & Radar Tower",
+        "towerType": "VTS Control Center",
+        "country": "Iran",
+        "waterBody": "Caspian Sea",
+        "radarRangeNm": 36,
+        "aisRangeNm": 58,
+        "heightM": 50,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band Coastal Radar",
+        "operator": "PMO Iran",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [51.4950, 36.6620] },
+      "properties": {
+        "id": "MWT-014",
+        "code": "MWT-NSH-14",
+        "name": "Noshahr Port Maritime Watchtower",
+        "towerType": "AIS & Lighthouse Station",
+        "country": "Iran",
+        "waterBody": "Caspian Sea",
+        "radarRangeNm": 30,
+        "aisRangeNm": 50,
+        "heightM": 38,
+        "vhfChannel": "CH 16 / CH 14",
+        "frequencyBand": "X-Band + AIS Base",
+        "operator": "PMO Iran",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [53.2680, 36.8540] },
+      "properties": {
+        "id": "MWT-015",
+        "code": "VTS-AMR-15",
+        "name": "Amirabad Special Economic Port VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "Iran",
+        "waterBody": "Caspian Sea",
+        "radarRangeNm": 34,
+        "aisRangeNm": 55,
+        "heightM": 46,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band Harbor Radar",
+        "operator": "PMO Iran",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [56.2460, 26.2050] },
+      "properties": {
+        "id": "MWT-016",
+        "code": "RDR-MSD-16",
+        "name": "Khasab Musandam Strait Radar Watchtower",
+        "towerType": "Coastal Radar Station",
+        "country": "Oman",
+        "waterBody": "Strait of Hormuz",
+        "radarRangeNm": 46,
+        "aisRangeNm": 70,
+        "heightM": 72,
+        "vhfChannel": "CH 16 / CH 68",
+        "frequencyBand": "S-Band Solid State",
+        "operator": "Royal Oman Police Coast Guard",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [56.3520, 25.1210] },
+      "properties": {
+        "id": "MWT-017",
+        "code": "VTS-FJR-17",
+        "name": "Fujairah Offshore Anchorage VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "UAE",
+        "waterBody": "Gulf of Oman",
+        "radarRangeNm": 42,
+        "aisRangeNm": 65,
+        "heightM": 60,
+        "vhfChannel": "CH 16 / CH 08",
+        "frequencyBand": "X-Band & S-Band Radar",
+        "operator": "Port of Fujairah",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [55.0590, 25.0020] },
+      "properties": {
+        "id": "MWT-018",
+        "code": "VTS-JBL-18",
+        "name": "Jebel Ali Port Marine Control Tower",
+        "towerType": "VTS Control Center",
+        "country": "UAE",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 40,
+        "aisRangeNm": 60,
+        "heightM": 74,
+        "vhfChannel": "CH 16 / CH 69",
+        "frequencyBand": "X-Band Harbor Radar",
+        "operator": "DP World Marine",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [51.5510, 25.9250] },
+      "properties": {
+        "id": "MWT-019",
+        "code": "VTS-RLF-19",
+        "name": "Ras Laffan LNG Terminal VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "Qatar",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 40,
+        "aisRangeNm": 60,
+        "heightM": 66,
+        "vhfChannel": "CH 16 / CH 11",
+        "frequencyBand": "S-Band & X-Band",
+        "operator": "QatarEnergy Marine",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [50.1490, 27.0180] },
+      "properties": {
+        "id": "MWT-020",
+        "code": "VTS-JBL-20",
+        "name": "Jubail Commercial Port Control Tower",
+        "towerType": "VTS Control Center",
+        "country": "Saudi Arabia",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 38,
+        "aisRangeNm": 58,
+        "heightM": 59,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band Coastal Radar",
+        "operator": "Mawani Saudi Ports",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [49.9050, 40.3510] },
+      "properties": {
+        "id": "MWT-021",
+        "code": "VTS-BAK-21",
+        "name": "Baku Bay Maritime Traffic Control Tower",
+        "towerType": "VTS Control Center",
+        "country": "Azerbaijan",
+        "waterBody": "Caspian Sea",
+        "radarRangeNm": 38,
+        "aisRangeNm": 62,
+        "heightM": 52,
+        "vhfChannel": "CH 16 / CH 10",
+        "frequencyBand": "X-Band Coastal Radar",
+        "operator": "Azerbaijan Maritime Admin",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [52.9610, 40.0080] },
+      "properties": {
+        "id": "MWT-022",
+        "code": "VTS-TKM-22",
+        "name": "Turkmenbashi International Port VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "Turkmenistan",
+        "waterBody": "Caspian Sea",
+        "radarRangeNm": 34,
+        "aisRangeNm": 55,
+        "heightM": 48,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band Harbor Radar",
+        "operator": "Turkmendenizderyayollary",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [58.5940, 23.6280] },
+      "properties": {
+        "id": "MWT-023",
+        "code": "VTS-MCT-23",
+        "name": "Muscat Sultan Qaboos Marine Watchtower",
+        "towerType": "Coastal Radar Station",
+        "country": "Oman",
+        "waterBody": "Gulf of Oman",
+        "radarRangeNm": 44,
+        "aisRangeNm": 66,
+        "heightM": 56,
+        "vhfChannel": "CH 16 / CH 14",
+        "frequencyBand": "S-Band Radar",
+        "operator": "Oman Maritime Security",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [43.4520, 12.6620] },
+      "properties": {
+        "id": "MWT-024",
+        "code": "RDR-BAB-24",
+        "name": "Perim Island Bab-el-Mandeb Watchtower",
+        "towerType": "Naval Watchtower",
+        "country": "Yemen",
+        "waterBody": "Red Sea",
+        "radarRangeNm": 48,
+        "aisRangeNm": 70,
+        "heightM": 65,
+        "vhfChannel": "CH 16 / CH 71",
+        "frequencyBand": "S-Band Long Range",
+        "operator": "Red Sea Maritime Watch",
+        "status": "Standby"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [39.1450, 21.4820] },
+      "properties": {
+        "id": "MWT-025",
+        "code": "VTS-JED-25",
+        "name": "Jeddah Islamic Port VTS Control Tower",
+        "towerType": "VTS Control Center",
+        "country": "Saudi Arabia",
+        "waterBody": "Red Sea",
+        "radarRangeNm": 45,
+        "aisRangeNm": 68,
+        "heightM": 133,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band & S-Band",
+        "operator": "Mawani Saudi Ports",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [32.5610, 29.9520] },
+      "properties": {
+        "id": "MWT-026",
+        "code": "VTS-SUZ-26",
+        "name": "Port Tawfik Suez Canal South VTS",
+        "towerType": "VTS Control Center",
+        "country": "Egypt",
+        "waterBody": "Suez Canal",
+        "radarRangeNm": 35,
+        "aisRangeNm": 58,
+        "heightM": 58,
+        "vhfChannel": "CH 16 / CH 14",
+        "frequencyBand": "S-Band & X-Band",
+        "operator": "Suez Canal Authority",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [32.3120, 31.2640] },
+      "properties": {
+        "id": "MWT-027",
+        "code": "VTS-PSD-27",
+        "name": "Port Said Suez Canal North VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "Egypt",
+        "waterBody": "Suez Canal",
+        "radarRangeNm": 40,
+        "aisRangeNm": 62,
+        "heightM": 64,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "S-Band Solid State",
+        "operator": "Suez Canal Authority",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [29.0640, 41.2120] },
+      "properties": {
+        "id": "MWT-028",
+        "code": "VTS-BSP-28",
+        "name": "Turkish Straits Bosphorus North VTS",
+        "towerType": "VTS Control Center",
+        "country": "Turkey",
+        "waterBody": "Bosphorus",
+        "radarRangeNm": 32,
+        "aisRangeNm": 52,
+        "heightM": 49,
+        "vhfChannel": "CH 16 / CH 11",
+        "frequencyBand": "X-Band Coastal Radar",
+        "operator": "Kiyiemniyeti",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-5.6050, 36.0120] },
+      "properties": {
+        "id": "MWT-029",
+        "code": "VTS-GIB-29",
+        "name": "Tarifa Traffic Strait of Gibraltar VTS",
+        "towerType": "VTS Control Center",
+        "country": "Spain",
+        "waterBody": "Strait of Gibraltar",
+        "radarRangeNm": 46,
+        "aisRangeNm": 70,
+        "heightM": 55,
+        "vhfChannel": "CH 16 / CH 10",
+        "frequencyBand": "S-Band & X-Band",
+        "operator": "Salvamento Maritimo",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [1.3180, 51.1240] },
+      "properties": {
+        "id": "MWT-030",
+        "code": "VTS-DOV-30",
+        "name": "Dover Coastguard CNIS Channel Radar",
+        "towerType": "VTS Control Center",
+        "country": "United Kingdom",
+        "waterBody": "English Channel",
+        "radarRangeNm": 42,
+        "aisRangeNm": 65,
+        "heightM": 88,
+        "vhfChannel": "CH 16 / CH 11",
+        "frequencyBand": "X-Band TSS Radar",
+        "operator": "HM Coastguard",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [4.0950, 51.9760] },
+      "properties": {
+        "id": "MWT-031",
+        "code": "VTS-RTM-31",
+        "name": "Maasvlakte Rotterdam North Sea VTS",
+        "towerType": "VTS Control Center",
+        "country": "Netherlands",
+        "waterBody": "North Sea",
+        "radarRangeNm": 38,
+        "aisRangeNm": 60,
+        "heightM": 72,
+        "vhfChannel": "CH 16 / CH 03",
+        "frequencyBand": "X-Band Harbor Radar",
+        "operator": "Port of Rotterdam",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [103.8120, 1.2490] },
+      "properties": {
+        "id": "MWT-032",
+        "code": "VTS-SIN-32",
+        "name": "Singapore VTIS West Control Tower",
+        "towerType": "VTS Control Center",
+        "country": "Singapore",
+        "waterBody": "Singapore Strait",
+        "radarRangeNm": 44,
+        "aisRangeNm": 68,
+        "heightM": 78,
+        "vhfChannel": "CH 16 / CH 14",
+        "frequencyBand": "X-Band & S-Band",
+        "operator": "MPA Singapore",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [100.9960, 2.8880] },
+      "properties": {
+        "id": "MWT-033",
+        "code": "AIS-MLC-33",
+        "name": "One Fathom Bank Malacca Lighthouse & Radar",
+        "towerType": "AIS & Lighthouse Station",
+        "country": "Malaysia",
+        "waterBody": "Strait of Malacca",
+        "radarRangeNm": 36,
+        "aisRangeNm": 62,
+        "heightM": 43,
+        "vhfChannel": "CH 16 / CH 66",
+        "frequencyBand": "X-Band + AIS Base",
+        "operator": "Marine Dept Malaysia",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [114.1220, 22.2850] },
+      "properties": {
+        "id": "MWT-034",
+        "code": "VTS-HKG-34",
+        "name": "Hong Kong Vessel Traffic Centre",
+        "towerType": "VTS Control Center",
+        "country": "China",
+        "waterBody": "South China Sea",
+        "radarRangeNm": 42,
+        "aisRangeNm": 65,
+        "heightM": 70,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "S-Band & X-Band",
+        "operator": "HK Marine Dept",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [139.7720, 35.3410] },
+      "properties": {
+        "id": "MWT-035",
+        "code": "VTS-TYO-35",
+        "name": "Tokyo Wan Traffic Advisory Service Center",
+        "towerType": "VTS Control Center",
+        "country": "Japan",
+        "waterBody": "Tokyo Bay",
+        "radarRangeNm": 40,
+        "aisRangeNm": 64,
+        "heightM": 66,
+        "vhfChannel": "CH 16 / CH 13",
+        "frequencyBand": "X-Band Dual Radar",
+        "operator": "Japan Coast Guard",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-74.0450, 40.4710] },
+      "properties": {
+        "id": "MWT-036",
+        "code": "VTS-NYC-36",
+        "name": "Sandy Hook NY Harbor USCG VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "United States",
+        "waterBody": "North Atlantic",
+        "radarRangeNm": 38,
+        "aisRangeNm": 60,
+        "heightM": 54,
+        "vhfChannel": "CH 16 / CH 11",
+        "frequencyBand": "S-Band Solid State",
+        "operator": "US Coast Guard",
+        "status": "Active"
+      }
+    }
+  ]
+}
