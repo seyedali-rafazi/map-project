@@ -18,6 +18,7 @@ import {
   isMapStyleReady,
   syncEntitiesOnMap,
 } from '../layers/syncMockLayers'
+import { createMapServerWeatherOverlays } from '../layers/weather/createMapServerWeatherOverlays'
 import MapItemPopup from './MapItemPopup'
 
 maplibregl.setWorkerUrl(workerUrl)
@@ -331,14 +332,15 @@ export default function Map({
     [serverUrl]
   )
 
-  // Offline PostGIS overlays served locally by Martin
+  // Offline Map Server (PostGIS / Martin) weather & vector overlays
   const basemapOverlays = useMemo(
     () => [
+      ...createMapServerWeatherOverlays(serverUrl),
       {
         id: 'postgis-countries',
         name: 'PostGIS Country Polygons',
         description: 'Local PostgreSQL countries vector layer',
-        opacity: 0.35,
+        opacity: 1,
         source: {
           type: 'vector',
           tiles: [`${serverUrl}/countries/{z}/{x}/{y}`],

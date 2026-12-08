@@ -340,18 +340,77 @@ export function BasemapSwitcher({
     }
   }, [map])
 
+  const overlayLayerBaseOpacitiesRef = useRef<Map<string, number>>(new Map())
+  const overlayControllersRef = useRef<
+    Map<string, { setOpacity?: (opacity: number) => void; destroy?: () => void }>
+  >(new Map())
+
+  useEffect(() => {
+    const controllers = overlayControllersRef.current
+    return () => {
+      for (const ctrl of controllers.values()) {
+        ctrl.destroy?.()
+      }
+      controllers.clear()
+    }
+  }, [])
+
+  const getFirstOverlayAnchorLayerId = useCallback(() => {
+    if (!isMapStyleReady()) return undefined
+    try {
+      const styleLayers = map.getStyle()?.layers ?? []
+      for (const lyr of styleLayers) {
+        if (
+          lyr.id.startsWith(DAY_NIGHT_PREFIX) ||
+          lyr.id === BRIGHTNESS_LAYER_ID ||
+          lyr.id.startsWith('ase-') ||
+          lyr.id.startsWith('mlt-draw-')
+        ) {
+          return lyr.id
+        }
+      }
+    } catch {
+      return undefined
+    }
+    return undefined
+  }, [map, isMapStyleReady])
+
+  const recordLayerBaseOpacity = useCallback((layerDef: any) => {
+    const paint = layerDef?.paint
+    if (!paint) return
+    let raw: unknown
+    if (layerDef.type === 'raster') raw = paint['raster-opacity']
+    else if (layerDef.type === 'line') raw = paint['line-opacity']
+    else if (layerDef.type === 'fill') raw = paint['fill-opacity']
+    else if (layerDef.type === 'circle') raw = paint['circle-opacity']
+    else if (layerDef.type === 'heatmap') raw = paint['heatmap-opacity']
+    else if (layerDef.type === 'symbol')
+      raw = paint['icon-opacity'] ?? paint['text-opacity']
+
+    if (typeof raw === 'number' && Number.isFinite(raw)) {
+      overlayLayerBaseOpacitiesRef.current.set(layerDef.id, raw)
+    }
+  }, [])
+
   const setLayerOpacityOnMap = useCallback(
     (lyr, opacity) => {
       if (!map || !map.getLayer(lyr.id)) return
+      const base = overlayLayerBaseOpacitiesRef.current.get(lyr.id) ?? 1
+      const effective = Number(Math.max(0, Math.min(1, base * opacity)).toFixed(3))
       try {
         if (lyr.type === 'raster') {
-          map.setPaintProperty(lyr.id, 'raster-opacity', opacity)
+          map.setPaintProperty(lyr.id, 'raster-opacity', effective)
         } else if (lyr.type === 'line') {
-          map.setPaintProperty(lyr.id, 'line-opacity', opacity)
+          map.setPaintProperty(lyr.id, 'line-opacity', effective)
         } else if (lyr.type === 'fill') {
-          map.setPaintProperty(lyr.id, 'fill-opacity', opacity)
+          map.setPaintProperty(lyr.id, 'fill-opacity', effective)
         } else if (lyr.type === 'circle') {
-          map.setPaintProperty(lyr.id, 'circle-opacity', opacity)
+          map.setPaintProperty(lyr.id, 'circle-opacity', effective)
+        } else if (lyr.type === 'heatmap') {
+          map.setPaintProperty(lyr.id, 'heatmap-opacity', effective)
+        } else if (lyr.type === 'symbol') {
+          map.setPaintProperty(lyr.id, 'icon-opacity', effective)
+          map.setPaintProperty(lyr.id, 'text-opacity', effective)
         }
       } catch {
         // ignore
@@ -369,6 +428,28 @@ export function BasemapSwitcher({
       const lyrId = `${prefix}-layer`
 
       try {
+        if (typeof ov.prepare === 'function') {
+          await ov.prepare(map)
+          if (!isMapStyleReady() || !activeOverlayIdsRef.current.includes(ov.id)) {
+            return
+          }
+        }
+
+        const ensureMountEffect = () => {
+          if (typeof ov.mountEffect !== 'function') return
+          const existingCtrl = overlayControllersRef.current.get(ov.id)
+          if (!existingCtrl) {
+            const ctrl = ov.mountEffect(map, opacity)
+            if (ctrl) {
+              overlayControllersRef.current.set(ov.id, ctrl)
+            }
+          } else {
+            existingCtrl.setOpacity?.(opacity)
+          }
+        }
+
+        const beforeId = getFirstOverlayAnchorLayerId()
+
         if (ov.source && ov.layers) {
           if (!map.getSource(srcId)) {
             map.addSource(srcId, ov.source)
@@ -377,10 +458,12 @@ export function BasemapSwitcher({
             const dynamicLyrId = `${prefix}-${l.id}`
             if (!map.getLayer(dynamicLyrId)) {
               const def = { ...l, id: dynamicLyrId, source: srcId }
-              map.addLayer(def)
+              recordLayerBaseOpacity(def)
+              map.addLayer(def, beforeId)
               setLayerOpacityOnMap(def, opacity)
             }
           }
+          ensureMountEffect()
           return
         }
 
@@ -401,12 +484,15 @@ export function BasemapSwitcher({
               })
             }
             if (!map.getLayer(lyrId)) {
-              map.addLayer({
-                id: lyrId,
-                type: 'raster',
-                source: srcId,
-                paint: { 'raster-opacity': opacity },
-              })
+              map.addLayer(
+                {
+                  id: lyrId,
+                  type: 'raster',
+                  source: srcId,
+                  paint: { 'raster-opacity': opacity },
+                },
+                beforeId
+              )
             }
           } else if (styleUrl.endsWith('.json') || styleUrl.includes('/style')) {
             const response = await fetch(styleUrl)
@@ -430,7 +516,9 @@ export function BasemapSwitcher({
                   if (copy.source && styleJson.sources?.[copy.source]) {
                     copy.source = `${prefix}-${copy.source}`
                   }
-                  map.addLayer(copy)
+                  recordLayerBaseOpacity(copy)
+                  map.addLayer(copy, beforeId)
+                  setLayerOpacityOnMap(copy, opacity)
                 }
               }
             }
@@ -443,12 +531,15 @@ export function BasemapSwitcher({
               })
             }
             if (!map.getLayer(lyrId)) {
-              map.addLayer({
-                id: lyrId,
-                type: 'raster',
-                source: srcId,
-                paint: { 'raster-opacity': opacity },
-              })
+              map.addLayer(
+                {
+                  id: lyrId,
+                  type: 'raster',
+                  source: srcId,
+                  paint: { 'raster-opacity': opacity },
+                },
+                beforeId
+              )
             }
           }
           return
@@ -472,21 +563,36 @@ export function BasemapSwitcher({
                 if (copy.source && spec.sources?.[copy.source]) {
                   copy.source = `${prefix}-${copy.source}`
                 }
-                map.addLayer(copy)
+                recordLayerBaseOpacity(copy)
+                map.addLayer(copy, beforeId)
+                setLayerOpacityOnMap(copy, opacity)
               }
             }
           }
+          ensureMountEffect()
         }
       } catch (err) {
         console.error(`Failed to load overlay "${ov.name}":`, err)
         toast.error(`Failed to load overlay: ${ov.name}`)
       }
     },
-    [map, isMapStyleReady, setLayerOpacityOnMap]
+    [
+      map,
+      isMapStyleReady,
+      setLayerOpacityOnMap,
+      getFirstOverlayAnchorLayerId,
+      recordLayerBaseOpacity,
+    ]
   )
 
   const removeOverlay = useCallback(
     (ovId) => {
+      const ctrl = overlayControllersRef.current.get(ovId)
+      if (ctrl) {
+        ctrl.destroy?.()
+        overlayControllersRef.current.delete(ovId)
+      }
+
       if (!isMapStyleReady()) return
       const prefix = `mlt-ovl-${ovId}`
 
@@ -871,10 +977,12 @@ export function BasemapSwitcher({
 
     if (isCurrentlyActive) {
       nextIds = activeOverlayIds.filter((item) => item !== ov.id)
+      activeOverlayIdsRef.current = nextIds
       removeOverlay(ov.id)
       toast.info(`Disabled overlay: ${ov.name}`)
     } else {
       nextIds = [...activeOverlayIds, ov.id]
+      activeOverlayIdsRef.current = nextIds
       const opacity = overlayOpacities[ov.id] ?? 1
       applyOverlay(ov, opacity)
       toast.success(`Enabled overlay: ${ov.name}`)
@@ -892,6 +1000,7 @@ export function BasemapSwitcher({
 
   const handleOpacityChange = (ovId, value) => {
     setOverlayOpacities((prev) => ({ ...prev, [ovId]: value }))
+    overlayControllersRef.current.get(ovId)?.setOpacity?.(value)
 
     if (!isMapStyleReady()) return
     const prefix = `mlt-ovl-${ovId}`
@@ -1463,7 +1572,16 @@ export function BasemapSwitcher({
         )}
 
         {activeTab === 'overlays' && effectiveOverlays.length > 0 && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '7px',
+              maxHeight: 340,
+              overflowY: 'auto',
+              paddingRight: '2px',
+            }}
+          >
             {effectiveOverlays.map((ov) => {
               const isChecked = activeOverlayIds.includes(ov.id)
               const opacity = overlayOpacities[ov.id] ?? 1
@@ -1546,48 +1664,93 @@ export function BasemapSwitcher({
                     <div
                       style={{
                         display: 'flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        paddingTop: '4px',
+                        flexDirection: 'column',
+                        gap: '6px',
+                        paddingTop: '5px',
                         borderTop: '1px dashed var(--mlt-border)',
                       }}
                       onClick={(e) => e.stopPropagation()}
                     >
-                      <span
+                      {Array.isArray(ov.legend) && ov.legend.length > 0 && (
+                        <div
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            flexWrap: 'wrap',
+                            gap: '6px',
+                          }}
+                        >
+                          {ov.legend.map((stop, idx) => (
+                            <span
+                              key={`${ov.id}-leg-${idx}`}
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                                fontSize: '0.66rem',
+                                color: isDark
+                                  ? 'rgba(226, 232, 240, 0.82)'
+                                  : 'var(--mlt-text-muted)',
+                              }}
+                            >
+                              <span
+                                style={{
+                                  width: 8,
+                                  height: 8,
+                                  borderRadius: '2px',
+                                  backgroundColor: stop.color,
+                                  border: '1px solid rgba(255,255,255,0.22)',
+                                  flexShrink: 0,
+                                }}
+                              />
+                              {stop.label}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      <div
                         style={{
-                          fontSize: '0.7rem',
-                          color: 'var(--mlt-text-muted)',
-                          minWidth: 42,
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
                         }}
                       >
-                        Opacity:
-                      </span>
-                      <input
-                        type="range"
-                        min="0"
-                        max="1"
-                        step="0.05"
-                        value={opacity}
-                        onChange={(e) =>
-                          handleOpacityChange(ov.id, parseFloat(e.target.value))
-                        }
-                        style={{
-                          flex: 1,
-                          cursor: 'pointer',
-                          accentColor: '#2563eb',
-                          height: '4px',
-                        }}
-                      />
-                      <span
-                        style={{
-                          fontSize: '0.7rem',
-                          color: 'var(--mlt-text-muted)',
-                          minWidth: 32,
-                          textAlign: 'right',
-                        }}
-                      >
-                        {Math.round(opacity * 100)}%
-                      </span>
+                        <span
+                          style={{
+                            fontSize: '0.7rem',
+                            color: 'var(--mlt-text-muted)',
+                            minWidth: 42,
+                          }}
+                        >
+                          Opacity:
+                        </span>
+                        <input
+                          type="range"
+                          min="0"
+                          max="1"
+                          step="0.05"
+                          value={opacity}
+                          onChange={(e) =>
+                            handleOpacityChange(ov.id, parseFloat(e.target.value))
+                          }
+                          style={{
+                            flex: 1,
+                            cursor: 'pointer',
+                            accentColor: '#2563eb',
+                            height: '4px',
+                          }}
+                        />
+                        <span
+                          style={{
+                            fontSize: '0.7rem',
+                            color: 'var(--mlt-text-muted)',
+                            minWidth: 32,
+                            textAlign: 'right',
+                          }}
+                        >
+                          {Math.round(opacity * 100)}%
+                        </span>
+                      </div>
                     </div>
                   )}
                 </div>
