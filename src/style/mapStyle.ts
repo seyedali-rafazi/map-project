@@ -1,6 +1,39 @@
-import type { StyleSpecification } from 'maplibre-gl'
+import type { SkySpecification, StyleSpecification } from 'maplibre-gl'
+import type { MapProjectionMode } from '../store/settingsSlice'
 
 export type ThemeId = 'osm' | 'dark' | 'blueprint'
+
+/**
+ * Sky & atmosphere configuration for 3D Globe mode.
+ * Sky/horizon colors are transparent so the cosmic starfield backdrop shows behind the globe,
+ * while MapLibre's Rayleigh/Mie atmosphere shader paints the luminous horizon halo around the sphere.
+ */
+export const GLOBE_SKY_SPEC: SkySpecification = {
+  'sky-color': 'rgba(0, 0, 0, 0)',
+  'horizon-color': 'rgba(0, 0, 0, 0)',
+  'fog-color': 'rgba(0, 0, 0, 0)',
+  'fog-ground-blend': 1,
+  'sky-horizon-blend': 0.5,
+  'atmosphere-blend': [
+    'interpolate',
+    ['linear'],
+    ['zoom'],
+    0,
+    1,
+    5,
+    1,
+    7,
+    0,
+  ],
+}
+
+export const FLAT_SKY_SPEC: SkySpecification = {
+  'sky-color': 'rgba(0, 0, 0, 0)',
+  'horizon-color': 'rgba(0, 0, 0, 0)',
+  'fog-color': 'rgba(0, 0, 0, 0)',
+  'fog-ground-blend': 1,
+  'atmosphere-blend': 0,
+}
 
 export interface MapThemeConfig {
   id: ThemeId
@@ -93,19 +126,24 @@ export const THEMES: Record<ThemeId, MapThemeConfig> = {
 export interface CreateMapStyleOptions {
   themeKey?: ThemeId
   serverUrl?: string
+  projection?: MapProjectionMode
 }
 
 export function createMapStyle({
   themeKey = 'osm',
   serverUrl = 'http://localhost:3000',
+  projection = 'mercator',
 }: CreateMapStyleOptions = {}): StyleSpecification {
   const theme = THEMES[themeKey] || THEMES.osm
+  const isGlobe = projection === 'globe'
 
   return {
     version: 8,
     name: `MapStack Offline - ${theme.name}`,
     glyphs: `${serverUrl}/font/{fontstack}/{range}`,
     sprite: `${serverUrl}/sprite/sprites`,
+    projection: { type: isGlobe ? 'globe' : 'mercator' },
+    sky: isGlobe ? GLOBE_SKY_SPEC : FLAT_SKY_SPEC,
     sources: {
       world: {
         type: 'vector',

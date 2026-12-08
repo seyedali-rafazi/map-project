@@ -1,6 +1,8 @@
-import { Home, Settings, X, Layers, Filter } from 'lucide-react'
+import { Home, Settings, X, Layers, Filter, Globe } from 'lucide-react'
 import { useMapLayers } from '../context/MapLayersContext'
 import { useQueryFilter } from '../context/QueryFilterContext'
+import { useAppDispatch, useAppSelector } from '../store/hooks'
+import { toggleMapProjection } from '../store/settingsSlice'
 import LayersPanel from './LayersPanel'
 import FilterPanel from './FilterPanel'
 import SettingsPanel from './SettingsPanel'
@@ -23,6 +25,9 @@ export default function Sidebar({
   onPanelChange,
 }: SidebarProps) {
   const isDrawerOpen = Boolean(activePanel)
+  const dispatch = useAppDispatch()
+  const mapProjection = useAppSelector((state) => state.settings.mapProjection)
+  const isGlobeMode = mapProjection === 'globe'
   const { categoryEnabled } = useMapLayers()
   const { isFilterActive, activeRuleCount } = useQueryFilter()
 
@@ -89,6 +94,26 @@ export default function Sidebar({
         </div>
 
         <div className="rail-bottom-group">
+          <button
+            type="button"
+            className={`rail-item ${isGlobeMode ? 'is-globe-active' : ''}`}
+            onClick={() => dispatch(toggleMapProjection())}
+            title={
+              isGlobeMode
+                ? 'Switch to Flat 2D Map'
+                : 'Switch to 3D Globe Mode'
+            }
+            aria-pressed={isGlobeMode}
+          >
+            <div className="rail-icon-wrap">
+              <Globe size={20} strokeWidth={1.9} />
+              {isGlobeMode && (
+                <span className="rail-badge rail-badge-globe">3D</span>
+              )}
+            </div>
+            <span className="rail-label">Globe</span>
+          </button>
+
           <button
             type="button"
             className={`rail-item ${activePanel === 'settings' ? 'is-active' : ''}`}

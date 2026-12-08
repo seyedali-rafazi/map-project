@@ -2,6 +2,8 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import type { LayerCategory } from '../types/entities'
 import type { ThemeId } from '../style/mapStyle'
 
+export type MapProjectionMode = 'mercator' | 'globe'
+
 export interface LayerDisplaySettings {
   iconSize: number
   showLabels: boolean
@@ -11,6 +13,7 @@ export interface SettingsState {
   mapTheme: ThemeId
   mapBrightness: number
   showDayNightLine: boolean
+  mapProjection: MapProjectionMode
   layers: Record<LayerCategory, LayerDisplaySettings>
 }
 
@@ -18,6 +21,7 @@ const initialState: SettingsState = {
   mapTheme: 'osm',
   mapBrightness: 100,
   showDayNightLine: false,
+  mapProjection: 'mercator',
   layers: {
     aircrafts: {
       iconSize: 32,
@@ -54,6 +58,13 @@ const settingsSlice = createSlice({
     toggleDayNightLine(state) {
       state.showDayNightLine = !state.showDayNightLine
     },
+    setMapProjection(state, action: PayloadAction<MapProjectionMode>) {
+      state.mapProjection = action.payload
+    },
+    toggleMapProjection(state) {
+      state.mapProjection =
+        state.mapProjection === 'globe' ? 'mercator' : 'globe'
+    },
     setLayerIconSize(
       state,
       action: PayloadAction<{ category: LayerCategory; iconSize: number }>
@@ -80,6 +91,8 @@ export const {
   setMapBrightness,
   setShowDayNightLine,
   toggleDayNightLine,
+  setMapProjection,
+  toggleMapProjection,
   setLayerIconSize,
   setLayerLabels,
   toggleLayerLabels,

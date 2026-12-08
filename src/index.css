@@ -1880,3 +1880,70 @@ body, html {
   background: rgba(239, 68, 68, 0.3);
   color: #ffffff;
 }
+
+/* ==========================================================================
+   3D Globe Projection & Cosmic Starfield Backdrop
+   ========================================================================== */
+.rail-divider {
+  width: 32px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 2px 0;
+}
+
+.rail-item.is-globe-active {
+  background: rgba(14, 165, 233, 0.18);
+  border-color: #38bdf8;
+  color: #38bdf8;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+}
+
+.rail-item.is-globe-active .rail-label {
+  font-weight: 700;
+}
+
+.rail-badge-globe {
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 0.52rem;
+  letter-spacing: 0.02em;
+}
+
+.map-wrapper.is-globe-mode {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    #0b1d36 0%,
+    #050f1f 52%,
+    #02060d 100%
+  );
+}
+
+.map-wrapper .map-container {
+  position: relative;
+  z-index: 1;
+}
+
+.globe-starfield {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(28, 76, 138, 0.22) 0%,
+    rgba(6, 16, 33, 0.55) 56%,
+    rgba(2, 6, 13, 0.92) 100%
+  );
+}
+
+.globe-starfield.is-visible {
+  opacity: 1;
+}
+
+.globe-starfield-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

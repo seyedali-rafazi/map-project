@@ -3,7 +3,12 @@ import * as maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import { X } from 'lucide-react'
-import { createMapStyle, type ThemeId } from '../style/mapStyle'
+import {
+  FLAT_SKY_SPEC,
+  GLOBE_SKY_SPEC,
+  createMapStyle,
+  type ThemeId,
+} from '../style/mapStyle'
 import {
   MapInstanceProvider,
   MapTools,
@@ -14,6 +19,7 @@ import {
 import { useMapLayers } from '../context/MapLayersContext'
 import { useQueryFilter } from '../context/QueryFilterContext'
 import { useAppSelector } from '../store/hooks'
+import type { MapProjectionMode } from '../store/settingsSlice'
 import {
   INTERACTIVE_LAYER_IDS,
   getCategoryFromLayerId,
@@ -24,6 +30,7 @@ import { createMapServerWeatherOverlays } from '../layers/weather/createMapServe
 import { useFilterShapeDraw } from '../query/useFilterShapeDraw'
 import type { LayerCategory } from '../types/entities'
 import MapItemPopup from './MapItemPopup'
+import GlobeStarfield from './GlobeStarfield'
 
 maplibregl.setWorkerUrl(workerUrl)
 
@@ -36,6 +43,15 @@ export interface OsmLayersState {
   labels: boolean
 }
 
+function getIdealGlobeZoom(container: HTMLDivElement | null): number {
+  if (!container) return 1.85
+  const rect = container.getBoundingClientRect()
+  const minDim = Math.min(rect.width || 900, rect.height || 700)
+  const targetDiameterPx = minDim * 0.72
+  const zoom = Math.log2((targetDiameterPx * Math.PI) / 512)
+  return Number(Math.max(1.2, Math.min(2.35, zoom)).toFixed(2))
+}
+
 export interface MapProps {
   theme: ThemeId
   onThemeChange?: (theme: ThemeId) => void
@@ -43,6 +59,7 @@ export interface MapProps {
   onBrightnessChange?: (brightness: number) => void
   dayNightEnabled?: boolean
   onDayNightChange?: (enabled: boolean) => void
+  projection?: MapProjectionMode
   serverUrl: string
   layersState: OsmLayersState
   setLayersState: (next: OsmLayersState) => void
@@ -55,6 +72,7 @@ export default function Map({
   onBrightnessChange,
   dayNightEnabled = false,
   onDayNightChange,
+  projection = 'mercator',
   serverUrl,
   layersState,
   setLayersState,
@@ -62,6 +80,10 @@ export default function Map({
   const mapContainer = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<maplibregl.Map | null>(null)
   const isFirstThemeRef = useRef(true)
+  const isFirstProjectionRef = useRef(true)
+  const projectionRef = useRef<MapProjectionMode>(projection)
+  projectionRef.current = projection
+  const prevFlatZoomRef = useRef<number | null>(null)
   const lastFocusNonceRef = useRef(0)
   const [mapInstance, setMapInstance] = useState<maplibregl.Map | null>(null)
   const [activeTool, setActiveTool] = useState<string | null>(null)
@@ -169,7 +191,11 @@ export default function Map({
   useEffect(() => {
     if (!mapContainer.current) return
 
-    const initialStyle = createMapStyle({ themeKey: theme, serverUrl })
+    const initialStyle = createMapStyle({
+      themeKey: theme,
+      serverUrl,
+      projection: projectionRef.current,
+    })
 
     const map = new maplibregl.Map({
       container: mapContainer.current,
@@ -203,9 +229,76 @@ export default function Map({
       isFirstThemeRef.current = false
       return
     }
-    const newStyle = createMapStyle({ themeKey: theme, serverUrl })
+    const newStyle = createMapStyle({
+      themeKey: theme,
+      serverUrl,
+      projection: projectionRef.current,
+    })
     mapRef.current.setStyle(newStyle)
   }, [theme, serverUrl])
+
+  // Apply projection (2D Mercator <-> 3D Globe) and atmospheric halo in-place without reloading map server layers
+  useEffect(() => {
+    const map = mapInstance
+    if (!map) return
+
+    const isGlobe = projection === 'globe'
+
+    const applyProjectionState = () => {
+      try {
+        map.setProjection({ type: isGlobe ? 'globe' : 'mercator' })
+        map.setSky(isGlobe ? GLOBE_SKY_SPEC : FLAT_SKY_SPEC)
+      } catch {
+        // Style might still be initializing; style.load listener re-applies cleanly
+      }
+
+      if (isGlobe) {
+        map.dragRotate?.enable()
+        map.touchPitch?.enable()
+      } else {
+        map.dragRotate?.disable()
+        map.touchPitch?.disable()
+      }
+    }
+
+    if (isMapStyleReady(map)) {
+      applyProjectionState()
+    }
+    map.on('style.load', applyProjectionState)
+
+    if (isFirstProjectionRef.current) {
+      isFirstProjectionRef.current = false
+    } else if (isGlobe) {
+      const currentZoom = map.getZoom()
+      prevFlatZoomRef.current = currentZoom
+      const idealZoom = getIdealGlobeZoom(mapContainer.current)
+      if (currentZoom > idealZoom + 0.35) {
+        map.easeTo({
+          zoom: idealZoom,
+          pitch: 0,
+          bearing: 0,
+          duration: 900,
+          essential: true,
+        })
+      }
+    } else {
+      const currentZoom = map.getZoom()
+      const restoreZoom = Math.max(4.5, prevFlatZoomRef.current ?? 4.5)
+      if (currentZoom < 3.2 || map.getPitch() !== 0 || map.getBearing() !== 0) {
+        map.easeTo({
+          zoom: currentZoom < 3.2 ? restoreZoom : currentZoom,
+          pitch: 0,
+          bearing: 0,
+          duration: 750,
+          essential: true,
+        })
+      }
+    }
+
+    return () => {
+      map.off('style.load', applyProjectionState)
+    }
+  }, [mapInstance, projection])
 
   // Register & interact with asemanha-style entity layers
   useEffect(() => {
@@ -384,7 +477,7 @@ export default function Map({
         description: 'Offline OpenStreetMap classic cartography',
         previewBg:
           'linear-gradient(135deg, #a5bfdd 0%, #f2efe9 60%, #cdebb0 100%)',
-        style: createMapStyle({ themeKey: 'osm', serverUrl }),
+        style: createMapStyle({ themeKey: 'osm', serverUrl, projection }),
       },
       {
         id: 'dark',
@@ -392,7 +485,7 @@ export default function Map({
         description: 'High-contrast dark vector theme',
         previewBg:
           'linear-gradient(135deg, #080c14 0%, #141d2e 70%, #38bdf8 100%)',
-        style: createMapStyle({ themeKey: 'dark', serverUrl }),
+        style: createMapStyle({ themeKey: 'dark', serverUrl, projection }),
       },
       {
         id: 'blueprint',
@@ -400,10 +493,10 @@ export default function Map({
         description: 'Futuristic grid & neon vectors',
         previewBg:
           'linear-gradient(135deg, #04101e 0%, #09213d 70%, #00f2fe 100%)',
-        style: createMapStyle({ themeKey: 'blueprint', serverUrl }),
+        style: createMapStyle({ themeKey: 'blueprint', serverUrl, projection }),
       },
     ],
-    [serverUrl]
+    [serverUrl, projection]
   )
 
   // Offline Map Server (PostGIS / Martin) weather & vector overlays
@@ -477,8 +570,11 @@ export default function Map({
       ? 'rgba(6, 26, 48, 0.92)'
       : 'rgba(40, 42, 46, 0.92)'
 
+  const isGlobeMode = projection === 'globe'
+
   return (
-    <div className="map-wrapper">
+    <div className={`map-wrapper ${isGlobeMode ? 'is-globe-mode' : ''}`}>
+      <GlobeStarfield visible={isGlobeMode} />
       <div ref={mapContainer} className="map-container" />
 
       {isFilterActive && activeResult && (
@@ -505,8 +601,9 @@ export default function Map({
             onActiveToolChange={handleMapToolsChange}
             afterDrawMode="modal"
             extraActions={extraActions}
+            enforceFlatView={!isGlobeMode}
             homeCenter={[51.389, 35.689]}
-            homeZoom={4.5}
+            homeZoom={isGlobeMode ? getIdealGlobeZoom(mapContainer.current) : 4.5}
             showBasemapSwitcher={true}
             basemapPosition="navigator"
             basemapLayers={basemapLayers}

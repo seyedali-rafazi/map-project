@@ -21,6 +21,7 @@ function AppContent() {
   const showDayNightLine = useAppSelector(
     (state) => state.settings.showDayNightLine
   )
+  const mapProjection = useAppSelector((state) => state.settings.mapProjection)
   const [activePanel, setActivePanel] = useState<SidebarPanelId>(null)
 
   const [layersState, setLayersState] = useState<OsmLayersState>({
@@ -53,6 +54,7 @@ function AppContent() {
               onDayNightChange={(enabled) =>
                 dispatch(setShowDayNightLine(enabled))
               }
+              projection={mapProjection}
               serverUrl={MARTIN_SERVER_URL}
               layersState={layersState}
               setLayersState={setLayersState}

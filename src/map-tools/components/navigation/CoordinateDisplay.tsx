@@ -27,6 +27,14 @@ export function CoordinateDisplay({
     setZoom(map.getZoom()?.toFixed(2) ?? null)
 
     const handleMouseMove = (e) => {
+      if (
+        !e?.lngLat ||
+        !Number.isFinite(e.lngLat.lng) ||
+        !Number.isFinite(e.lngLat.lat)
+      ) {
+        setCoords(null)
+        return
+      }
       const { lng, lat } = e.lngLat
       setCoords({
         lng: lng.toFixed(precision),
