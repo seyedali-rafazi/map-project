@@ -9,11 +9,15 @@ export interface LayerDisplaySettings {
 
 export interface SettingsState {
   mapTheme: ThemeId
+  mapBrightness: number
+  showDayNightLine: boolean
   layers: Record<LayerCategory, LayerDisplaySettings>
 }
 
 const initialState: SettingsState = {
   mapTheme: 'osm',
+  mapBrightness: 100,
+  showDayNightLine: false,
   layers: {
     aircrafts: {
       iconSize: 32,
@@ -41,6 +45,15 @@ const settingsSlice = createSlice({
     setMapTheme(state, action: PayloadAction<ThemeId>) {
       state.mapTheme = action.payload
     },
+    setMapBrightness(state, action: PayloadAction<number>) {
+      state.mapBrightness = Math.max(15, Math.min(100, Math.round(action.payload)))
+    },
+    setShowDayNightLine(state, action: PayloadAction<boolean>) {
+      state.showDayNightLine = action.payload
+    },
+    toggleDayNightLine(state) {
+      state.showDayNightLine = !state.showDayNightLine
+    },
     setLayerIconSize(
       state,
       action: PayloadAction<{ category: LayerCategory; iconSize: number }>
@@ -64,6 +77,9 @@ const settingsSlice = createSlice({
 
 export const {
   setMapTheme,
+  setMapBrightness,
+  setShowDayNightLine,
+  toggleDayNightLine,
   setLayerIconSize,
   setLayerLabels,
   toggleLayerLabels,

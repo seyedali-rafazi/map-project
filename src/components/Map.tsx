@@ -34,6 +34,10 @@ export interface OsmLayersState {
 export interface MapProps {
   theme: ThemeId
   onThemeChange?: (theme: ThemeId) => void
+  brightness?: number
+  onBrightnessChange?: (brightness: number) => void
+  dayNightEnabled?: boolean
+  onDayNightChange?: (enabled: boolean) => void
   serverUrl: string
   layersState: OsmLayersState
   setLayersState: (next: OsmLayersState) => void
@@ -42,6 +46,10 @@ export interface MapProps {
 export default function Map({
   theme,
   onThemeChange,
+  brightness = 100,
+  onBrightnessChange,
+  dayNightEnabled = false,
+  onDayNightChange,
   serverUrl,
   layersState,
   setLayersState,
@@ -415,6 +423,10 @@ export default function Map({
             basemapSwitcherProps={{
               activeLayerId: theme,
               onLayerChange: (layer: { id: ThemeId }) => onThemeChange?.(layer.id),
+              brightness,
+              onBrightnessChange,
+              dayNightEnabled,
+              onDayNightChange,
             }}
             showOsmLayers={true}
             osmLayersState={layersState}

@@ -86,3 +86,8 @@ export {
 } from './utils/exportUtils'
 export { generateMarkerSvg } from './utils/generateMarkerSvg'
 export { isDarkColor } from './utils/colorUtils'
+export {
+  getSubsolarPoint,
+  createDayNightGeoJSON,
+  DAY_NIGHT_BANDS,
+} from './utils/solarTerminator'

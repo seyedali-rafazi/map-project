@@ -2,7 +2,11 @@ import { useState } from 'react'
 import { Provider } from 'react-redux'
 import { store } from './store'
 import { useAppDispatch, useAppSelector } from './store/hooks'
-import { setMapTheme } from './store/settingsSlice'
+import {
+  setMapBrightness,
+  setMapTheme,
+  setShowDayNightLine,
+} from './store/settingsSlice'
 import Map, { type OsmLayersState } from './components/Map'
 import Sidebar, { type SidebarPanelId } from './components/Sidebar'
 import { MapLayersProvider } from './context/MapLayersContext'
@@ -12,6 +16,10 @@ const MARTIN_SERVER_URL = 'http://localhost:3000'
 function AppContent() {
   const dispatch = useAppDispatch()
   const theme = useAppSelector((state) => state.settings.mapTheme)
+  const mapBrightness = useAppSelector((state) => state.settings.mapBrightness)
+  const showDayNightLine = useAppSelector(
+    (state) => state.settings.showDayNightLine
+  )
   const [activePanel, setActivePanel] = useState<SidebarPanelId>(null)
 
   const [layersState, setLayersState] = useState<OsmLayersState>({
@@ -35,6 +43,14 @@ function AppContent() {
           <Map
             theme={theme}
             onThemeChange={(nextTheme) => dispatch(setMapTheme(nextTheme))}
+            brightness={mapBrightness}
+            onBrightnessChange={(nextBrightness) =>
+              dispatch(setMapBrightness(nextBrightness))
+            }
+            dayNightEnabled={showDayNightLine}
+            onDayNightChange={(enabled) =>
+              dispatch(setShowDayNightLine(enabled))
+            }
             serverUrl={MARTIN_SERVER_URL}
             layersState={layersState}
             setLayersState={setLayersState}
