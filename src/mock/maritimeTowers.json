@@ -4,12 +4,18 @@
     "dataset": "maritimeTowers",
     "title": "Maritime Watchtowers & VTS Radar Stations",
     "source": "mock",
-    "updatedAt": "2026-12-06T11:30:00Z"
+    "updatedAt": "2026-12-08T20:00:00Z"
   },
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [56.2830, 27.1450] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.283,
+          27.145
+        ]
+      },
       "properties": {
         "id": "MWT-001",
         "code": "VTS-BND-01",
@@ -28,7 +34,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [56.4580, 27.0680] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.458,
+          27.068
+        ]
+      },
       "properties": {
         "id": "MWT-002",
         "code": "RDR-HRM-02",
@@ -47,7 +59,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [56.3560, 26.8540] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.356,
+          26.854
+        ]
+      },
       "properties": {
         "id": "MWT-003",
         "code": "MWT-LRK-03",
@@ -66,7 +84,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [56.2710, 26.9560] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.271,
+          26.956
+        ]
+      },
       "properties": {
         "id": "MWT-004",
         "code": "AIS-QSM-04",
@@ -85,7 +109,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [55.2840, 26.5260] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.284,
+          26.526
+        ]
+      },
       "properties": {
         "id": "MWT-005",
         "code": "MWT-KSH-05",
@@ -104,7 +134,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [53.9800, 26.5120] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.98,
+          26.512
+        ]
+      },
       "properties": {
         "id": "MWT-006",
         "code": "VTS-KIH-06",
@@ -123,7 +159,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [52.6140, 27.4720] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.614,
+          27.472
+        ]
+      },
       "properties": {
         "id": "MWT-007",
         "code": "VTS-ASL-07",
@@ -142,7 +184,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [50.8180, 28.9720] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.818,
+          28.972
+        ]
+      },
       "properties": {
         "id": "MWT-008",
         "code": "VTS-BUZ-08",
@@ -161,7 +209,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [50.3240, 29.2420] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.324,
+          29.242
+        ]
+      },
       "properties": {
         "id": "MWT-009",
         "code": "RDR-KHK-09",
@@ -180,7 +234,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [49.0850, 30.4310] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.085,
+          30.431
+        ]
+      },
       "properties": {
         "id": "MWT-010",
         "code": "VTS-BIK-10",
@@ -199,7 +259,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [57.7680, 25.6390] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          57.768,
+          25.639
+        ]
+      },
       "properties": {
         "id": "MWT-011",
         "code": "RDR-JSK-11",
@@ -218,7 +284,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [60.6120, 25.2910] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.612,
+          25.291
+        ]
+      },
       "properties": {
         "id": "MWT-012",
         "code": "VTS-CHB-12",
@@ -237,7 +309,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [49.4710, 37.4790] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.471,
+          37.479
+        ]
+      },
       "properties": {
         "id": "MWT-013",
         "code": "VTS-ANZ-13",
@@ -256,7 +334,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [51.4950, 36.6620] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.495,
+          36.662
+        ]
+      },
       "properties": {
         "id": "MWT-014",
         "code": "MWT-NSH-14",
@@ -275,7 +359,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [53.2680, 36.8540] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.268,
+          36.854
+        ]
+      },
       "properties": {
         "id": "MWT-015",
         "code": "VTS-AMR-15",
@@ -294,7 +384,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [56.2460, 26.2050] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.246,
+          26.205
+        ]
+      },
       "properties": {
         "id": "MWT-016",
         "code": "RDR-MSD-16",
@@ -313,7 +409,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [56.3520, 25.1210] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.352,
+          25.121
+        ]
+      },
       "properties": {
         "id": "MWT-017",
         "code": "VTS-FJR-17",
@@ -332,7 +434,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [55.0590, 25.0020] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.059,
+          25.002
+        ]
+      },
       "properties": {
         "id": "MWT-018",
         "code": "VTS-JBL-18",
@@ -351,7 +459,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [51.5510, 25.9250] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.551,
+          25.925
+        ]
+      },
       "properties": {
         "id": "MWT-019",
         "code": "VTS-RLF-19",
@@ -370,7 +484,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [50.1490, 27.0180] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.149,
+          27.018
+        ]
+      },
       "properties": {
         "id": "MWT-020",
         "code": "VTS-JBL-20",
@@ -389,7 +509,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [49.9050, 40.3510] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.905,
+          40.351
+        ]
+      },
       "properties": {
         "id": "MWT-021",
         "code": "VTS-BAK-21",
@@ -408,7 +534,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [52.9610, 40.0080] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.961,
+          40.008
+        ]
+      },
       "properties": {
         "id": "MWT-022",
         "code": "VTS-TKM-22",
@@ -427,7 +559,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [58.5940, 23.6280] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.594,
+          23.628
+        ]
+      },
       "properties": {
         "id": "MWT-023",
         "code": "VTS-MCT-23",
@@ -446,7 +584,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [43.4520, 12.6620] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.452,
+          12.662
+        ]
+      },
       "properties": {
         "id": "MWT-024",
         "code": "RDR-BAB-24",
@@ -465,7 +609,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [39.1450, 21.4820] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.145,
+          21.482
+        ]
+      },
       "properties": {
         "id": "MWT-025",
         "code": "VTS-JED-25",
@@ -484,7 +634,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [32.5610, 29.9520] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.561,
+          29.952
+        ]
+      },
       "properties": {
         "id": "MWT-026",
         "code": "VTS-SUZ-26",
@@ -503,7 +659,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [32.3120, 31.2640] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.312,
+          31.264
+        ]
+      },
       "properties": {
         "id": "MWT-027",
         "code": "VTS-PSD-27",
@@ -522,7 +684,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [29.0640, 41.2120] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.064,
+          41.212
+        ]
+      },
       "properties": {
         "id": "MWT-028",
         "code": "VTS-BSP-28",
@@ -541,7 +709,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-5.6050, 36.0120] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.605,
+          36.012
+        ]
+      },
       "properties": {
         "id": "MWT-029",
         "code": "VTS-GIB-29",
@@ -560,7 +734,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [1.3180, 51.1240] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.318,
+          51.124
+        ]
+      },
       "properties": {
         "id": "MWT-030",
         "code": "VTS-DOV-30",
@@ -579,7 +759,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [4.0950, 51.9760] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.095,
+          51.976
+        ]
+      },
       "properties": {
         "id": "MWT-031",
         "code": "VTS-RTM-31",
@@ -598,7 +784,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [103.8120, 1.2490] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.812,
+          1.249
+        ]
+      },
       "properties": {
         "id": "MWT-032",
         "code": "VTS-SIN-32",
@@ -617,7 +809,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [100.9960, 2.8880] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.996,
+          2.888
+        ]
+      },
       "properties": {
         "id": "MWT-033",
         "code": "AIS-MLC-33",
@@ -636,7 +834,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [114.1220, 22.2850] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.122,
+          22.285
+        ]
+      },
       "properties": {
         "id": "MWT-034",
         "code": "VTS-HKG-34",
@@ -655,7 +859,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [139.7720, 35.3410] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.772,
+          35.341
+        ]
+      },
       "properties": {
         "id": "MWT-035",
         "code": "VTS-TYO-35",
@@ -674,7 +884,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-74.0450, 40.4710] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.045,
+          40.471
+        ]
+      },
       "properties": {
         "id": "MWT-036",
         "code": "VTS-NYC-36",
@@ -688,6 +904,656 @@
         "vhfChannel": "CH 16 / CH 11",
         "frequencyBand": "S-Band Solid State",
         "operator": "US Coast Guard",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.028,
+          25.882
+        ]
+      },
+      "properties": {
+        "id": "MWT-037",
+        "code": "RDR-ABM-37",
+        "name": "Abu Musa Island Strait Surveillance Tower",
+        "towerType": "Naval Watchtower",
+        "country": "Iran",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 48,
+        "aisRangeNm": 72,
+        "heightM": 64,
+        "vhfChannel": "CH 16 / CH 71",
+        "frequencyBand": "S-Band Solid State",
+        "operator": "PMO / Coastal Command",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.318,
+          26.264
+        ]
+      },
+      "properties": {
+        "id": "MWT-038",
+        "code": "RDR-TNB-38",
+        "name": "Greater Tunb Maritime Radar Watchtower",
+        "towerType": "Coastal Radar Station",
+        "country": "Iran",
+        "waterBody": "Strait of Hormuz",
+        "radarRangeNm": 46,
+        "aisRangeNm": 68,
+        "heightM": 56,
+        "vhfChannel": "CH 16 / CH 69",
+        "frequencyBand": "X-Band & S-Band Radar",
+        "operator": "PMO Iran",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.362,
+          26.814
+        ]
+      },
+      "properties": {
+        "id": "MWT-039",
+        "code": "AIS-LVN-39",
+        "name": "Lavan Island Offshore Terminal AIS Tower",
+        "towerType": "AIS & Lighthouse Station",
+        "country": "Iran",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 36,
+        "aisRangeNm": 58,
+        "heightM": 44,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band + AIS Base",
+        "operator": "IOOC Marine Control",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.542,
+          25.898
+        ]
+      },
+      "properties": {
+        "id": "MWT-040",
+        "code": "RDR-SRI-40",
+        "name": "Sirri Island Oil Platform Radar Tower",
+        "towerType": "Coastal Radar Station",
+        "country": "Iran",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 40,
+        "aisRangeNm": 62,
+        "heightM": 50,
+        "vhfChannel": "CH 16 / CH 14",
+        "frequencyBand": "X-Band Dual Radar",
+        "operator": "IOOC Marine Control",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.631,
+          24.478
+        ]
+      },
+      "properties": {
+        "id": "MWT-041",
+        "code": "VTS-SOH-41",
+        "name": "Sohar Industrial Port VTS Control Tower",
+        "towerType": "VTS Control Center",
+        "country": "Oman",
+        "waterBody": "Gulf of Oman",
+        "radarRangeNm": 42,
+        "aisRangeNm": 66,
+        "heightM": 62,
+        "vhfChannel": "CH 16 / CH 11",
+        "frequencyBand": "X-Band & S-Band Radar",
+        "operator": "Sohar Port & Freezone",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.528,
+          22.568
+        ]
+      },
+      "properties": {
+        "id": "MWT-042",
+        "code": "RDR-SUR-42",
+        "name": "Sur Ras Al Hadd Oman Maritime Watchtower",
+        "towerType": "Coastal Radar Station",
+        "country": "Oman",
+        "waterBody": "Gulf of Oman",
+        "radarRangeNm": 50,
+        "aisRangeNm": 74,
+        "heightM": 68,
+        "vhfChannel": "CH 16 / CH 14",
+        "frequencyBand": "S-Band Long Range",
+        "operator": "Oman Maritime Security",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.006,
+          16.942
+        ]
+      },
+      "properties": {
+        "id": "MWT-043",
+        "code": "VTS-SLL-43",
+        "name": "Salalah Port Arabian Sea VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "Oman",
+        "waterBody": "Arabian Sea",
+        "radarRangeNm": 46,
+        "aisRangeNm": 70,
+        "heightM": 65,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band & S-Band Radar",
+        "operator": "Port of Salalah",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.371,
+          24.525
+        ]
+      },
+      "properties": {
+        "id": "MWT-044",
+        "code": "VTS-AUH-44",
+        "name": "Khalifa Port Abu Dhabi Marine VTS",
+        "towerType": "VTS Control Center",
+        "country": "UAE",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 40,
+        "aisRangeNm": 64,
+        "heightM": 68,
+        "vhfChannel": "CH 16 / CH 14",
+        "frequencyBand": "X-Band Harbor Radar",
+        "operator": "AD Ports Group",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.615,
+          25.032
+        ]
+      },
+      "properties": {
+        "id": "MWT-045",
+        "code": "VTS-HMD-45",
+        "name": "Hamad Port Qatar VTS Control Tower",
+        "towerType": "VTS Control Center",
+        "country": "Qatar",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 42,
+        "aisRangeNm": 65,
+        "heightM": 110,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "S-Band & X-Band",
+        "operator": "Mwani Qatar",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.654,
+          26.208
+        ]
+      },
+      "properties": {
+        "id": "MWT-046",
+        "code": "VTS-BAH-46",
+        "name": "Khalifa Bin Salman Port Bahrain VTS",
+        "towerType": "VTS Control Center",
+        "country": "Bahrain",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 36,
+        "aisRangeNm": 58,
+        "heightM": 54,
+        "vhfChannel": "CH 16 / CH 11",
+        "frequencyBand": "X-Band Coastal Radar",
+        "operator": "APM Terminals Bahrain",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.162,
+          29.068
+        ]
+      },
+      "properties": {
+        "id": "MWT-047",
+        "code": "VTS-KWI-47",
+        "name": "Mina Al Ahmadi Kuwait Oil Terminal VTS",
+        "towerType": "VTS Control Center",
+        "country": "Kuwait",
+        "waterBody": "Persian Gulf",
+        "radarRangeNm": 42,
+        "aisRangeNm": 64,
+        "heightM": 58,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band & S-Band",
+        "operator": "KOC Marine Control",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.875,
+          38.422
+        ]
+      },
+      "properties": {
+        "id": "MWT-048",
+        "code": "AIS-AST-48",
+        "name": "Astara North Coast Caspian Watchtower",
+        "towerType": "AIS & Lighthouse Station",
+        "country": "Iran",
+        "waterBody": "Caspian Sea",
+        "radarRangeNm": 32,
+        "aisRangeNm": 52,
+        "heightM": 42,
+        "vhfChannel": "CH 16 / CH 14",
+        "frequencyBand": "X-Band + AIS Base",
+        "operator": "PMO Iran",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.952,
+          36.912
+        ]
+      },
+      "properties": {
+        "id": "MWT-049",
+        "code": "RDR-TRK-49",
+        "name": "Bandar Torkaman SE Caspian Radar Station",
+        "towerType": "Coastal Radar Station",
+        "country": "Iran",
+        "waterBody": "Caspian Sea",
+        "radarRangeNm": 34,
+        "aisRangeNm": 54,
+        "heightM": 46,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band Coastal Radar",
+        "operator": "PMO Iran",
+        "status": "Standby"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.148,
+          43.612
+        ]
+      },
+      "properties": {
+        "id": "MWT-050",
+        "code": "VTS-AKT-50",
+        "name": "Aktau Port North Caspian VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "Kazakhstan",
+        "waterBody": "Caspian Sea",
+        "radarRangeNm": 40,
+        "aisRangeNm": 64,
+        "heightM": 58,
+        "vhfChannel": "CH 16 / CH 10",
+        "frequencyBand": "S-Band Solid State",
+        "operator": "Aktau Sea Port",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.518,
+          42.982
+        ]
+      },
+      "properties": {
+        "id": "MWT-051",
+        "code": "VTS-MKH-51",
+        "name": "Makhachkala Commercial Port VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "Russia",
+        "waterBody": "Caspian Sea",
+        "radarRangeNm": 36,
+        "aisRangeNm": 58,
+        "heightM": 52,
+        "vhfChannel": "CH 16 / CH 11",
+        "frequencyBand": "X-Band Harbor Radar",
+        "operator": "Rosmorport",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          66.972,
+          24.812
+        ]
+      },
+      "properties": {
+        "id": "MWT-052",
+        "code": "VTS-KHI-52",
+        "name": "Karachi Port Trust Arabian Sea VTS",
+        "towerType": "VTS Control Center",
+        "country": "Pakistan",
+        "waterBody": "Arabian Sea",
+        "radarRangeNm": 44,
+        "aisRangeNm": 68,
+        "heightM": 66,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band & S-Band",
+        "operator": "Karachi Port Trust",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.818,
+          18.925
+        ]
+      },
+      "properties": {
+        "id": "MWT-053",
+        "code": "VTS-BOM-53",
+        "name": "Mumbai & JNPT Marine Traffic Tower",
+        "towerType": "VTS Control Center",
+        "country": "India",
+        "waterBody": "Arabian Sea",
+        "radarRangeNm": 45,
+        "aisRangeNm": 70,
+        "heightM": 72,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "S-Band & X-Band",
+        "operator": "Mumbai Port Authority",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.842,
+          6.952
+        ]
+      },
+      "properties": {
+        "id": "MWT-054",
+        "code": "VTS-CMB-54",
+        "name": "Colombo Port Indian Ocean VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "Sri Lanka",
+        "waterBody": "Indian Ocean",
+        "radarRangeNm": 46,
+        "aisRangeNm": 72,
+        "heightM": 68,
+        "vhfChannel": "CH 16 / CH 14",
+        "frequencyBand": "S-Band Solid State",
+        "operator": "SLPA Marine Control",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.628,
+          37.938
+        ]
+      },
+      "properties": {
+        "id": "MWT-055",
+        "code": "VTS-PIR-55",
+        "name": "Piraeus Hellenic Aegean VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "Greece",
+        "waterBody": "Mediterranean",
+        "radarRangeNm": 42,
+        "aisRangeNm": 66,
+        "heightM": 62,
+        "vhfChannel": "CH 16 / CH 13",
+        "frequencyBand": "X-Band & S-Band",
+        "operator": "Hellenic Coast Guard",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.525,
+          35.898
+        ]
+      },
+      "properties": {
+        "id": "MWT-056",
+        "code": "VTS-MLA-56",
+        "name": "Valletta Grand Harbour Malta VTS",
+        "towerType": "VTS Control Center",
+        "country": "Malta",
+        "waterBody": "Mediterranean",
+        "radarRangeNm": 46,
+        "aisRangeNm": 70,
+        "heightM": 58,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "S-Band Coastal Radar",
+        "operator": "Transport Malta",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.662,
+          44.142
+        ]
+      },
+      "properties": {
+        "id": "MWT-057",
+        "code": "VTS-CND-57",
+        "name": "Constanta Black Sea VTS Control Tower",
+        "towerType": "VTS Control Center",
+        "country": "Romania",
+        "waterBody": "Black Sea",
+        "radarRangeNm": 40,
+        "aisRangeNm": 64,
+        "heightM": 56,
+        "vhfChannel": "CH 16 / CH 11",
+        "frequencyBand": "X-Band Coastal Radar",
+        "operator": "Romanian Naval Auth",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.798,
+          44.712
+        ]
+      },
+      "properties": {
+        "id": "MWT-058",
+        "code": "VTS-NVR-58",
+        "name": "Novorossiysk Black Sea VTS Center",
+        "towerType": "VTS Control Center",
+        "country": "Russia",
+        "waterBody": "Black Sea",
+        "radarRangeNm": 44,
+        "aisRangeNm": 68,
+        "heightM": 64,
+        "vhfChannel": "CH 16 / CH 09",
+        "frequencyBand": "S-Band & X-Band",
+        "operator": "Rosmorport",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.482,
+          53.882
+        ]
+      },
+      "properties": {
+        "id": "MWT-059",
+        "code": "VTS-HAM-59",
+        "name": "Cuxhaven Elbe Approach North Sea VTS",
+        "towerType": "VTS Control Center",
+        "country": "Germany",
+        "waterBody": "North Sea",
+        "radarRangeNm": 40,
+        "aisRangeNm": 64,
+        "heightM": 62,
+        "vhfChannel": "CH 16 / CH 71",
+        "frequencyBand": "X-Band TSS Radar",
+        "operator": "WSV Germany",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.842,
+          30.882
+        ]
+      },
+      "properties": {
+        "id": "MWT-060",
+        "code": "VTS-SHA-60",
+        "name": "Yangshan Deep-Water Shanghai VTS Tower",
+        "towerType": "VTS Control Center",
+        "country": "China",
+        "waterBody": "East China Sea",
+        "radarRangeNm": 48,
+        "aisRangeNm": 74,
+        "heightM": 86,
+        "vhfChannel": "CH 16 / CH 13",
+        "frequencyBand": "S-Band & X-Band",
+        "operator": "Shanghai MSA",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.068,
+          35.092
+        ]
+      },
+      "properties": {
+        "id": "MWT-061",
+        "code": "VTS-PUS-61",
+        "name": "Busan Korea Strait VTS Control Center",
+        "towerType": "VTS Control Center",
+        "country": "South Korea",
+        "waterBody": "Korea Strait",
+        "radarRangeNm": 46,
+        "aisRangeNm": 70,
+        "heightM": 74,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "S-Band Solid State",
+        "operator": "Korea Coast Guard",
+        "status": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.908,
+          9.358
+        ]
+      },
+      "properties": {
+        "id": "MWT-062",
+        "code": "VTS-PAN-62",
+        "name": "Cristobal Panama Canal Atlantic VTS",
+        "towerType": "VTS Control Center",
+        "country": "Panama",
+        "waterBody": "Caribbean Sea",
+        "radarRangeNm": 42,
+        "aisRangeNm": 66,
+        "heightM": 60,
+        "vhfChannel": "CH 16 / CH 12",
+        "frequencyBand": "X-Band & S-Band",
+        "operator": "Panama Canal Authority",
         "status": "Active"
       }
     }

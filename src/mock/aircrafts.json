@@ -4,12 +4,18 @@
     "dataset": "aircrafts",
     "title": "Global & Regional Aircrafts",
     "source": "mock",
-    "updatedAt": "2026-12-06T11:30:00Z"
+    "updatedAt": "2026-12-08T20:00:00Z"
   },
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [51.92, 34.85] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.92,
+          34.85
+        ]
+      },
       "properties": {
         "id": "AC-001",
         "icao24": "732104",
@@ -32,7 +38,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [54.85, 36.12] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.85,
+          36.12
+        ]
+      },
       "properties": {
         "id": "AC-002",
         "icao24": "733412",
@@ -55,7 +67,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [52.14, 31.42] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.14,
+          31.42
+        ]
+      },
       "properties": {
         "id": "AC-003",
         "icao24": "731889",
@@ -78,7 +96,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [54.15, 28.45] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.15,
+          28.45
+        ]
+      },
       "properties": {
         "id": "AC-004",
         "icao24": "734021",
@@ -101,7 +125,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [48.12, 37.88] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.12,
+          37.88
+        ]
+      },
       "properties": {
         "id": "AC-005",
         "icao24": "732844",
@@ -124,7 +154,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [49.45, 32.10] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.45,
+          32.1
+        ]
+      },
       "properties": {
         "id": "AC-006",
         "icao24": "735109",
@@ -147,7 +183,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [55.45, 25.72] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.45,
+          25.72
+        ]
+      },
       "properties": {
         "id": "AC-007",
         "icao24": "89614E",
@@ -170,7 +212,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [51.85, 25.95] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.85,
+          25.95
+        ]
+      },
       "properties": {
         "id": "AC-008",
         "icao24": "06A12F",
@@ -193,7 +241,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [58.95, 24.40] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.95,
+          24.4
+        ]
+      },
       "properties": {
         "id": "AC-009",
         "icao24": "70C0A4",
@@ -216,7 +270,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [53.62, 26.90] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.62,
+          26.9
+        ]
+      },
       "properties": {
         "id": "AC-010",
         "icao24": "8964B2",
@@ -239,7 +299,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [57.62, 29.85] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          57.62,
+          29.85
+        ]
+      },
       "properties": {
         "id": "AC-011",
         "icao24": "734910",
@@ -262,7 +328,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [59.88, 26.25] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.88,
+          26.25
+        ]
+      },
       "properties": {
         "id": "AC-012",
         "icao24": "731995",
@@ -285,7 +357,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [49.70, 37.38] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.7,
+          37.38
+        ]
+      },
       "properties": {
         "id": "AC-013",
         "icao24": "736201",
@@ -308,7 +386,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [44.22, 33.48] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.22,
+          33.48
+        ]
+      },
       "properties": {
         "id": "AC-014",
         "icao24": "72801B",
@@ -331,7 +415,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [46.30, 26.80] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.3,
+          26.8
+        ]
+      },
       "properties": {
         "id": "AC-015",
         "icao24": "71012D",
@@ -354,7 +444,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [49.95, 40.12] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.95,
+          40.12
+        ]
+      },
       "properties": {
         "id": "AC-016",
         "icao24": "60081A",
@@ -377,7 +473,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [39.12, 39.42] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.12,
+          39.42
+        ]
+      },
       "properties": {
         "id": "AC-017",
         "icao24": "4BA912",
@@ -400,7 +502,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [33.40, 31.85] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.4,
+          31.85
+        ]
+      },
       "properties": {
         "id": "AC-018",
         "icao24": "01020A",
@@ -423,7 +531,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [28.78, 41.15] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.78,
+          41.15
+        ]
+      },
       "properties": {
         "id": "AC-019",
         "icao24": "4BA841",
@@ -446,7 +560,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [11.45, 48.20] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.45,
+          48.2
+        ]
+      },
       "properties": {
         "id": "AC-020",
         "icao24": "3C65A1",
@@ -469,7 +589,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [4.95, 52.10] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.95,
+          52.1
+        ]
+      },
       "properties": {
         "id": "AC-021",
         "icao24": "484552",
@@ -492,7 +618,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-0.35, 51.48] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.35,
+          51.48
+        ]
+      },
       "properties": {
         "id": "AC-022",
         "icao24": "406A98",
@@ -515,7 +647,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [2.75, 48.62] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.75,
+          48.62
+        ]
+      },
       "properties": {
         "id": "AC-023",
         "icao24": "394A11",
@@ -538,7 +676,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.35, 49.55] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.35,
+          49.55
+        ]
+      },
       "properties": {
         "id": "AC-024",
         "icao24": "4D011C",
@@ -561,7 +705,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [14.20, 41.35] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.2,
+          41.35
+        ]
+      },
       "properties": {
         "id": "AC-025",
         "icao24": "30041F",
@@ -584,7 +734,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [23.80, 38.10] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.8,
+          38.1
+        ]
+      },
       "properties": {
         "id": "AC-026",
         "icao24": "46B821",
@@ -607,7 +763,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [7.80, 46.75] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.8,
+          46.75
+        ]
+      },
       "properties": {
         "id": "AC-027",
         "icao24": "4B1803",
@@ -630,7 +792,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.50, 52.10] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.5,
+          52.1
+        ]
+      },
       "properties": {
         "id": "AC-028",
         "icao24": "48AE12",
@@ -653,7 +821,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-3.40, 40.50] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.4,
+          40.5
+        ]
+      },
       "properties": {
         "id": "AC-029",
         "icao24": "34510C",
@@ -676,7 +850,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [38.90, 55.60] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.9,
+          55.6
+        ]
+      },
       "properties": {
         "id": "AC-030",
         "icao24": "15204B",
@@ -699,7 +879,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [75.80, 26.40] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.8,
+          26.4
+        ]
+      },
       "properties": {
         "id": "AC-031",
         "icao24": "800B14",
@@ -722,7 +908,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [101.85, 8.90] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.85,
+          8.9
+        ]
+      },
       "properties": {
         "id": "AC-032",
         "icao24": "76CD42",
@@ -745,7 +937,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [113.45, 21.85] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.45,
+          21.85
+        ]
+      },
       "properties": {
         "id": "AC-033",
         "icao24": "780912",
@@ -768,7 +966,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [138.90, 35.10] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.9,
+          35.1
+        ]
+      },
       "properties": {
         "id": "AC-034",
         "icao24": "86E211",
@@ -791,7 +995,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [127.15, 36.85] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.15,
+          36.85
+        ]
+      },
       "properties": {
         "id": "AC-035",
         "icao24": "71BC40",
@@ -814,7 +1024,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [117.10, 39.20] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1,
+          39.2
+        ]
+      },
       "properties": {
         "id": "AC-036",
         "icao24": "78120A",
@@ -837,7 +1053,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [100.45, 14.30] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.45,
+          14.3
+        ]
+      },
       "properties": {
         "id": "AC-037",
         "icao24": "88512F",
@@ -860,7 +1082,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [150.40, -33.20] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          150.4,
+          -33.2
+        ]
+      },
       "properties": {
         "id": "AC-038",
         "icao24": "7C6B12",
@@ -883,7 +1111,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-72.80, 40.95] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -72.8,
+          40.95
+        ]
+      },
       "properties": {
         "id": "AC-039",
         "icao24": "AA9102",
@@ -906,7 +1140,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-41.20, 51.40] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -41.2,
+          51.4
+        ]
+      },
       "properties": {
         "id": "AC-040",
         "icao24": "A51204",
@@ -929,7 +1169,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-88.40, 41.20] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.4,
+          41.2
+        ]
+      },
       "properties": {
         "id": "AC-041",
         "icao24": "A820F1",
@@ -952,7 +1198,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-116.50, 34.40] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -116.5,
+          34.4
+        ]
+      },
       "properties": {
         "id": "AC-042",
         "icao24": "AC4219",
@@ -975,7 +1227,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-47.80, -21.90] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8,
+          -21.9
+        ]
+      },
       "properties": {
         "id": "AC-043",
         "icao24": "E48A10",
@@ -998,7 +1256,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [38.90, 10.20] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.9,
+          10.2
+        ]
+      },
       "properties": {
         "id": "AC-044",
         "icao24": "04012A",
@@ -1021,7 +1285,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [27.45, -24.10] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.45,
+          -24.1
+        ]
+      },
       "properties": {
         "id": "AC-045",
         "icao24": "00B214",
@@ -1044,7 +1314,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [50.45, 29.10] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.45,
+          29.1
+        ]
+      },
       "properties": {
         "id": "AC-046",
         "icao24": "737120",
@@ -1067,7 +1343,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [68.20, 39.40] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68.2,
+          39.4
+        ]
+      },
       "properties": {
         "id": "AC-047",
         "icao24": "507C14",
@@ -1090,7 +1372,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [17.10, 48.35] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.1,
+          48.35
+        ]
+      },
       "properties": {
         "id": "AC-048",
         "icao24": "4409B1",
@@ -1109,6 +1397,2210 @@
         "verticalRateFpm": 700,
         "squawk": "5502",
         "status": "Climbing"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.4,
+          35.95
+        ]
+      },
+      "properties": {
+        "id": "AC-049",
+        "icao24": "7433DF",
+        "callsign": "IRA412",
+        "registration": "EP-XLF",
+        "airline": "Iran Air",
+        "aircraftType": "A320-200",
+        "category": "commercial",
+        "origin": "THR",
+        "originName": "Tehran Mehrabad",
+        "destination": "TBZ",
+        "destinationName": "Tabriz Intl",
+        "altitudeFt": 32000,
+        "speedKnots": 438,
+        "heading": 294,
+        "verticalRateFpm": 0,
+        "squawk": "1213",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.1,
+          33.4
+        ]
+      },
+      "properties": {
+        "id": "AC-050",
+        "icao24": "7434EE",
+        "callsign": "IRM218",
+        "registration": "EP-YQM",
+        "airline": "Mahan Air",
+        "aircraftType": "A340-300",
+        "category": "commercial",
+        "origin": "IKA",
+        "originName": "Tehran Imam Khomeini",
+        "destination": "DXB",
+        "destinationName": "Dubai Intl",
+        "altitudeFt": 35000,
+        "speedKnots": 476,
+        "heading": 154,
+        "verticalRateFpm": 0,
+        "squawk": "1350",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          57.2,
+          35.85
+        ]
+      },
+      "properties": {
+        "id": "AC-051",
+        "icao24": "7435FD",
+        "callsign": "IRB842",
+        "registration": "EP-ZVT",
+        "airline": "Iran Airtour",
+        "aircraftType": "A310-300",
+        "category": "commercial",
+        "origin": "MHD",
+        "originName": "Mashhad Intl",
+        "destination": "THR",
+        "destinationName": "Tehran Mehrabad",
+        "altitudeFt": 34000,
+        "speedKnots": 452,
+        "heading": 268,
+        "verticalRateFpm": 0,
+        "squawk": "1487",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.72,
+          32.15
+        ]
+      },
+      "properties": {
+        "id": "AC-052",
+        "icao24": "74370C",
+        "callsign": "EPG604",
+        "registration": "EP-AAA",
+        "airline": "Zagros Airlines",
+        "aircraftType": "MD-83",
+        "category": "commercial",
+        "origin": "IFN",
+        "originName": "Isfahan Intl",
+        "destination": "SYZ",
+        "destinationName": "Shiraz Intl",
+        "altitudeFt": 26000,
+        "speedKnots": 416,
+        "heading": 166,
+        "verticalRateFpm": -450,
+        "squawk": "1624",
+        "status": "Descending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.95,
+          34.1
+        ]
+      },
+      "properties": {
+        "id": "AC-053",
+        "icao24": "74381B",
+        "callsign": "CPN518",
+        "registration": "EP-BFH",
+        "airline": "Caspian Airlines",
+        "aircraftType": "B737-400",
+        "category": "commercial",
+        "origin": "KSH",
+        "originName": "Kermanshah",
+        "destination": "THR",
+        "destinationName": "Tehran Mehrabad",
+        "altitudeFt": 29000,
+        "speedKnots": 424,
+        "heading": 72,
+        "verticalRateFpm": 0,
+        "squawk": "1761",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.9,
+          30.85
+        ]
+      },
+      "properties": {
+        "id": "AC-054",
+        "icao24": "74392A",
+        "callsign": "IRC3720",
+        "registration": "EP-CKO",
+        "airline": "Iran Aseman",
+        "aircraftType": "ATR 72-600",
+        "category": "commercial",
+        "origin": "AZD",
+        "originName": "Yazd Airport",
+        "destination": "KER",
+        "destinationName": "Kerman Airport",
+        "altitudeFt": 19000,
+        "speedKnots": 272,
+        "heading": 132,
+        "verticalRateFpm": 0,
+        "squawk": "1898",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.45,
+          27.6
+        ]
+      },
+      "properties": {
+        "id": "AC-055",
+        "icao24": "743A39",
+        "callsign": "QSM1244",
+        "registration": "EP-DPV",
+        "airline": "Qeshm Air",
+        "aircraftType": "Fokker 100",
+        "category": "commercial",
+        "origin": "SYZ",
+        "originName": "Shiraz Intl",
+        "destination": "KIH",
+        "destinationName": "Kish Island Intl",
+        "altitudeFt": 27000,
+        "speedKnots": 396,
+        "heading": 154,
+        "verticalRateFpm": -600,
+        "squawk": "2035",
+        "status": "Descending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.4,
+          27.45
+        ]
+      },
+      "properties": {
+        "id": "AC-056",
+        "icao24": "743B48",
+        "callsign": "KIS740",
+        "registration": "EP-EUC",
+        "airline": "Kish Air",
+        "aircraftType": "A321-200",
+        "category": "commercial",
+        "origin": "BND",
+        "originName": "Bandar Abbas Intl",
+        "destination": "MHD",
+        "destinationName": "Mashhad Intl",
+        "altitudeFt": 31000,
+        "speedKnots": 444,
+        "heading": 24,
+        "verticalRateFpm": 950,
+        "squawk": "2172",
+        "status": "Climbing"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.65,
+          29.45
+        ]
+      },
+      "properties": {
+        "id": "AC-057",
+        "icao24": "743C57",
+        "callsign": "KZR902",
+        "registration": "EP-FZJ",
+        "airline": "Karun Airlines",
+        "aircraftType": "Fokker 100",
+        "category": "commercial",
+        "origin": "BUZ",
+        "originName": "Bushehr Airport",
+        "destination": "AWZ",
+        "destinationName": "Ahvaz Intl",
+        "altitudeFt": 24000,
+        "speedKnots": 382,
+        "heading": 318,
+        "verticalRateFpm": 0,
+        "squawk": "2309",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.15,
+          25.9
+        ]
+      },
+      "properties": {
+        "id": "AC-058",
+        "icao24": "743D66",
+        "callsign": "PYA2210",
+        "registration": "EP-GEQ",
+        "airline": "Pouya Air Cargo",
+        "aircraftType": "Il-76TD",
+        "category": "cargo",
+        "origin": "ZBR",
+        "originName": "Chabahar Konarak",
+        "destination": "IKA",
+        "destinationName": "Tehran Imam Khomeini",
+        "altitudeFt": 29000,
+        "speedKnots": 412,
+        "heading": 316,
+        "verticalRateFpm": 0,
+        "squawk": "2446",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.1,
+          36.7
+        ]
+      },
+      "properties": {
+        "id": "AC-059",
+        "icao24": "743E75",
+        "callsign": "IRG405",
+        "registration": "EP-HJX",
+        "airline": "Iran Coast Guard Aviation",
+        "aircraftType": "AW139",
+        "category": "helicopter",
+        "origin": "SRY",
+        "originName": "Sari Airport",
+        "destination": "RAS",
+        "destinationName": "Rasht Airport",
+        "altitudeFt": 4200,
+        "speedKnots": 142,
+        "heading": 286,
+        "verticalRateFpm": 0,
+        "squawk": "2583",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.95,
+          26.62
+        ]
+      },
+      "properties": {
+        "id": "AC-060",
+        "icao24": "743F84",
+        "callsign": "IRN881",
+        "registration": "N-IOE",
+        "airline": "Persian Gulf Offshore",
+        "aircraftType": "AW139",
+        "category": "helicopter",
+        "origin": "BND",
+        "originName": "Bandar Abbas",
+        "destination": "GSM",
+        "destinationName": "Qeshm Island",
+        "altitudeFt": 2400,
+        "speedKnots": 134,
+        "heading": 232,
+        "verticalRateFpm": 0,
+        "squawk": "2720",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.68,
+          27.22
+        ]
+      },
+      "properties": {
+        "id": "AC-061",
+        "icao24": "744093",
+        "callsign": "NIOC14",
+        "registration": "EP-JTL",
+        "airline": "NIOC Aviation",
+        "aircraftType": "AW139",
+        "category": "helicopter",
+        "origin": "PGU",
+        "originName": "Asaluyeh Airport",
+        "destination": "PGU",
+        "destinationName": "South Pars Rig 9",
+        "altitudeFt": 1800,
+        "speedKnots": 128,
+        "heading": 210,
+        "verticalRateFpm": 0,
+        "squawk": "2857",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.3,
+          24.95
+        ]
+      },
+      "properties": {
+        "id": "AC-062",
+        "icao24": "7441A2",
+        "callsign": "UAE408",
+        "registration": "A6-KYS",
+        "airline": "Emirates",
+        "aircraftType": "B777-300ER",
+        "category": "commercial",
+        "origin": "DXB",
+        "originName": "Dubai Intl",
+        "destination": "MEL",
+        "destinationName": "Melbourne Airport",
+        "altitudeFt": 33000,
+        "speedKnots": 488,
+        "heading": 124,
+        "verticalRateFpm": 800,
+        "squawk": "2994",
+        "status": "Climbing"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.25,
+          24.65
+        ]
+      },
+      "properties": {
+        "id": "AC-063",
+        "icao24": "7442B1",
+        "callsign": "UAE163",
+        "registration": "A6-LDZ",
+        "airline": "Emirates",
+        "aircraftType": "A380-800",
+        "category": "commercial",
+        "origin": "DXB",
+        "originName": "Dubai Intl",
+        "destination": "BOM",
+        "destinationName": "Mumbai Intl",
+        "altitudeFt": 35000,
+        "speedKnots": 496,
+        "heading": 114,
+        "verticalRateFpm": 0,
+        "squawk": "3131",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          57.85,
+          23.95
+        ]
+      },
+      "properties": {
+        "id": "AC-064",
+        "icao24": "7443C0",
+        "callsign": "OMA314",
+        "registration": "A4O-MIG",
+        "airline": "Oman Air",
+        "aircraftType": "B737-800",
+        "category": "commercial",
+        "origin": "MCT",
+        "originName": "Muscat Intl",
+        "destination": "DXB",
+        "destinationName": "Dubai Intl",
+        "altitudeFt": 24000,
+        "speedKnots": 418,
+        "heading": 304,
+        "verticalRateFpm": 0,
+        "squawk": "3268",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.65,
+          23.25
+        ]
+      },
+      "properties": {
+        "id": "AC-065",
+        "icao24": "7444CF",
+        "callsign": "OMA701",
+        "registration": "A4O-NNN",
+        "airline": "Oman Air",
+        "aircraftType": "B787-9",
+        "category": "commercial",
+        "origin": "MCT",
+        "originName": "Muscat Intl",
+        "destination": "BKK",
+        "destinationName": "Bangkok Suvarnabhumi",
+        "altitudeFt": 37000,
+        "speedKnots": 492,
+        "heading": 108,
+        "verticalRateFpm": 0,
+        "squawk": "3405",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.2,
+          25.45
+        ]
+      },
+      "properties": {
+        "id": "AC-066",
+        "icao24": "7445DE",
+        "callsign": "QTR814",
+        "registration": "A7-OSU",
+        "airline": "Qatar Airways",
+        "aircraftType": "A350-1000",
+        "category": "commercial",
+        "origin": "DOH",
+        "originName": "Hamad Intl",
+        "destination": "HKG",
+        "destinationName": "Hong Kong Intl",
+        "altitudeFt": 35000,
+        "speedKnots": 494,
+        "heading": 96,
+        "verticalRateFpm": 0,
+        "squawk": "3542",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.45,
+          26.85
+        ]
+      },
+      "properties": {
+        "id": "AC-067",
+        "icao24": "7446ED",
+        "callsign": "GFA212",
+        "registration": "N-PXB",
+        "airline": "Gulf Air",
+        "aircraftType": "B787-9",
+        "category": "commercial",
+        "origin": "BAH",
+        "originName": "Bahrain Intl",
+        "destination": "LHR",
+        "destinationName": "London Heathrow",
+        "altitudeFt": 36000,
+        "speedKnots": 482,
+        "heading": 314,
+        "verticalRateFpm": 0,
+        "squawk": "3679",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.35,
+          29.6
+        ]
+      },
+      "properties": {
+        "id": "AC-068",
+        "icao24": "7447FC",
+        "callsign": "KAC103",
+        "registration": "N-QCI",
+        "airline": "Kuwait Airways",
+        "aircraftType": "A330-900",
+        "category": "commercial",
+        "origin": "KWI",
+        "originName": "Kuwait Intl",
+        "destination": "CDG",
+        "destinationName": "Paris CDG",
+        "altitudeFt": 36000,
+        "speedKnots": 478,
+        "heading": 312,
+        "verticalRateFpm": 0,
+        "squawk": "3816",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.15,
+          25.15
+        ]
+      },
+      "properties": {
+        "id": "AC-069",
+        "icao24": "74490B",
+        "callsign": "ETD77",
+        "registration": "A6-RHP",
+        "airline": "Etihad Airways",
+        "aircraftType": "A350-1000",
+        "category": "commercial",
+        "origin": "AUH",
+        "originName": "Zayed Intl",
+        "destination": "JFK",
+        "destinationName": "New York JFK",
+        "altitudeFt": 34000,
+        "speedKnots": 486,
+        "heading": 326,
+        "verticalRateFpm": 700,
+        "squawk": "3953",
+        "status": "Climbing"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.65,
+          25.35
+        ]
+      },
+      "properties": {
+        "id": "AC-070",
+        "icao24": "744A1A",
+        "callsign": "FDB512",
+        "registration": "A6-SMW",
+        "airline": "flydubai",
+        "aircraftType": "B737-800",
+        "category": "commercial",
+        "origin": "DXB",
+        "originName": "Dubai Intl",
+        "destination": "MCT",
+        "destinationName": "Muscat Intl",
+        "altitudeFt": 21000,
+        "speedKnots": 398,
+        "heading": 128,
+        "verticalRateFpm": -500,
+        "squawk": "4090",
+        "status": "Descending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4,
+          25.25
+        ]
+      },
+      "properties": {
+        "id": "AC-071",
+        "icao24": "744B29",
+        "callsign": "SVA115",
+        "registration": "N-TRD",
+        "airline": "Saudia",
+        "aircraftType": "B787-10",
+        "category": "commercial",
+        "origin": "RUH",
+        "originName": "King Khalid Intl",
+        "destination": "LHR",
+        "destinationName": "London Heathrow",
+        "altitudeFt": 38000,
+        "speedKnots": 490,
+        "heading": 318,
+        "verticalRateFpm": 0,
+        "squawk": "4227",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.2,
+          23.4
+        ]
+      },
+      "properties": {
+        "id": "AC-072",
+        "icao24": "744C38",
+        "callsign": "SVA309",
+        "registration": "N-UWK",
+        "airline": "Saudia",
+        "aircraftType": "A330-300",
+        "category": "commercial",
+        "origin": "JED",
+        "originName": "King Abdulaziz Intl",
+        "destination": "CAI",
+        "destinationName": "Cairo Intl",
+        "altitudeFt": 36000,
+        "speedKnots": 468,
+        "heading": 322,
+        "verticalRateFpm": 0,
+        "squawk": "4364",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.6,
+          32.85
+        ]
+      },
+      "properties": {
+        "id": "AC-073",
+        "icao24": "744D47",
+        "callsign": "IAW145",
+        "registration": "N-VBR",
+        "airline": "Iraqi Airways",
+        "aircraftType": "A320-200",
+        "category": "commercial",
+        "origin": "BGW",
+        "originName": "Baghdad Intl",
+        "destination": "AMM",
+        "destinationName": "Amman Queen Alia",
+        "altitudeFt": 32000,
+        "speedKnots": 434,
+        "heading": 258,
+        "verticalRateFpm": 0,
+        "squawk": "4501",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8,
+          32.1
+        ]
+      },
+      "properties": {
+        "id": "AC-074",
+        "icao24": "744E56",
+        "callsign": "RJA111",
+        "registration": "N-WGY",
+        "airline": "Royal Jordanian",
+        "aircraftType": "B787-8",
+        "category": "commercial",
+        "origin": "AMM",
+        "originName": "Amman Queen Alia",
+        "destination": "LHR",
+        "destinationName": "London Heathrow",
+        "altitudeFt": 36000,
+        "speedKnots": 476,
+        "heading": 308,
+        "verticalRateFpm": 0,
+        "squawk": "4638",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.8,
+          40.85
+        ]
+      },
+      "properties": {
+        "id": "AC-075",
+        "icao24": "744F65",
+        "callsign": "TGZ782",
+        "registration": "N-XLF",
+        "airline": "Georgian Airways",
+        "aircraftType": "B737-800",
+        "category": "commercial",
+        "origin": "TBS",
+        "originName": "Tbilisi Intl",
+        "destination": "DXB",
+        "destinationName": "Dubai Intl",
+        "altitudeFt": 35000,
+        "speedKnots": 446,
+        "heading": 152,
+        "verticalRateFpm": 0,
+        "squawk": "4775",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.2,
+          41.4
+        ]
+      },
+      "properties": {
+        "id": "AC-076",
+        "icao24": "745074",
+        "callsign": "AHY101",
+        "registration": "N-YQM",
+        "airline": "Azerbaijan Airlines",
+        "aircraftType": "B787-8",
+        "category": "commercial",
+        "origin": "GYD",
+        "originName": "Baku Intl",
+        "destination": "LHR",
+        "destinationName": "London Heathrow",
+        "altitudeFt": 38000,
+        "speedKnots": 488,
+        "heading": 298,
+        "verticalRateFpm": 0,
+        "squawk": "4912",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          64.5,
+          39.8
+        ]
+      },
+      "properties": {
+        "id": "AC-077",
+        "icao24": "745183",
+        "callsign": "UZB201",
+        "registration": "N-ZVT",
+        "airline": "Uzbekistan Airways",
+        "aircraftType": "B787-8",
+        "category": "commercial",
+        "origin": "TAS",
+        "originName": "Tashkent Intl",
+        "destination": "FRA",
+        "destinationName": "Frankfurt Intl",
+        "altitudeFt": 38000,
+        "speedKnots": 484,
+        "heading": 296,
+        "verticalRateFpm": 0,
+        "squawk": "5049",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.4,
+          35.1
+        ]
+      },
+      "properties": {
+        "id": "AC-078",
+        "icao24": "745292",
+        "callsign": "MJET77",
+        "registration": "N-AAA",
+        "airline": "Executive Gulf",
+        "aircraftType": "G650",
+        "category": "private",
+        "origin": "DXB",
+        "originName": "Dubai Al Maktoum",
+        "destination": "ZRH",
+        "destinationName": "Zurich Airport",
+        "altitudeFt": 43000,
+        "speedKnots": 512,
+        "heading": 316,
+        "verticalRateFpm": 0,
+        "squawk": "5186",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.8,
+          36.4
+        ]
+      },
+      "properties": {
+        "id": "AC-079",
+        "icao24": "7453A1",
+        "callsign": "THY788",
+        "registration": "TC-BFH",
+        "airline": "Turkish Airlines",
+        "aircraftType": "A330-300",
+        "category": "commercial",
+        "origin": "IST",
+        "originName": "Istanbul Airport",
+        "destination": "DXB",
+        "destinationName": "Dubai Intl",
+        "altitudeFt": 37000,
+        "speedKnots": 482,
+        "heading": 128,
+        "verticalRateFpm": 0,
+        "squawk": "5323",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.2,
+          38.9
+        ]
+      },
+      "properties": {
+        "id": "AC-080",
+        "icao24": "7454B0",
+        "callsign": "THY1952",
+        "registration": "TC-CKO",
+        "airline": "Turkish Airlines",
+        "aircraftType": "A321neo",
+        "category": "commercial",
+        "origin": "IST",
+        "originName": "Istanbul Airport",
+        "destination": "DOH",
+        "destinationName": "Hamad Intl",
+        "altitudeFt": 35000,
+        "speedKnots": 456,
+        "heading": 134,
+        "verticalRateFpm": 0,
+        "squawk": "5460",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.9,
+          36.2
+        ]
+      },
+      "properties": {
+        "id": "AC-081",
+        "icao24": "7455BF",
+        "callsign": "PGT724",
+        "registration": "TC-DPV",
+        "airline": "Pegasus Airlines",
+        "aircraftType": "A320neo",
+        "category": "commercial",
+        "origin": "SAW",
+        "originName": "Istanbul Sabiha",
+        "destination": "CAI",
+        "destinationName": "Cairo Intl",
+        "altitudeFt": 34000,
+        "speedKnots": 442,
+        "heading": 184,
+        "verticalRateFpm": 0,
+        "squawk": "5597",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.8,
+          48.1
+        ]
+      },
+      "properties": {
+        "id": "AC-082",
+        "icao24": "7456CE",
+        "callsign": "AUA063",
+        "registration": "N-EUC",
+        "airline": "Austrian Airlines",
+        "aircraftType": "B777-200ER",
+        "category": "commercial",
+        "origin": "VIE",
+        "originName": "Vienna Intl",
+        "destination": "PEK",
+        "destinationName": "Beijing Capital",
+        "altitudeFt": 35000,
+        "speedKnots": 488,
+        "heading": 68,
+        "verticalRateFpm": 0,
+        "squawk": "5734",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.4,
+          52.35
+        ]
+      },
+      "properties": {
+        "id": "AC-083",
+        "icao24": "7457DD",
+        "callsign": "DLH716",
+        "registration": "N-FZJ",
+        "airline": "Lufthansa",
+        "aircraftType": "A350-900",
+        "category": "commercial",
+        "origin": "MUC",
+        "originName": "Munich Airport",
+        "destination": "HND",
+        "destinationName": "Tokyo Haneda",
+        "altitudeFt": 37000,
+        "speedKnots": 496,
+        "heading": 56,
+        "verticalRateFpm": 0,
+        "squawk": "5871",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.1,
+          45.65
+        ]
+      },
+      "properties": {
+        "id": "AC-084",
+        "icao24": "7458EC",
+        "callsign": "ITY610",
+        "registration": "N-GEQ",
+        "airline": "ITA Airways",
+        "aircraftType": "A350-900",
+        "category": "commercial",
+        "origin": "FCO",
+        "originName": "Rome Fiumicino",
+        "destination": "JFK",
+        "destinationName": "New York JFK",
+        "altitudeFt": 36000,
+        "speedKnots": 484,
+        "heading": 306,
+        "verticalRateFpm": 0,
+        "squawk": "6008",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.8,
+          44.2
+        ]
+      },
+      "properties": {
+        "id": "AC-085",
+        "icao24": "7459FB",
+        "callsign": "AFR006",
+        "registration": "N-HJX",
+        "airline": "Air France",
+        "aircraftType": "A350-900",
+        "category": "commercial",
+        "origin": "CDG",
+        "originName": "Paris CDG",
+        "destination": "JFK",
+        "destinationName": "New York JFK",
+        "altitudeFt": 36000,
+        "speedKnots": 488,
+        "heading": 286,
+        "verticalRateFpm": 0,
+        "squawk": "6145",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.9,
+          53.1
+        ]
+      },
+      "properties": {
+        "id": "AC-086",
+        "icao24": "745B0A",
+        "callsign": "BAW117",
+        "registration": "N-IOE",
+        "airline": "British Airways",
+        "aircraftType": "B777-300ER",
+        "category": "commercial",
+        "origin": "LHR",
+        "originName": "London Heathrow",
+        "destination": "JFK",
+        "destinationName": "New York JFK",
+        "altitudeFt": 34000,
+        "speedKnots": 482,
+        "heading": 294,
+        "verticalRateFpm": 0,
+        "squawk": "6282",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.1,
+          55.65
+        ]
+      },
+      "properties": {
+        "id": "AC-087",
+        "icao24": "745C19",
+        "callsign": "SAS925",
+        "registration": "N-JTL",
+        "airline": "SAS Scandinavian",
+        "aircraftType": "A350-900",
+        "category": "commercial",
+        "origin": "CPH",
+        "originName": "Copenhagen",
+        "destination": "IAD",
+        "destinationName": "Washington Dulles",
+        "altitudeFt": 36000,
+        "speedKnots": 486,
+        "heading": 296,
+        "verticalRateFpm": 0,
+        "squawk": "6419",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.8,
+          60.1
+        ]
+      },
+      "properties": {
+        "id": "AC-088",
+        "icao24": "745D28",
+        "callsign": "FIN073",
+        "registration": "N-KYS",
+        "airline": "Finnair",
+        "aircraftType": "A350-900",
+        "category": "commercial",
+        "origin": "HEL",
+        "originName": "Helsinki Vantaa",
+        "destination": "HND",
+        "destinationName": "Tokyo Haneda",
+        "altitudeFt": 37000,
+        "speedKnots": 494,
+        "heading": 72,
+        "verticalRateFpm": 0,
+        "squawk": "6556",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.4,
+          44.8
+        ]
+      },
+      "properties": {
+        "id": "AC-089",
+        "icao24": "745E37",
+        "callsign": "ASL114",
+        "registration": "N-LDZ",
+        "airline": "Air Serbia",
+        "aircraftType": "A330-200",
+        "category": "commercial",
+        "origin": "BEG",
+        "originName": "Belgrade",
+        "destination": "JFK",
+        "destinationName": "New York JFK",
+        "altitudeFt": 36000,
+        "speedKnots": 478,
+        "heading": 304,
+        "verticalRateFpm": 0,
+        "squawk": "6693",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.2,
+          38.9
+        ]
+      },
+      "properties": {
+        "id": "AC-090",
+        "icao24": "745F46",
+        "callsign": "TAP209",
+        "registration": "N-MIG",
+        "airline": "TAP Air Portugal",
+        "aircraftType": "A330-900",
+        "category": "commercial",
+        "origin": "LIS",
+        "originName": "Lisbon Airport",
+        "destination": "GRU",
+        "destinationName": "Sao Paulo",
+        "altitudeFt": 35000,
+        "speedKnots": 476,
+        "heading": 214,
+        "verticalRateFpm": 0,
+        "squawk": "6830",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.8,
+          59.4
+        ]
+      },
+      "properties": {
+        "id": "AC-091",
+        "icao24": "746055",
+        "callsign": "UPS214",
+        "registration": "N-NNN",
+        "airline": "UPS Airlines",
+        "aircraftType": "B747-8F",
+        "category": "cargo",
+        "origin": "CGN",
+        "originName": "Cologne Bonn",
+        "destination": "ICN",
+        "destinationName": "Seoul Incheon",
+        "altitudeFt": 33000,
+        "speedKnots": 492,
+        "heading": 64,
+        "verticalRateFpm": 0,
+        "squawk": "6967",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.2,
+          47.9
+        ]
+      },
+      "properties": {
+        "id": "AC-092",
+        "icao24": "746164",
+        "callsign": "VJT742",
+        "registration": "N-OSU",
+        "airline": "VistaJet",
+        "aircraftType": "G650",
+        "category": "private",
+        "origin": "GVA",
+        "originName": "Geneva Airport",
+        "destination": "DXB",
+        "destinationName": "Dubai Intl",
+        "altitudeFt": 45000,
+        "speedKnots": 514,
+        "heading": 118,
+        "verticalRateFpm": 0,
+        "squawk": "7104",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.2,
+          44.6
+        ]
+      },
+      "properties": {
+        "id": "AC-093",
+        "icao24": "746273",
+        "callsign": "ROT301",
+        "registration": "N-PXB",
+        "airline": "TAROM",
+        "aircraftType": "B737-800",
+        "category": "commercial",
+        "origin": "OTP",
+        "originName": "Bucharest",
+        "destination": "FRA",
+        "destinationName": "Frankfurt Intl",
+        "altitudeFt": 34000,
+        "speedKnots": 440,
+        "heading": 296,
+        "verticalRateFpm": 0,
+        "squawk": "7241",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.4,
+          21.8
+        ]
+      },
+      "properties": {
+        "id": "AC-094",
+        "icao24": "746382",
+        "callsign": "AIC101",
+        "registration": "N-QCI",
+        "airline": "Air India",
+        "aircraftType": "A350-900",
+        "category": "commercial",
+        "origin": "DEL",
+        "originName": "Delhi Intl",
+        "destination": "JFK",
+        "destinationName": "New York JFK",
+        "altitudeFt": 36000,
+        "speedKnots": 492,
+        "heading": 314,
+        "verticalRateFpm": 0,
+        "squawk": "7378",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.8,
+          14.2
+        ]
+      },
+      "properties": {
+        "id": "AC-095",
+        "icao24": "746491",
+        "callsign": "IGO612",
+        "registration": "N-RHP",
+        "airline": "IndiGo",
+        "aircraftType": "A321neo",
+        "category": "commercial",
+        "origin": "BLR",
+        "originName": "Bengaluru",
+        "destination": "DXB",
+        "destinationName": "Dubai Intl",
+        "altitudeFt": 36000,
+        "speedKnots": 458,
+        "heading": 296,
+        "verticalRateFpm": 0,
+        "squawk": "7515",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.4,
+          22.6
+        ]
+      },
+      "properties": {
+        "id": "AC-096",
+        "icao24": "7465A0",
+        "callsign": "SIA406",
+        "registration": "N-SMW",
+        "airline": "Singapore Airlines",
+        "aircraftType": "A380-800",
+        "category": "commercial",
+        "origin": "SIN",
+        "originName": "Singapore Changi",
+        "destination": "DEL",
+        "destinationName": "Delhi Intl",
+        "altitudeFt": 38000,
+        "speedKnots": 498,
+        "heading": 316,
+        "verticalRateFpm": 0,
+        "squawk": "7652",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          92.5,
+          18.4
+        ]
+      },
+      "properties": {
+        "id": "AC-097",
+        "icao24": "7466AF",
+        "callsign": "THA916",
+        "registration": "N-TRD",
+        "airline": "Thai Airways",
+        "aircraftType": "B777-300ER",
+        "category": "commercial",
+        "origin": "BKK",
+        "originName": "Bangkok",
+        "destination": "LHR",
+        "destinationName": "London Heathrow",
+        "altitudeFt": 36000,
+        "speedKnots": 490,
+        "heading": 304,
+        "verticalRateFpm": 0,
+        "squawk": "1189",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.2,
+          13.8
+        ]
+      },
+      "properties": {
+        "id": "AC-098",
+        "icao24": "7467BE",
+        "callsign": "HVN051",
+        "registration": "N-UWK",
+        "airline": "Vietnam Airlines",
+        "aircraftType": "B787-9",
+        "category": "commercial",
+        "origin": "SGN",
+        "originName": "Ho Chi Minh",
+        "destination": "LHR",
+        "destinationName": "London Heathrow",
+        "altitudeFt": 36000,
+        "speedKnots": 488,
+        "heading": 308,
+        "verticalRateFpm": 0,
+        "squawk": "1326",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.6,
+          26.4
+        ]
+      },
+      "properties": {
+        "id": "AC-099",
+        "icao24": "7468CD",
+        "callsign": "CSN327",
+        "registration": "N-VBR",
+        "airline": "China Southern",
+        "aircraftType": "A350-900",
+        "category": "commercial",
+        "origin": "CAN",
+        "originName": "Guangzhou",
+        "destination": "LAX",
+        "destinationName": "Los Angeles Intl",
+        "altitudeFt": 37000,
+        "speedKnots": 494,
+        "heading": 52,
+        "verticalRateFpm": 0,
+        "squawk": "1463",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.8,
+          34.2
+        ]
+      },
+      "properties": {
+        "id": "AC-100",
+        "icao24": "7469DC",
+        "callsign": "CCA981",
+        "registration": "N-WGY",
+        "airline": "Air China",
+        "aircraftType": "B747-8I",
+        "category": "commercial",
+        "origin": "PEK",
+        "originName": "Beijing Capital",
+        "destination": "JFK",
+        "destinationName": "New York JFK",
+        "altitudeFt": 35000,
+        "speedKnots": 502,
+        "heading": 28,
+        "verticalRateFpm": 0,
+        "squawk": "1600",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4,
+          26.2
+        ]
+      },
+      "properties": {
+        "id": "AC-101",
+        "icao24": "746AEB",
+        "callsign": "EVA032",
+        "registration": "N-XLF",
+        "airline": "EVA Air",
+        "aircraftType": "B777-300ER",
+        "category": "commercial",
+        "origin": "TPE",
+        "originName": "Taipei Taoyuan",
+        "destination": "JFK",
+        "destinationName": "New York JFK",
+        "altitudeFt": 35000,
+        "speedKnots": 492,
+        "heading": 42,
+        "verticalRateFpm": 0,
+        "squawk": "1737",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.5,
+          35.8
+        ]
+      },
+      "properties": {
+        "id": "AC-102",
+        "icao24": "746BFA",
+        "callsign": "JAL043",
+        "registration": "N-YQM",
+        "airline": "Japan Airlines",
+        "aircraftType": "A350-1000",
+        "category": "commercial",
+        "origin": "HND",
+        "originName": "Tokyo Haneda",
+        "destination": "LHR",
+        "destinationName": "London Heathrow",
+        "altitudeFt": 37000,
+        "speedKnots": 496,
+        "heading": 332,
+        "verticalRateFpm": 0,
+        "squawk": "1874",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.4,
+          31.2
+        ]
+      },
+      "properties": {
+        "id": "AC-103",
+        "icao24": "746D09",
+        "callsign": "FDX92",
+        "registration": "N-ZVT",
+        "airline": "FedEx Express",
+        "aircraftType": "B777F",
+        "category": "cargo",
+        "origin": "KIX",
+        "originName": "Osaka Kansai",
+        "destination": "MEM",
+        "destinationName": "Memphis Intl",
+        "altitudeFt": 34000,
+        "speedKnots": 488,
+        "heading": 54,
+        "verticalRateFpm": 0,
+        "squawk": "2011",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.6,
+          -2.4
+        ]
+      },
+      "properties": {
+        "id": "AC-104",
+        "icao24": "746E18",
+        "callsign": "GIA088",
+        "registration": "N-AAA",
+        "airline": "Garuda Indonesia",
+        "aircraftType": "B777-300ER",
+        "category": "commercial",
+        "origin": "CGK",
+        "originName": "Jakarta",
+        "destination": "AMS",
+        "destinationName": "Amsterdam Schiphol",
+        "altitudeFt": 36000,
+        "speedKnots": 486,
+        "heading": 314,
+        "verticalRateFpm": 0,
+        "squawk": "2148",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.2,
+          -24.8
+        ]
+      },
+      "properties": {
+        "id": "AC-105",
+        "icao24": "746F27",
+        "callsign": "QFA009",
+        "registration": "N-BFH",
+        "airline": "Qantas",
+        "aircraftType": "A380-800",
+        "category": "commercial",
+        "origin": "SYD",
+        "originName": "Sydney Intl",
+        "destination": "SIN",
+        "destinationName": "Singapore Changi",
+        "altitudeFt": 38000,
+        "speedKnots": 502,
+        "heading": 312,
+        "verticalRateFpm": 0,
+        "squawk": "2285",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          67.8,
+          27.6
+        ]
+      },
+      "properties": {
+        "id": "AC-106",
+        "icao24": "747036",
+        "callsign": "PIA785",
+        "registration": "N-CKO",
+        "airline": "Pakistan Intl",
+        "aircraftType": "B777-200ER",
+        "category": "commercial",
+        "origin": "ISB",
+        "originName": "Islamabad",
+        "destination": "LHR",
+        "destinationName": "London Heathrow",
+        "altitudeFt": 36000,
+        "speedKnots": 480,
+        "heading": 304,
+        "verticalRateFpm": 0,
+        "squawk": "2422",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4,
+          5.2
+        ]
+      },
+      "properties": {
+        "id": "AC-107",
+        "icao24": "747145",
+        "callsign": "ETH500",
+        "registration": "N-DPV",
+        "airline": "Ethiopian Airlines",
+        "aircraftType": "B787-9",
+        "category": "commercial",
+        "origin": "ADD",
+        "originName": "Addis Ababa",
+        "destination": "IAD",
+        "destinationName": "Washington Dulles",
+        "altitudeFt": 36000,
+        "speedKnots": 486,
+        "heading": 312,
+        "verticalRateFpm": 0,
+        "squawk": "2559",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.9,
+          -1.8
+        ]
+      },
+      "properties": {
+        "id": "AC-108",
+        "icao24": "747254",
+        "callsign": "KQA100",
+        "registration": "N-EUC",
+        "airline": "Kenya Airways",
+        "aircraftType": "B787-8",
+        "category": "commercial",
+        "origin": "NBO",
+        "originName": "Nairobi",
+        "destination": "LHR",
+        "destinationName": "London Heathrow",
+        "altitudeFt": 36000,
+        "speedKnots": 482,
+        "heading": 332,
+        "verticalRateFpm": 0,
+        "squawk": "2696",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.8,
+          33.4
+        ]
+      },
+      "properties": {
+        "id": "AC-109",
+        "icao24": "747363",
+        "callsign": "RAM200",
+        "registration": "N-FZJ",
+        "airline": "Royal Air Maroc",
+        "aircraftType": "B787-9",
+        "category": "commercial",
+        "origin": "CMN",
+        "originName": "Casablanca",
+        "destination": "JFK",
+        "destinationName": "New York JFK",
+        "altitudeFt": 36000,
+        "speedKnots": 484,
+        "heading": 286,
+        "verticalRateFpm": 0,
+        "squawk": "2833",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.4,
+          -24.2
+        ]
+      },
+      "properties": {
+        "id": "AC-110",
+        "icao24": "747472",
+        "callsign": "SAA226",
+        "registration": "N-GEQ",
+        "airline": "South African",
+        "aircraftType": "A330-300",
+        "category": "commercial",
+        "origin": "JNB",
+        "originName": "Johannesburg",
+        "destination": "GRU",
+        "destinationName": "Sao Paulo",
+        "altitudeFt": 36000,
+        "speedKnots": 474,
+        "heading": 268,
+        "verticalRateFpm": 0,
+        "squawk": "2970",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.2,
+          41.6
+        ]
+      },
+      "properties": {
+        "id": "AC-111",
+        "icao24": "747581",
+        "callsign": "DAL001",
+        "registration": "N-HJX",
+        "airline": "Delta Air Lines",
+        "aircraftType": "A330-900",
+        "category": "commercial",
+        "origin": "JFK",
+        "originName": "New York JFK",
+        "destination": "LHR",
+        "destinationName": "London Heathrow",
+        "altitudeFt": 37000,
+        "speedKnots": 504,
+        "heading": 62,
+        "verticalRateFpm": 0,
+        "squawk": "3107",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.4,
+          36.8
+        ]
+      },
+      "properties": {
+        "id": "AC-112",
+        "icao24": "747690",
+        "callsign": "UAL857",
+        "registration": "N-IOE",
+        "airline": "United Airlines",
+        "aircraftType": "B787-9",
+        "category": "commercial",
+        "origin": "IAD",
+        "originName": "Washington Dulles",
+        "destination": "FRA",
+        "destinationName": "Frankfurt Intl",
+        "altitudeFt": 37000,
+        "speedKnots": 498,
+        "heading": 54,
+        "verticalRateFpm": 0,
+        "squawk": "3244",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.6,
+          38.4
+        ]
+      },
+      "properties": {
+        "id": "AC-113",
+        "icao24": "74779F",
+        "callsign": "AAL100",
+        "registration": "N-JTL",
+        "airline": "American Airlines",
+        "aircraftType": "B777-300ER",
+        "category": "commercial",
+        "origin": "DFW",
+        "originName": "Dallas Fort Worth",
+        "destination": "LHR",
+        "destinationName": "London Heathrow",
+        "altitudeFt": 35000,
+        "speedKnots": 492,
+        "heading": 48,
+        "verticalRateFpm": 0,
+        "squawk": "3381",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -108.4,
+          39.2
+        ]
+      },
+      "properties": {
+        "id": "AC-114",
+        "icao24": "7478AE",
+        "callsign": "SWA1422",
+        "registration": "N-KYS",
+        "airline": "Southwest Airlines",
+        "aircraftType": "B737-800",
+        "category": "commercial",
+        "origin": "DEN",
+        "originName": "Denver Intl",
+        "destination": "LAX",
+        "destinationName": "Los Angeles Intl",
+        "altitudeFt": 36000,
+        "speedKnots": 446,
+        "heading": 242,
+        "verticalRateFpm": 0,
+        "squawk": "3518",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.2,
+          37.9
+        ]
+      },
+      "properties": {
+        "id": "AC-115",
+        "icao24": "7479BD",
+        "callsign": "UAL837",
+        "registration": "N-LDZ",
+        "airline": "United Airlines",
+        "aircraftType": "B777-300ER",
+        "category": "commercial",
+        "origin": "SFO",
+        "originName": "San Francisco",
+        "destination": "NRT",
+        "destinationName": "Tokyo Narita",
+        "altitudeFt": 34000,
+        "speedKnots": 486,
+        "heading": 304,
+        "verticalRateFpm": 0,
+        "squawk": "3655",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4,
+          44.2
+        ]
+      },
+      "properties": {
+        "id": "AC-116",
+        "icao24": "747ACC",
+        "callsign": "ACA854",
+        "registration": "N-MIG",
+        "airline": "Air Canada",
+        "aircraftType": "B787-9",
+        "category": "commercial",
+        "origin": "YYZ",
+        "originName": "Toronto Pearson",
+        "destination": "LHR",
+        "destinationName": "London Heathrow",
+        "altitudeFt": 37000,
+        "speedKnots": 496,
+        "heading": 60,
+        "verticalRateFpm": 0,
+        "squawk": "3792",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.8,
+          22.4
+        ]
+      },
+      "properties": {
+        "id": "AC-117",
+        "icao24": "747BDB",
+        "callsign": "AMX001",
+        "registration": "N-NNN",
+        "airline": "Aeromexico",
+        "aircraftType": "B787-9",
+        "category": "commercial",
+        "origin": "MEX",
+        "originName": "Mexico City",
+        "destination": "MAD",
+        "destinationName": "Madrid Barajas",
+        "altitudeFt": 37000,
+        "speedKnots": 492,
+        "heading": 56,
+        "verticalRateFpm": 0,
+        "squawk": "3929",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.4,
+          -29.6
+        ]
+      },
+      "properties": {
+        "id": "AC-118",
+        "icao24": "747CEA",
+        "callsign": "ARG1132",
+        "registration": "N-OSU",
+        "airline": "Aerolineas Argentinas",
+        "aircraftType": "A330-200",
+        "category": "commercial",
+        "origin": "EZE",
+        "originName": "Buenos Aires",
+        "destination": "MAD",
+        "destinationName": "Madrid Barajas",
+        "altitudeFt": 36000,
+        "speedKnots": 476,
+        "heading": 38,
+        "verticalRateFpm": 0,
+        "squawk": "4066",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.2,
+          -20.4
+        ]
+      },
+      "properties": {
+        "id": "AC-119",
+        "icao24": "747DF9",
+        "callsign": "TAM8064",
+        "registration": "N-PXB",
+        "airline": "LATAM Brasil",
+        "aircraftType": "B777-300ER",
+        "category": "commercial",
+        "origin": "GRU",
+        "originName": "Sao Paulo",
+        "destination": "LHR",
+        "destinationName": "London Heathrow",
+        "altitudeFt": 36000,
+        "speedKnots": 484,
+        "heading": 30,
+        "verticalRateFpm": 0,
+        "squawk": "4203",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -42.1,
+          49.8
+        ]
+      },
+      "properties": {
+        "id": "AC-120",
+        "icao24": "747F08",
+        "callsign": "BAW285",
+        "registration": "N-QCI",
+        "airline": "British Airways",
+        "aircraftType": "A350-1000",
+        "category": "commercial",
+        "origin": "LHR",
+        "originName": "London Heathrow",
+        "destination": "SFO",
+        "destinationName": "San Francisco",
+        "altitudeFt": 38000,
+        "speedKnots": 488,
+        "heading": 286,
+        "verticalRateFpm": 0,
+        "squawk": "4340",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -28.6,
+          52.4
+        ]
+      },
+      "properties": {
+        "id": "AC-121",
+        "icao24": "748017",
+        "callsign": "DLH400",
+        "registration": "N-RHP",
+        "airline": "Lufthansa",
+        "aircraftType": "B747-8I",
+        "category": "commercial",
+        "origin": "FRA",
+        "originName": "Frankfurt Intl",
+        "destination": "JFK",
+        "destinationName": "New York JFK",
+        "altitudeFt": 36000,
+        "speedKnots": 498,
+        "heading": 274,
+        "verticalRateFpm": 0,
+        "squawk": "4477",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.4,
+          56.2
+        ]
+      },
+      "properties": {
+        "id": "AC-122",
+        "icao24": "748126",
+        "callsign": "UAE201",
+        "registration": "A6-SMW",
+        "airline": "Emirates",
+        "aircraftType": "A380-800",
+        "category": "commercial",
+        "origin": "DXB",
+        "originName": "Dubai Intl",
+        "destination": "JFK",
+        "destinationName": "New York JFK",
+        "altitudeFt": 38000,
+        "speedKnots": 502,
+        "heading": 284,
+        "verticalRateFpm": 0,
+        "squawk": "4614",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          61.2,
+          32.4
+        ]
+      },
+      "properties": {
+        "id": "AC-123",
+        "icao24": "748235",
+        "callsign": "QTR707",
+        "registration": "A7-TRD",
+        "airline": "Qatar Airways",
+        "aircraftType": "B777-300ER",
+        "category": "commercial",
+        "origin": "DOH",
+        "originName": "Hamad Intl",
+        "destination": "PEK",
+        "destinationName": "Beijing Capital",
+        "altitudeFt": 37000,
+        "speedKnots": 492,
+        "heading": 62,
+        "verticalRateFpm": 0,
+        "squawk": "4751",
+        "status": "En Route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.2,
+          38.4
+        ]
+      },
+      "properties": {
+        "id": "AC-124",
+        "icao24": "748344",
+        "callsign": "KLM897",
+        "registration": "N-UWK",
+        "airline": "KLM",
+        "aircraftType": "B787-9",
+        "category": "commercial",
+        "origin": "AMS",
+        "originName": "Amsterdam Schiphol",
+        "destination": "PEK",
+        "destinationName": "Beijing Capital",
+        "altitudeFt": 37000,
+        "speedKnots": 490,
+        "heading": 96,
+        "verticalRateFpm": 0,
+        "squawk": "4888",
+        "status": "En Route"
       }
     }
   ]

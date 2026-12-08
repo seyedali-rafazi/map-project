@@ -1,5 +1,6 @@
 import type {
   DataDrivenPropertyValueSpecification,
+  ExpressionSpecification,
   GeoJSONSource,
   Map as MapLibreMap,
 } from 'maplibre-gl'
@@ -12,20 +13,33 @@ import type {
   ShipEntity,
 } from '../types/entities'
 import type { ThemeId } from '../style/mapStyle'
+import type { LayerDisplaySettings } from '../store/settingsSlice'
 import { ensureAircraftAtlasSprites } from './aircraft/aircraftSpriteLoader'
 import { AIRPORT_ICON_ID, ensureAirportIcon } from './airport/airportIcons'
-import { SHIP_ICON_ID, ensureShipIcon } from './ship/shipIcons'
+import {
+  ensureShipIcons,
+  resolveShipVisual,
+} from './ship/shipIcons'
 import {
   TOWER_ACTIVE_ICON_ID,
   TOWER_STANDBY_ICON_ID,
   ensureTowerIcons,
 } from './maritime/towerIcons'
+import {
+  ensureLabelBadges,
+  getLabelBadgeIconId,
+  getLabelThemePalette,
+} from './labelBadges'
 
 export const INTERACTIVE_LAYER_IDS = [
   'ase-aircrafts-icon',
+  'ase-aircrafts-label',
   'ase-airports-icon',
+  'ase-airports-label',
   'ase-ships-icon',
+  'ase-ships-label',
   'ase-maritimeTowers-icon',
+  'ase-maritimeTowers-label',
 ] as const
 
 const SOURCE_IDS = {
@@ -34,8 +48,6 @@ const SOURCE_IDS = {
   ships: 'ase-src-ships',
   maritimeTowers: 'ase-src-maritimeTowers',
 } as const
-
-import type { LayerDisplaySettings } from '../store/settingsSlice'
 
 export interface SyncLayersInput {
   aircrafts: AircraftEntity[]
@@ -70,15 +82,48 @@ function buildIconSizeExpression(
   ] as DataDrivenPropertyValueSpecification<number>
 }
 
-function getLabelColors(theme: ThemeId) {
-  if (theme === 'osm') {
-    return { textColor: '#0f172a', haloColor: '#ffffff' }
+/**
+ * Ship icons scale by zoom AND vessel class (iconScale property: VLCC/ULCV bigger, fishing/tug smaller).
+ */
+function buildShipIconSizeExpression(
+  iconSizePx: number
+): DataDrivenPropertyValueSpecification<number> {
+  const baseScale = Math.max(0.15, iconSizePx / 64)
+  return [
+    'interpolate',
+    ['linear'],
+    ['zoom'],
+    2,
+    [
+      '*',
+      Number((baseScale * 0.64).toFixed(3)),
+      ['coalesce', ['get', 'iconScale'], 1],
+    ],
+    5,
+    [
+      '*',
+      Number(baseScale.toFixed(3)),
+      ['coalesce', ['get', 'iconScale'], 1],
+    ],
+    10,
+    [
+      '*',
+      Number((baseScale * 1.42).toFixed(3)),
+      ['coalesce', ['get', 'iconScale'], 1],
+    ],
+  ] as DataDrivenPropertyValueSpecification<number>
+}
+
+function formatAltitudeCompact(altitudeFt: number): string {
+  if (altitudeFt >= 10000) {
+    return `${(altitudeFt / 1000).toFixed(1).replace(/\.0$/, '')}k ft`
   }
-  return { textColor: '#f1f5f9', haloColor: '#0f172a' }
+  return `${altitudeFt.toLocaleString()} ft`
 }
 
 function toPointCollection<T extends { lat: number; lon: number }>(
-  items: T[]
+  items: T[],
+  extraProps?: (item: T) => Record<string, unknown>
 ): FeatureCollection<Point> {
   return {
     type: 'FeatureCollection',
@@ -88,7 +133,10 @@ function toPointCollection<T extends { lat: number; lon: number }>(
         type: 'Point',
         coordinates: [item.lon, item.lat],
       },
-      properties: { ...item },
+      properties: {
+        ...item,
+        ...(extraProps ? extraProps(item) : {}),
+      },
     })),
   }
 }
@@ -113,6 +161,70 @@ export function getCategoryFromLayerId(layerId?: string): LayerCategory | null {
   if (layerId.startsWith('ase-ships')) return 'ships'
   if (layerId.startsWith('ase-maritimeTowers')) return 'maritimeTowers'
   return null
+}
+
+function buildAirportTagField(secondaryColor: string): ExpressionSpecification {
+  return [
+    'format',
+    ['get', 'iata'],
+    { 'text-font': ['literal', ['Arial Bold']] },
+    '  ',
+    {},
+    ['get', 'city'],
+    {
+      'font-scale': 0.86,
+      'text-font': ['literal', ['Arial Regular']],
+      'text-color': secondaryColor,
+    },
+  ]
+}
+
+function buildTowerTagField(secondaryColor: string): ExpressionSpecification {
+  return [
+    'format',
+    ['get', 'code'],
+    { 'text-font': ['literal', ['Arial Bold']] },
+    '  ',
+    {},
+    ['concat', ['to-string', ['get', 'radarRangeNm']], ' NM'],
+    {
+      'font-scale': 0.86,
+      'text-font': ['literal', ['Arial Regular']],
+      'text-color': secondaryColor,
+    },
+  ]
+}
+
+function buildShipTagField(secondaryColor: string): ExpressionSpecification {
+  return [
+    'format',
+    ['get', 'name'],
+    { 'text-font': ['literal', ['Arial Bold']] },
+    '  ',
+    {},
+    ['get', 'speedBadge'],
+    {
+      'font-scale': 0.86,
+      'text-font': ['literal', ['Arial Regular']],
+      'text-color': secondaryColor,
+    },
+  ]
+}
+
+function buildAircraftTagField(secondaryColor: string): ExpressionSpecification {
+  return [
+    'format',
+    ['get', 'callsign'],
+    { 'text-font': ['literal', ['Arial Bold']] },
+    '  ',
+    {},
+    ['get', 'altBadge'],
+    {
+      'font-scale': 0.86,
+      'text-font': ['literal', ['Arial Regular']],
+      'text-color': secondaryColor,
+    },
+  ]
 }
 
 const syncQueueMap = new WeakMap<MapLibreMap, Promise<void>>()
@@ -152,8 +264,9 @@ async function runSyncEntitiesOnMap(
   await Promise.all([
     ensureAircraftAtlasSprites(map, uniqueAircraftIcons),
     ensureAirportIcon(map),
-    ensureShipIcon(map),
+    ensureShipIcons(map),
     ensureTowerIcons(map),
+    ensureLabelBadges(map, input.theme),
   ])
 
   try {
@@ -180,23 +293,43 @@ async function runSyncEntitiesOnMap(
   setGeoJsonSource(
     map,
     SOURCE_IDS.aircrafts,
-    toPointCollection(visibleAircrafts)
+    toPointCollection(visibleAircrafts, (a) => ({
+      altBadge: formatAltitudeCompact(a.altitudeFt),
+    }))
   )
   setGeoJsonSource(
     map,
     SOURCE_IDS.airports,
     toPointCollection(visibleAirports)
   )
-  setGeoJsonSource(map, SOURCE_IDS.ships, toPointCollection(visibleShips))
+  setGeoJsonSource(
+    map,
+    SOURCE_IDS.ships,
+    toPointCollection(visibleShips, (s) => {
+      const visual = resolveShipVisual(s)
+      const speedBadge = visual.stationary
+        ? s.status.toLowerCase().includes('moored')
+          ? 'Moored'
+          : 'Anchor'
+        : `${s.speedKnots.toFixed(1)} kn`
+      return {
+        shipIconId: visual.shipIconId,
+        shipCategory: visual.shipCategory,
+        iconScale: visual.iconScale,
+        speedBadge,
+      }
+    })
+  )
   setGeoJsonSource(
     map,
     SOURCE_IDS.maritimeTowers,
     toPointCollection(visibleTowers)
   )
 
-  const labelColors = getLabelColors(input.theme)
+  const theme = input.theme
+  const labelPalette = getLabelThemePalette(theme)
 
-  // 1. Airports (clean minimal asemanha-main blue pin)
+  // 1. Airports (clean minimal blue pin + sleek right-side pill tag)
   if (!map.getLayer('ase-airports-icon')) {
     map.addLayer({
       id: 'ase-airports-icon',
@@ -229,22 +362,27 @@ async function runSyncEntitiesOnMap(
       source: SOURCE_IDS.airports,
       minzoom: 3.5,
       layout: {
-        'text-field': ['get', 'iata'],
+        'icon-image': getLabelBadgeIconId(theme, 'airport'),
+        'icon-text-fit': 'both',
+        'icon-text-fit-padding': [1.5, 3, 1.5, 1.5],
+        'icon-allow-overlap': false,
+        'text-field': buildAirportTagField(labelPalette.secondaryText),
         'text-font': ['Arial Bold'],
-        'text-size': 10.5,
-        'text-offset': [0, 0.55],
-        'text-anchor': 'top',
-        'text-optional': true,
+        'text-size': 10,
+        'text-offset': [2.15, -1.15],
+        'text-anchor': 'left',
+        'text-padding': 4,
+        'text-allow-overlap': false,
+        'text-optional': false,
       },
       paint: {
-        'text-color': labelColors.textColor,
-        'text-halo-color': labelColors.haloColor,
-        'text-halo-width': 1.8,
+        'text-color': labelPalette.primaryText,
+        'text-halo-width': 0,
       },
     })
   }
 
-  // 2. Maritime Watchtowers (minimal compact badge)
+  // 2. Maritime Watchtowers (compact badge + sleek right-side pill tag)
   if (!map.getLayer('ase-maritimeTowers-icon')) {
     map.addLayer({
       id: 'ase-maritimeTowers-icon',
@@ -282,40 +420,42 @@ async function runSyncEntitiesOnMap(
       source: SOURCE_IDS.maritimeTowers,
       minzoom: 4.5,
       layout: {
-        'text-field': ['get', 'code'],
-        'text-font': ['Arial Regular'],
-        'text-size': 10,
-        'text-offset': [0, 1.15],
-        'text-anchor': 'top',
-        'text-optional': true,
+        'icon-image': [
+          'case',
+          ['==', ['get', 'status'], 'Active'],
+          getLabelBadgeIconId(theme, 'tower-active'),
+          getLabelBadgeIconId(theme, 'tower-standby'),
+        ],
+        'icon-text-fit': 'both',
+        'icon-text-fit-padding': [1.5, 3, 1.5, 1.5],
+        'icon-allow-overlap': false,
+        'text-field': buildTowerTagField(labelPalette.secondaryText),
+        'text-font': ['Arial Bold'],
+        'text-size': 9.5,
+        'text-offset': [2.35, 0],
+        'text-anchor': 'left',
+        'text-padding': 4,
+        'text-allow-overlap': false,
+        'text-optional': false,
       },
       paint: {
-        'text-color': labelColors.textColor,
-        'text-halo-color': labelColors.haloColor,
-        'text-halo-width': 1.6,
+        'text-color': labelPalette.primaryText,
+        'text-halo-width': 0,
       },
     })
   }
 
-  // 4. Ships & Vessels
+  // 3. Ships & Vessels (MarineTraffic-style sharp directional darts & stationary dots + vessel-colored pill tags)
   if (!map.getLayer('ase-ships-icon')) {
     map.addLayer({
       id: 'ase-ships-icon',
       type: 'symbol',
       source: SOURCE_IDS.ships,
       layout: {
-        'icon-image': SHIP_ICON_ID,
-        'icon-size': [
-          'interpolate',
-          ['linear'],
-          ['zoom'],
-          2,
-          0.26,
-          5,
-          0.36,
-          10,
-          0.5,
-        ],
+        'icon-image': ['get', 'shipIconId'],
+        'icon-size': buildShipIconSizeExpression(
+          input.layerSettings.ships?.iconSize ?? 22
+        ),
         'icon-rotate': ['coalesce', ['get', 'heading'], 0],
         'icon-rotation-alignment': 'map',
         'icon-allow-overlap': true,
@@ -329,24 +469,29 @@ async function runSyncEntitiesOnMap(
       id: 'ase-ships-label',
       type: 'symbol',
       source: SOURCE_IDS.ships,
-      minzoom: 5,
+      minzoom: 4.5,
       layout: {
-        'text-field': ['get', 'name'],
-        'text-font': ['Arial Regular'],
+        'icon-image': ['concat', `ase-tag-${theme}-ship-`, ['get', 'shipCategory']],
+        'icon-text-fit': 'both',
+        'icon-text-fit-padding': [1.5, 3, 1.5, 1.5],
+        'icon-allow-overlap': false,
+        'text-field': buildShipTagField(labelPalette.secondaryText),
+        'text-font': ['Arial Bold'],
         'text-size': 9.5,
-        'text-offset': [0, 1.4],
-        'text-anchor': 'top',
-        'text-optional': true,
+        'text-offset': [2.35, 0],
+        'text-anchor': 'left',
+        'text-padding': 4,
+        'text-allow-overlap': false,
+        'text-optional': false,
       },
       paint: {
-        'text-color': labelColors.textColor,
-        'text-halo-color': labelColors.haloColor,
-        'text-halo-width': 1.6,
+        'text-color': labelPalette.primaryText,
+        'text-halo-width': 0,
       },
     })
   }
 
-  // 5. Aircrafts (per-type silhouette sprites from asemanha-main aircraft-atlas.png)
+  // 4. Aircrafts (per-type silhouette sprites + sleek gold-accented pill tag)
   if (!map.getLayer('ase-aircrafts-icon')) {
     map.addLayer({
       id: 'ase-aircrafts-icon',
@@ -380,28 +525,27 @@ async function runSyncEntitiesOnMap(
       source: SOURCE_IDS.aircrafts,
       minzoom: 3.5,
       layout: {
-        'text-field': [
-          'concat',
-          ['get', 'callsign'],
-          ' · ',
-          ['to-string', ['get', 'altitudeFt']],
-          ' ft',
-        ],
+        'icon-image': getLabelBadgeIconId(theme, 'aircraft'),
+        'icon-text-fit': 'both',
+        'icon-text-fit-padding': [1.5, 3, 1.5, 1.5],
+        'icon-allow-overlap': false,
+        'text-field': buildAircraftTagField(labelPalette.secondaryText),
         'text-font': ['Arial Bold'],
         'text-size': 10,
-        'text-offset': [0, -1.55],
-        'text-anchor': 'bottom',
-        'text-optional': true,
+        'text-offset': [2.75, 0],
+        'text-anchor': 'left',
+        'text-padding': 4,
+        'text-allow-overlap': false,
+        'text-optional': false,
       },
       paint: {
-        'text-color': labelColors.textColor,
-        'text-halo-color': labelColors.haloColor,
-        'text-halo-width': 1.8,
+        'text-color': labelPalette.primaryText,
+        'text-halo-width': 0,
       },
     })
   }
 
-  // Apply visibility, dynamic icon size from Redux, & theme label colors
+  // Apply visibility, dynamic icon size from Redux, & theme-aware tag styles
   const setVisibility = (layerId: string, visible: boolean) => {
     if (map.getLayer(layerId)) {
       map.setLayoutProperty(layerId, 'visibility', visible ? 'visible' : 'none')
@@ -417,7 +561,8 @@ async function runSyncEntitiesOnMap(
   for (const cat of categories) {
     const enabled = input.categoryEnabled[cat]
     const settings = input.layerSettings[cat]
-    const showLabels = enabled && (settings?.showLabels ?? input.categoryLabels[cat])
+    const showLabels =
+      enabled && (settings?.showLabels ?? input.categoryLabels[cat])
     const iconLayer = `ase-${cat}-icon`
     const labelLayer = `ase-${cat}-label`
 
@@ -428,13 +573,60 @@ async function runSyncEntitiesOnMap(
       map.setLayoutProperty(
         iconLayer,
         'icon-size',
-        buildIconSizeExpression(settings.iconSize)
+        cat === 'ships'
+          ? buildShipIconSizeExpression(settings.iconSize)
+          : buildIconSizeExpression(settings.iconSize)
       )
     }
 
     if (map.getLayer(labelLayer)) {
-      map.setPaintProperty(labelLayer, 'text-color', labelColors.textColor)
-      map.setPaintProperty(labelLayer, 'text-halo-color', labelColors.haloColor)
+      map.setPaintProperty(labelLayer, 'text-color', labelPalette.primaryText)
+      if (cat === 'aircrafts') {
+        map.setLayoutProperty(
+          labelLayer,
+          'icon-image',
+          getLabelBadgeIconId(theme, 'aircraft')
+        )
+        map.setLayoutProperty(
+          labelLayer,
+          'text-field',
+          buildAircraftTagField(labelPalette.secondaryText)
+        )
+      } else if (cat === 'airports') {
+        map.setLayoutProperty(
+          labelLayer,
+          'icon-image',
+          getLabelBadgeIconId(theme, 'airport')
+        )
+        map.setLayoutProperty(
+          labelLayer,
+          'text-field',
+          buildAirportTagField(labelPalette.secondaryText)
+        )
+      } else if (cat === 'ships') {
+        map.setLayoutProperty(labelLayer, 'icon-image', [
+          'concat',
+          `ase-tag-${theme}-ship-`,
+          ['get', 'shipCategory'],
+        ])
+        map.setLayoutProperty(
+          labelLayer,
+          'text-field',
+          buildShipTagField(labelPalette.secondaryText)
+        )
+      } else if (cat === 'maritimeTowers') {
+        map.setLayoutProperty(labelLayer, 'icon-image', [
+          'case',
+          ['==', ['get', 'status'], 'Active'],
+          getLabelBadgeIconId(theme, 'tower-active'),
+          getLabelBadgeIconId(theme, 'tower-standby'),
+        ])
+        map.setLayoutProperty(
+          labelLayer,
+          'text-field',
+          buildTowerTagField(labelPalette.secondaryText)
+        )
+      }
     }
   }
 }

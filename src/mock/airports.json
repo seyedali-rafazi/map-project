@@ -4,12 +4,18 @@
     "dataset": "airports",
     "title": "Global & Regional Airports",
     "source": "mock",
-    "updatedAt": "2026-12-06T11:30:00Z"
+    "updatedAt": "2026-12-08T20:00:00Z"
   },
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [51.1522, 35.4161] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.1522,
+          35.4161
+        ]
+      },
       "properties": {
         "id": "APT-001",
         "icao": "OIIE",
@@ -28,7 +34,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [51.3134, 35.6892] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.3134,
+          35.6892
+        ]
+      },
       "properties": {
         "id": "APT-002",
         "icao": "OIII",
@@ -47,7 +59,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [59.6409, 36.2352] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.6409,
+          36.2352
+        ]
+      },
       "properties": {
         "id": "APT-003",
         "icao": "OIMM",
@@ -66,7 +84,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [52.5898, 29.5392] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.5898,
+          29.5392
+        ]
+      },
       "properties": {
         "id": "APT-004",
         "icao": "OISS",
@@ -85,7 +109,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [51.8613, 32.7508] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.8613,
+          32.7508
+        ]
+      },
       "properties": {
         "id": "APT-005",
         "icao": "OIFM",
@@ -104,7 +134,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [46.2350, 38.1339] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.235,
+          38.1339
+        ]
+      },
       "properties": {
         "id": "APT-006",
         "icao": "OITT",
@@ -123,7 +159,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [56.3778, 27.2183] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.3778,
+          27.2183
+        ]
+      },
       "properties": {
         "id": "APT-007",
         "icao": "OIKB",
@@ -142,7 +184,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [53.9802, 26.5262] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.9802,
+          26.5262
+        ]
+      },
       "properties": {
         "id": "APT-008",
         "icao": "OIBK",
@@ -161,7 +209,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [55.9022, 26.7547] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.9022,
+          26.7547
+        ]
+      },
       "properties": {
         "id": "APT-009",
         "icao": "OIKQ",
@@ -180,7 +234,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [48.7620, 31.3374] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.762,
+          31.3374
+        ]
+      },
       "properties": {
         "id": "APT-010",
         "icao": "OIAW",
@@ -199,7 +259,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [56.9511, 30.2744] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.9511,
+          30.2744
+        ]
+      },
       "properties": {
         "id": "APT-011",
         "icao": "OIKK",
@@ -218,7 +284,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [60.9062, 29.4757] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.9062,
+          29.4757
+        ]
+      },
       "properties": {
         "id": "APT-012",
         "icao": "OIZH",
@@ -237,7 +309,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [60.3821, 25.4433] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.3821,
+          25.4433
+        ]
+      },
       "properties": {
         "id": "APT-013",
         "icao": "OIZC",
@@ -256,7 +334,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [49.6058, 37.3253] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.6058,
+          37.3253
+        ]
+      },
       "properties": {
         "id": "APT-014",
         "icao": "OIGG",
@@ -275,7 +359,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [53.1936, 36.6358] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.1936,
+          36.6358
+        ]
+      },
       "properties": {
         "id": "APT-015",
         "icao": "OINZ",
@@ -294,7 +384,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [54.2765, 31.9049] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.2765,
+          31.9049
+        ]
+      },
       "properties": {
         "id": "APT-016",
         "icao": "OIYY",
@@ -313,7 +409,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [50.8346, 28.9448] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.8346,
+          28.9448
+        ]
+      },
       "properties": {
         "id": "APT-017",
         "icao": "OIBB",
@@ -332,7 +434,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [47.1581, 34.3458] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.1581,
+          34.3458
+        ]
+      },
       "properties": {
         "id": "APT-018",
         "icao": "OICC",
@@ -351,7 +459,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [52.7377, 27.3796] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.7377,
+          27.3796
+        ]
+      },
       "properties": {
         "id": "APT-019",
         "icao": "OIBP",
@@ -370,7 +484,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [55.3644, 25.2528] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.3644,
+          25.2528
+        ]
+      },
       "properties": {
         "id": "APT-020",
         "icao": "OMDB",
@@ -389,7 +509,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [54.6511, 24.4330] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.6511,
+          24.433
+        ]
+      },
       "properties": {
         "id": "APT-021",
         "icao": "OMAA",
@@ -408,7 +534,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [51.6081, 25.2731] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.6081,
+          25.2731
+        ]
+      },
       "properties": {
         "id": "APT-022",
         "icao": "OTHH",
@@ -427,7 +559,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [58.2844, 23.5933] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.2844,
+          23.5933
+        ]
+      },
       "properties": {
         "id": "APT-023",
         "icao": "OOMS",
@@ -446,7 +584,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [47.9689, 29.2266] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.9689,
+          29.2266
+        ]
+      },
       "properties": {
         "id": "APT-024",
         "icao": "OKKK",
@@ -465,7 +609,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [50.6336, 26.2708] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.6336,
+          26.2708
+        ]
+      },
       "properties": {
         "id": "APT-025",
         "icao": "OBBI",
@@ -484,7 +634,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [44.2346, 33.2625] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.2346,
+          33.2625
+        ]
+      },
       "properties": {
         "id": "APT-026",
         "icao": "ORBI",
@@ -503,7 +659,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [46.6988, 24.9576] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.6988,
+          24.9576
+        ]
+      },
       "properties": {
         "id": "APT-027",
         "icao": "OERK",
@@ -522,7 +684,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [39.1565, 21.6796] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.1565,
+          21.6796
+        ]
+      },
       "properties": {
         "id": "APT-028",
         "icao": "OEJN",
@@ -541,7 +709,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [35.9932, 31.7226] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.9932,
+          31.7226
+        ]
+      },
       "properties": {
         "id": "APT-029",
         "icao": "OJAI",
@@ -560,7 +734,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [31.4056, 30.1219] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.4056,
+          30.1219
+        ]
+      },
       "properties": {
         "id": "APT-030",
         "icao": "HECA",
@@ -579,7 +759,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [28.7519, 41.2753] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.7519,
+          41.2753
+        ]
+      },
       "properties": {
         "id": "APT-031",
         "icao": "LTFM",
@@ -598,7 +784,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [50.0467, 40.4675] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.0467,
+          40.4675
+        ]
+      },
       "properties": {
         "id": "APT-032",
         "icao": "UBBB",
@@ -617,7 +809,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [44.9547, 41.6692] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.9547,
+          41.6692
+        ]
+      },
       "properties": {
         "id": "APT-033",
         "icao": "UGTB",
@@ -636,7 +834,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [44.3959, 40.1473] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3959,
+          40.1473
+        ]
+      },
       "properties": {
         "id": "APT-034",
         "icao": "UDYZ",
@@ -655,7 +859,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [69.2812, 41.2579] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          69.2812,
+          41.2579
+        ]
+      },
       "properties": {
         "id": "APT-035",
         "icao": "UTTT",
@@ -674,7 +884,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-0.4543, 51.4700] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4543,
+          51.47
+        ]
+      },
       "properties": {
         "id": "APT-036",
         "icao": "EGLL",
@@ -693,7 +909,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [2.5479, 49.0097] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.5479,
+          49.0097
+        ]
+      },
       "properties": {
         "id": "APT-037",
         "icao": "LFPG",
@@ -712,7 +934,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [8.5622, 50.0379] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.5622,
+          50.0379
+        ]
+      },
       "properties": {
         "id": "APT-038",
         "icao": "EDDF",
@@ -731,7 +959,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [4.7683, 52.3105] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.7683,
+          52.3105
+        ]
+      },
       "properties": {
         "id": "APT-039",
         "icao": "EHAM",
@@ -750,7 +984,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-3.5676, 40.4983] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.5676,
+          40.4983
+        ]
+      },
       "properties": {
         "id": "APT-040",
         "icao": "LEMD",
@@ -769,7 +1009,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [12.2389, 41.8003] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.2389,
+          41.8003
+        ]
+      },
       "properties": {
         "id": "APT-041",
         "icao": "LIRF",
@@ -788,7 +1034,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [8.5555, 47.4582] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.5555,
+          47.4582
+        ]
+      },
       "properties": {
         "id": "APT-042",
         "icao": "LSZH",
@@ -807,7 +1059,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [16.5697, 48.1103] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.5697,
+          48.1103
+        ]
+      },
       "properties": {
         "id": "APT-043",
         "icao": "LOWW",
@@ -826,7 +1084,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [23.9445, 37.9364] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.9445,
+          37.9364
+        ]
+      },
       "properties": {
         "id": "APT-044",
         "icao": "LGAV",
@@ -845,7 +1109,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [37.4146, 55.9726] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4146,
+          55.9726
+        ]
+      },
       "properties": {
         "id": "APT-045",
         "icao": "UUEE",
@@ -864,7 +1134,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [77.1000, 28.5562] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.1,
+          28.5562
+        ]
+      },
       "properties": {
         "id": "APT-046",
         "icao": "VIDP",
@@ -883,7 +1159,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [72.8679, 19.0896] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8679,
+          19.0896
+        ]
+      },
       "properties": {
         "id": "APT-047",
         "icao": "VABB",
@@ -902,7 +1184,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [103.9915, 1.3644] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.9915,
+          1.3644
+        ]
+      },
       "properties": {
         "id": "APT-048",
         "icao": "WSSS",
@@ -921,7 +1209,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [100.7501, 13.6900] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.7501,
+          13.69
+        ]
+      },
       "properties": {
         "id": "APT-049",
         "icao": "VTBS",
@@ -940,7 +1234,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [113.9185, 22.3080] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.9185,
+          22.308
+        ]
+      },
       "properties": {
         "id": "APT-050",
         "icao": "VHHH",
@@ -959,7 +1259,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [121.8083, 31.1443] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.8083,
+          31.1443
+        ]
+      },
       "properties": {
         "id": "APT-051",
         "icao": "ZSPD",
@@ -978,7 +1284,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [116.5975, 40.0799] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.5975,
+          40.0799
+        ]
+      },
       "properties": {
         "id": "APT-052",
         "icao": "ZBAA",
@@ -997,7 +1309,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [126.4407, 37.4602] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.4407,
+          37.4602
+        ]
+      },
       "properties": {
         "id": "APT-053",
         "icao": "RKSI",
@@ -1016,7 +1334,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [139.7798, 35.5494] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7798,
+          35.5494
+        ]
+      },
       "properties": {
         "id": "APT-054",
         "icao": "RJTT",
@@ -1035,7 +1359,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [151.1753, -33.9399] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.1753,
+          -33.9399
+        ]
+      },
       "properties": {
         "id": "APT-055",
         "icao": "YSSY",
@@ -1054,7 +1384,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-73.7781, 40.6413] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.7781,
+          40.6413
+        ]
+      },
       "properties": {
         "id": "APT-056",
         "icao": "KJFK",
@@ -1073,7 +1409,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-118.4085, 33.9416] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.4085,
+          33.9416
+        ]
+      },
       "properties": {
         "id": "APT-057",
         "icao": "KLAX",
@@ -1092,7 +1434,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-87.9073, 41.9742] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.9073,
+          41.9742
+        ]
+      },
       "properties": {
         "id": "APT-058",
         "icao": "KORD",
@@ -1111,7 +1459,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-84.4277, 33.6407] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.4277,
+          33.6407
+        ]
+      },
       "properties": {
         "id": "APT-059",
         "icao": "KATL",
@@ -1130,7 +1484,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-79.6248, 43.6777] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.6248,
+          43.6777
+        ]
+      },
       "properties": {
         "id": "APT-060",
         "icao": "CYYZ",
@@ -1149,7 +1509,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-46.4731, -23.4356] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4731,
+          -23.4356
+        ]
+      },
       "properties": {
         "id": "APT-061",
         "icao": "SBGR",
@@ -1168,7 +1534,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [38.7993, 8.9779] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.7993,
+          8.9779
+        ]
+      },
       "properties": {
         "id": "APT-062",
         "icao": "HAAB",
@@ -1187,7 +1559,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [28.2460, -26.1392] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.246,
+          -26.1392
+        ]
+      },
       "properties": {
         "id": "APT-063",
         "icao": "FAOR",
@@ -1200,6 +1578,1081 @@
         "elevationFt": 5558,
         "runways": 2,
         "longestRunwayM": 4418,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.8267,
+          35.7761
+        ]
+      },
+      "properties": {
+        "id": "APT-064",
+        "icao": "OIIP",
+        "iata": "PYK",
+        "name": "Payam International Airport",
+        "city": "Karaj",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "regional",
+        "elevationFt": 4170,
+        "runways": 1,
+        "longestRunwayM": 3659,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.4013,
+          36.9094
+        ]
+      },
+      "properties": {
+        "id": "APT-065",
+        "icao": "OING",
+        "iata": "GBT",
+        "name": "Gorgan International Airport",
+        "city": "Gorgan",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "domestic",
+        "elevationFt": -24,
+        "runways": 1,
+        "longestRunwayM": 3300,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.4244,
+          38.3257
+        ]
+      },
+      "properties": {
+        "id": "APT-066",
+        "icao": "OITL",
+        "iata": "ADU",
+        "name": "Ardabil Airport",
+        "city": "Ardabil",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "domestic",
+        "elevationFt": 4315,
+        "runways": 2,
+        "longestRunwayM": 3299,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.0687,
+          37.6681
+        ]
+      },
+      "properties": {
+        "id": "APT-067",
+        "icao": "OITR",
+        "iata": "OMH",
+        "name": "Urmia Shahid Bakeri Airport",
+        "city": "Urmia",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "domestic",
+        "elevationFt": 4343,
+        "runways": 1,
+        "longestRunwayM": 3249,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.5525,
+          34.8692
+        ]
+      },
+      "properties": {
+        "id": "APT-068",
+        "icao": "OIHH",
+        "iata": "HDM",
+        "name": "Hamadan International Airport",
+        "city": "Hamadan",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "domestic",
+        "elevationFt": 5755,
+        "runways": 2,
+        "longestRunwayM": 3934,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.0092,
+          35.2459
+        ]
+      },
+      "properties": {
+        "id": "APT-069",
+        "icao": "OICS",
+        "iata": "SDG",
+        "name": "Sanandaj Airport",
+        "city": "Sanandaj",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "domestic",
+        "elevationFt": 4522,
+        "runways": 1,
+        "longestRunwayM": 2640,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.2661,
+          32.8981
+        ]
+      },
+      "properties": {
+        "id": "APT-070",
+        "icao": "OIMB",
+        "iata": "XBJ",
+        "name": "Birjand International Airport",
+        "city": "Birjand",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "domestic",
+        "elevationFt": 4952,
+        "runways": 2,
+        "longestRunwayM": 4000,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.8212,
+          26.532
+        ]
+      },
+      "properties": {
+        "id": "APT-071",
+        "icao": "OIBL",
+        "iata": "BDH",
+        "name": "Bandar Lengeh Airport",
+        "city": "Bandar Lengeh",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "regional",
+        "elevationFt": 67,
+        "runways": 1,
+        "longestRunwayM": 2500,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.2283,
+          30.3711
+        ]
+      },
+      "properties": {
+        "id": "APT-072",
+        "icao": "OIAA",
+        "iata": "ABD",
+        "name": "Abadan Ayatollah Jami Intl Airport",
+        "city": "Abadan",
+        "country": "Iran",
+        "region": "Iran",
+        "type": "regional",
+        "elevationFt": 19,
+        "runways": 2,
+        "longestRunwayM": 3104,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.0913,
+          17.0387
+        ]
+      },
+      "properties": {
+        "id": "APT-073",
+        "icao": "OOSA",
+        "iata": "SLL",
+        "name": "Salalah International Airport",
+        "city": "Salalah",
+        "country": "Oman",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 73,
+        "runways": 2,
+        "longestRunwayM": 4000,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.6254,
+          24.3869
+        ]
+      },
+      "properties": {
+        "id": "APT-074",
+        "icao": "OOSH",
+        "iata": "OHS",
+        "name": "Sohar International Airport",
+        "city": "Sohar",
+        "country": "Oman",
+        "region": "Middle East",
+        "type": "regional",
+        "elevationFt": 94,
+        "runways": 1,
+        "longestRunwayM": 4000,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.5172,
+          25.3286
+        ]
+      },
+      "properties": {
+        "id": "APT-075",
+        "icao": "OMSJ",
+        "iata": "SHJ",
+        "name": "Sharjah International Airport",
+        "city": "Sharjah",
+        "country": "UAE",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 111,
+        "runways": 1,
+        "longestRunwayM": 4060,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.7979,
+          26.4712
+        ]
+      },
+      "properties": {
+        "id": "APT-076",
+        "icao": "OEDF",
+        "iata": "DMM",
+        "name": "King Fahd International Airport",
+        "city": "Dammam",
+        "country": "Saudi Arabia",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 72,
+        "runways": 2,
+        "longestRunwayM": 4000,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.7051,
+          24.5534
+        ]
+      },
+      "properties": {
+        "id": "APT-077",
+        "icao": "OEMA",
+        "iata": "MED",
+        "name": "Prince Mohammad Bin Abdulaziz Intl",
+        "city": "Medina",
+        "country": "Saudi Arabia",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 2151,
+        "runways": 2,
+        "longestRunwayM": 4335,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.6621,
+          30.5491
+        ]
+      },
+      "properties": {
+        "id": "APT-078",
+        "icao": "ORMM",
+        "iata": "BSR",
+        "name": "Basra International Airport",
+        "city": "Basra",
+        "country": "Iraq",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 11,
+        "runways": 1,
+        "longestRunwayM": 4000,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9632,
+          36.2376
+        ]
+      },
+      "properties": {
+        "id": "APT-079",
+        "icao": "ORER",
+        "iata": "EBL",
+        "name": "Erbil International Airport",
+        "city": "Erbil",
+        "country": "Iraq",
+        "region": "Middle East",
+        "type": "international",
+        "elevationFt": 1341,
+        "runways": 1,
+        "longestRunwayM": 4800,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.361,
+          37.9868
+        ]
+      },
+      "properties": {
+        "id": "APT-080",
+        "icao": "UTAA",
+        "iata": "ASB",
+        "name": "Ashgabat International Airport",
+        "city": "Ashgabat",
+        "country": "Turkmenistan",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 692,
+        "runways": 2,
+        "longestRunwayM": 3800,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.0405,
+          43.3521
+        ]
+      },
+      "properties": {
+        "id": "APT-081",
+        "icao": "UAAA",
+        "iata": "ALA",
+        "name": "Almaty International Airport",
+        "city": "Almaty",
+        "country": "Kazakhstan",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 2234,
+        "runways": 2,
+        "longestRunwayM": 4500,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          67.1608,
+          24.9065
+        ]
+      },
+      "properties": {
+        "id": "APT-082",
+        "icao": "OPKC",
+        "iata": "KHI",
+        "name": "Jinnah International Airport",
+        "city": "Karachi",
+        "country": "Pakistan",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 100,
+        "runways": 2,
+        "longestRunwayM": 3400,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8258,
+          33.549
+        ]
+      },
+      "properties": {
+        "id": "APT-083",
+        "icao": "OPIS",
+        "iata": "ISB",
+        "name": "Islamabad International Airport",
+        "city": "Islamabad",
+        "country": "Pakistan",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 1761,
+        "runways": 2,
+        "longestRunwayM": 3660,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.7861,
+          48.3538
+        ]
+      },
+      "properties": {
+        "id": "APT-084",
+        "icao": "EDDM",
+        "iata": "MUC",
+        "name": "Munich Airport",
+        "city": "Munich",
+        "country": "Germany",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 1487,
+        "runways": 2,
+        "longestRunwayM": 4000,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.5033,
+          52.3667
+        ]
+      },
+      "properties": {
+        "id": "APT-085",
+        "icao": "EDDB",
+        "iata": "BER",
+        "name": "Berlin Brandenburg Airport",
+        "city": "Berlin",
+        "country": "Germany",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 157,
+        "runways": 2,
+        "longestRunwayM": 4000,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.0785,
+          41.2971
+        ]
+      },
+      "properties": {
+        "id": "APT-086",
+        "icao": "LEBL",
+        "iata": "BCN",
+        "name": "Josep Tarradellas Barcelona-El Prat",
+        "city": "Barcelona",
+        "country": "Spain",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 12,
+        "runways": 3,
+        "longestRunwayM": 3352,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.1359,
+          38.7742
+        ]
+      },
+      "properties": {
+        "id": "APT-087",
+        "icao": "LPPT",
+        "iata": "LIS",
+        "name": "Humberto Delgado Airport",
+        "city": "Lisbon",
+        "country": "Portugal",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 374,
+        "runways": 2,
+        "longestRunwayM": 3805,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.656,
+          55.618
+        ]
+      },
+      "properties": {
+        "id": "APT-088",
+        "icao": "EKCH",
+        "iata": "CPH",
+        "name": "Copenhagen Airport",
+        "city": "Copenhagen",
+        "country": "Denmark",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 17,
+        "runways": 3,
+        "longestRunwayM": 3600,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.9186,
+          59.6519
+        ]
+      },
+      "properties": {
+        "id": "APT-089",
+        "icao": "ESSA",
+        "iata": "ARN",
+        "name": "Stockholm Arlanda Airport",
+        "city": "Stockholm",
+        "country": "Sweden",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 137,
+        "runways": 3,
+        "longestRunwayM": 3301,
+        "terminals": 4,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.9633,
+          60.3172
+        ]
+      },
+      "properties": {
+        "id": "APT-090",
+        "icao": "EFHK",
+        "iata": "HEL",
+        "name": "Helsinki-Vantaa Airport",
+        "city": "Helsinki",
+        "country": "Finland",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 179,
+        "runways": 3,
+        "longestRunwayM": 3500,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9671,
+          52.1657
+        ]
+      },
+      "properties": {
+        "id": "APT-091",
+        "icao": "EPWA",
+        "iata": "WAW",
+        "name": "Warsaw Chopin Airport",
+        "city": "Warsaw",
+        "country": "Poland",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 362,
+        "runways": 2,
+        "longestRunwayM": 3690,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.3092,
+          40.8986
+        ]
+      },
+      "properties": {
+        "id": "APT-092",
+        "icao": "LTFJ",
+        "iata": "SAW",
+        "name": "Istanbul Sabiha Gokcen Intl Airport",
+        "city": "Istanbul",
+        "country": "Turkey",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 312,
+        "runways": 2,
+        "longestRunwayM": 3500,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.085,
+          44.5711
+        ]
+      },
+      "properties": {
+        "id": "APT-093",
+        "icao": "LROP",
+        "iata": "OTP",
+        "name": "Henri Coanda International Airport",
+        "city": "Bucharest",
+        "country": "Romania",
+        "region": "Europe",
+        "type": "international",
+        "elevationFt": 314,
+        "runways": 2,
+        "longestRunwayM": 3500,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.7066,
+          13.1986
+        ]
+      },
+      "properties": {
+        "id": "APT-094",
+        "icao": "VOBL",
+        "iata": "BLR",
+        "name": "Kempegowda International Airport",
+        "city": "Bengaluru",
+        "country": "India",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 3000,
+        "runways": 2,
+        "longestRunwayM": 4000,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.8841,
+          7.1808
+        ]
+      },
+      "properties": {
+        "id": "APT-095",
+        "icao": "VCBI",
+        "iata": "CMB",
+        "name": "Bandaranaike International Airport",
+        "city": "Colombo",
+        "country": "Sri Lanka",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 30,
+        "runways": 1,
+        "longestRunwayM": 3350,
+        "terminals": 1,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.7099,
+          2.7456
+        ]
+      },
+      "properties": {
+        "id": "APT-096",
+        "icao": "WMKK",
+        "iata": "KUL",
+        "name": "Kuala Lumpur International Airport",
+        "city": "Kuala Lumpur",
+        "country": "Malaysia",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 69,
+        "runways": 3,
+        "longestRunwayM": 4124,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6559,
+          -6.1256
+        ]
+      },
+      "properties": {
+        "id": "APT-097",
+        "icao": "WIII",
+        "iata": "CGK",
+        "name": "Soekarno-Hatta International Airport",
+        "city": "Jakarta",
+        "country": "Indonesia",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 34,
+        "runways": 3,
+        "longestRunwayM": 3660,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.2328,
+          25.0777
+        ]
+      },
+      "properties": {
+        "id": "APT-098",
+        "icao": "RCTP",
+        "iata": "TPE",
+        "name": "Taiwan Taoyuan International Airport",
+        "city": "Taipei",
+        "country": "Taiwan",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 106,
+        "runways": 2,
+        "longestRunwayM": 3800,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.8433,
+          -37.6733
+        ]
+      },
+      "properties": {
+        "id": "APT-099",
+        "icao": "YMML",
+        "iata": "MEL",
+        "name": "Melbourne Airport",
+        "city": "Melbourne",
+        "country": "Australia",
+        "region": "Asia-Pacific",
+        "type": "international",
+        "elevationFt": 434,
+        "runways": 2,
+        "longestRunwayM": 3657,
+        "terminals": 4,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.375,
+          37.619
+        ]
+      },
+      "properties": {
+        "id": "APT-100",
+        "icao": "KSFO",
+        "iata": "SFO",
+        "name": "San Francisco International Airport",
+        "city": "San Francisco",
+        "country": "United States",
+        "region": "Americas",
+        "type": "international",
+        "elevationFt": 13,
+        "runways": 4,
+        "longestRunwayM": 3618,
+        "terminals": 4,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.038,
+          32.8968
+        ]
+      },
+      "properties": {
+        "id": "APT-101",
+        "icao": "KDFW",
+        "iata": "DFW",
+        "name": "Dallas/Fort Worth International Airport",
+        "city": "Dallas",
+        "country": "United States",
+        "region": "Americas",
+        "type": "international",
+        "elevationFt": 607,
+        "runways": 7,
+        "longestRunwayM": 4085,
+        "terminals": 5,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.2906,
+          25.7932
+        ]
+      },
+      "properties": {
+        "id": "APT-102",
+        "icao": "KMIA",
+        "iata": "MIA",
+        "name": "Miami International Airport",
+        "city": "Miami",
+        "country": "United States",
+        "region": "Americas",
+        "type": "international",
+        "elevationFt": 8,
+        "runways": 4,
+        "longestRunwayM": 3962,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.0721,
+          19.4363
+        ]
+      },
+      "properties": {
+        "id": "APT-103",
+        "icao": "MMMX",
+        "iata": "MEX",
+        "name": "Benito Juarez International Airport",
+        "city": "Mexico City",
+        "country": "Mexico",
+        "region": "Americas",
+        "type": "international",
+        "elevationFt": 7316,
+        "runways": 2,
+        "longestRunwayM": 3952,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.5358,
+          -34.8222
+        ]
+      },
+      "properties": {
+        "id": "APT-104",
+        "icao": "SAEZ",
+        "iata": "EZE",
+        "name": "Ministro Pistarini Intl Airport",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "region": "Americas",
+        "type": "international",
+        "elevationFt": 67,
+        "runways": 2,
+        "longestRunwayM": 3300,
+        "terminals": 3,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.5899,
+          33.3675
+        ]
+      },
+      "properties": {
+        "id": "APT-105",
+        "icao": "GMMN",
+        "iata": "CMN",
+        "name": "Mohammed V International Airport",
+        "city": "Casablanca",
+        "country": "Morocco",
+        "region": "Africa",
+        "type": "international",
+        "elevationFt": 656,
+        "runways": 2,
+        "longestRunwayM": 3720,
+        "terminals": 2,
+        "status": "Operational"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.9278,
+          -1.3192
+        ]
+      },
+      "properties": {
+        "id": "APT-106",
+        "icao": "HKJK",
+        "iata": "NBO",
+        "name": "Jomo Kenyatta International Airport",
+        "city": "Nairobi",
+        "country": "Kenya",
+        "region": "Africa",
+        "type": "international",
+        "elevationFt": 5330,
+        "runways": 1,
+        "longestRunwayM": 4117,
         "terminals": 2,
         "status": "Operational"
       }

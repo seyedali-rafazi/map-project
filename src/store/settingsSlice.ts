@@ -29,7 +29,7 @@ const initialState: SettingsState = {
     },
     ships: {
       iconSize: 22,
-      showLabels: false,
+      showLabels: true,
     },
     maritimeTowers: {
       iconSize: 22,

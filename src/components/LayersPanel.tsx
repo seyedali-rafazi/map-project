@@ -10,6 +10,10 @@ import {
   Tag,
 } from 'lucide-react'
 import { useMapLayers } from '../context/MapLayersContext'
+import {
+  SHIP_CATEGORY_PALETTE,
+  resolveShipCategory,
+} from '../layers/ship/shipIcons'
 import type {
   AircraftEntity,
   AirportEntity,
@@ -260,6 +264,13 @@ export default function LayersPanel() {
               selectedEntity?.category === activeCategory &&
               selectedEntity?.id === item.id
 
+            const shipColor =
+              activeCategory === 'ships'
+                ? SHIP_CATEGORY_PALETTE[
+                    resolveShipCategory((item as ShipEntity).vesselType)
+                  ].fill
+                : null
+
             return (
               <div
                 key={item.id}
@@ -269,6 +280,17 @@ export default function LayersPanel() {
               >
                 <div className="drawer-row-text">
                   <div className="drawer-row-title-wrap">
+                    {shipColor && (
+                      <span
+                        className="theme-swatch-dot"
+                        style={{
+                          background: shipColor,
+                          borderColor: 'rgba(0,0,0,0.4)',
+                          width: 9,
+                          height: 9,
+                        }}
+                      />
+                    )}
                     <span className="drawer-row-title">{primary}</span>
                   </div>
                   <span className="drawer-row-sub">{secondary}</span>

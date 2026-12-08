@@ -1,4 +1,4 @@
-import type { Map as MapLibreMap } from 'maplibre-gl'
+import type { Map as MapLibreMap, StyleImageMetadata } from 'maplibre-gl'
 
 export interface RasterMapImage {
   width: number
@@ -6,25 +6,38 @@ export interface RasterMapImage {
   data: Uint8Array
 }
 
-function svgToRasterImage(svg: string, size = 128): Promise<RasterMapImage> {
+export interface RegisterSvgIconOptions {
+  width?: number
+  height?: number
+  pixelRatio?: number
+  stretchX?: Array<[number, number]>
+  stretchY?: Array<[number, number]>
+  content?: [number, number, number, number]
+}
+
+function svgToRasterImage(
+  svg: string,
+  width = 128,
+  height = width
+): Promise<RasterMapImage> {
   return new Promise((resolve, reject) => {
-    const img = new Image(size, size)
+    const img = new Image(width, height)
     img.onload = () => {
       try {
         const canvas = document.createElement('canvas')
-        canvas.width = size
-        canvas.height = size
+        canvas.width = width
+        canvas.height = height
         const ctx = canvas.getContext('2d', { willReadFrequently: true })
         if (!ctx) {
           reject(new Error('Could not acquire 2D canvas context'))
           return
         }
-        ctx.clearRect(0, 0, size, size)
-        ctx.drawImage(img, 0, 0, size, size)
-        const imageData = ctx.getImageData(0, 0, size, size)
+        ctx.clearRect(0, 0, width, height)
+        ctx.drawImage(img, 0, 0, width, height)
+        const imageData = ctx.getImageData(0, 0, width, height)
         resolve({
-          width: size,
-          height: size,
+          width,
+          height,
           data: new Uint8Array(imageData.data.buffer),
         })
       } catch (err) {
@@ -40,13 +53,26 @@ export async function registerSvgIcon(
   map: MapLibreMap,
   iconId: string,
   svg: string,
-  size = 128
+  sizeOrOptions: number | RegisterSvgIconOptions = 128
 ): Promise<void> {
   if (!map || map.hasImage(iconId)) return
+  const opts: RegisterSvgIconOptions =
+    typeof sizeOrOptions === 'number'
+      ? { width: sizeOrOptions, height: sizeOrOptions }
+      : sizeOrOptions
+  const width = opts.width ?? 128
+  const height = opts.height ?? width
+
   try {
-    const raster = await svgToRasterImage(svg, size)
+    const raster = await svgToRasterImage(svg, width, height)
     if (!map.hasImage(iconId)) {
-      map.addImage(iconId, raster, { pixelRatio: 2 })
+      const metadata: Partial<StyleImageMetadata> = {
+        pixelRatio: opts.pixelRatio ?? 2,
+      }
+      if (opts.stretchX) metadata.stretchX = opts.stretchX
+      if (opts.stretchY) metadata.stretchY = opts.stretchY
+      if (opts.content) metadata.content = opts.content
+      map.addImage(iconId, raster, metadata)
     }
   } catch (err) {
     console.warn(`Failed to register SVG icon "${iconId}":`, err)

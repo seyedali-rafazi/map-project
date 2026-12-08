@@ -4,12 +4,18 @@
     "dataset": "ships",
     "title": "Global & Regional Maritime Vessels",
     "source": "mock",
-    "updatedAt": "2026-12-06T11:30:00Z"
+    "updatedAt": "2026-12-08T20:00:00Z"
   },
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [56.34, 26.52] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.34,
+          26.52
+        ]
+      },
       "properties": {
         "id": "SHP-001",
         "mmsi": "422015400",
@@ -32,7 +38,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [56.18, 27.06] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.18,
+          27.06
+        ]
+      },
       "properties": {
         "id": "SHP-002",
         "mmsi": "422118200",
@@ -55,7 +67,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [55.28, 25.88] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.28,
+          25.88
+        ]
+      },
       "properties": {
         "id": "SHP-003",
         "mmsi": "636019822",
@@ -78,7 +96,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [53.85, 26.22] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.85,
+          26.22
+        ]
+      },
       "properties": {
         "id": "SHP-004",
         "mmsi": "538007120",
@@ -89,7 +113,7 @@
         "callsign": "V7MZ2",
         "speedKnots": 17.8,
         "heading": 106,
-        "draftM": 12.0,
+        "draftM": 12,
         "lengthM": 345,
         "deadweightT": 130000,
         "originPort": "Ras Laffan",
@@ -101,7 +125,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [52.42, 27.18] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.42,
+          27.18
+        ]
+      },
       "properties": {
         "id": "SHP-005",
         "mmsi": "422204510",
@@ -124,7 +154,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [50.24, 29.10] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.24,
+          29.1
+        ]
+      },
       "properties": {
         "id": "SHP-006",
         "mmsi": "422098711",
@@ -133,7 +169,7 @@
         "vesselType": "Crude Tanker",
         "flag": "Iran",
         "callsign": "EQKE",
-        "speedKnots": 0.0,
+        "speedKnots": 0,
         "heading": 310,
         "draftM": 18.6,
         "lengthM": 330,
@@ -147,7 +183,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [50.62, 28.75] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.62,
+          28.75
+        ]
+      },
       "properties": {
         "id": "SHP-007",
         "mmsi": "422334100",
@@ -170,7 +212,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [51.35, 27.65] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.35,
+          27.65
+        ]
+      },
       "properties": {
         "id": "SHP-008",
         "mmsi": "470412000",
@@ -193,7 +241,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [49.15, 29.05] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.15,
+          29.05
+        ]
+      },
       "properties": {
         "id": "SHP-009",
         "mmsi": "447110922",
@@ -216,7 +270,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [54.68, 25.48] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.68,
+          25.48
+        ]
+      },
       "properties": {
         "id": "SHP-010",
         "mmsi": "470882100",
@@ -239,7 +299,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [56.52, 26.62] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.52,
+          26.62
+        ]
+      },
       "properties": {
         "id": "SHP-011",
         "mmsi": "422900412",
@@ -262,7 +328,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [56.85, 25.30] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.85,
+          25.3
+        ]
+      },
       "properties": {
         "id": "SHP-012",
         "mmsi": "636091204",
@@ -285,7 +357,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [58.55, 24.42] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.55,
+          24.42
+        ]
+      },
       "properties": {
         "id": "SHP-013",
         "mmsi": "461004110",
@@ -308,7 +386,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [60.52, 25.18] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.52,
+          25.18
+        ]
+      },
       "properties": {
         "id": "SHP-014",
         "mmsi": "422510884",
@@ -331,7 +415,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [49.62, 37.68] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.62,
+          37.68
+        ]
+      },
       "properties": {
         "id": "SHP-015",
         "mmsi": "422701200",
@@ -354,7 +444,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [51.48, 36.85] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.48,
+          36.85
+        ]
+      },
       "properties": {
         "id": "SHP-016",
         "mmsi": "422709840",
@@ -377,7 +473,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [53.18, 37.22] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.18,
+          37.22
+        ]
+      },
       "properties": {
         "id": "SHP-017",
         "mmsi": "273452100",
@@ -400,7 +502,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [50.45, 40.18] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.45,
+          40.18
+        ]
+      },
       "properties": {
         "id": "SHP-018",
         "mmsi": "423110500",
@@ -423,7 +531,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [51.20, 38.95] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.2,
+          38.95
+        ]
+      },
       "properties": {
         "id": "SHP-019",
         "mmsi": "436004120",
@@ -446,7 +560,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [63.40, 21.80] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          63.4,
+          21.8
+        ]
+      },
       "properties": {
         "id": "SHP-020",
         "mmsi": "219018753",
@@ -457,7 +577,7 @@
         "callsign": "OWSR2",
         "speedKnots": 19.4,
         "heading": 116,
-        "draftM": 16.0,
+        "draftM": 16,
         "lengthM": 399,
         "deadweightT": 194849,
         "originPort": "Salalah",
@@ -469,7 +589,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [68.20, 17.50] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68.2,
+          17.5
+        ]
+      },
       "properties": {
         "id": "SHP-021",
         "mmsi": "354210000",
@@ -478,7 +604,7 @@
         "vesselType": "Crude Tanker",
         "flag": "Panama",
         "callsign": "3EAG8",
-        "speedKnots": 14.0,
+        "speedKnots": 14,
         "heading": 112,
         "draftM": 20.1,
         "lengthM": 333,
@@ -492,7 +618,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [43.32, 12.68] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.32,
+          12.68
+        ]
+      },
       "properties": {
         "id": "SHP-022",
         "mmsi": "229842000",
@@ -515,7 +647,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [38.45, 21.35] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.45,
+          21.35
+        ]
+      },
       "properties": {
         "id": "SHP-023",
         "mmsi": "403512900",
@@ -538,7 +676,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [32.62, 29.75] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.62,
+          29.75
+        ]
+      },
       "properties": {
         "id": "SHP-024",
         "mmsi": "622120841",
@@ -561,7 +705,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [32.38, 31.52] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.38,
+          31.52
+        ]
+      },
       "properties": {
         "id": "SHP-025",
         "mmsi": "244710000",
@@ -584,7 +734,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [25.40, 35.85] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.4,
+          35.85
+        ]
+      },
       "properties": {
         "id": "SHP-026",
         "mmsi": "240918000",
@@ -607,7 +763,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [29.02, 41.05] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.02,
+          41.05
+        ]
+      },
       "properties": {
         "id": "SHP-027",
         "mmsi": "271044510",
@@ -630,7 +792,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [12.48, 36.82] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.48,
+          36.82
+        ]
+      },
       "properties": {
         "id": "SHP-028",
         "mmsi": "247312900",
@@ -653,7 +821,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-5.58, 35.97] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.58,
+          35.97
+        ]
+      },
       "properties": {
         "id": "SHP-029",
         "mmsi": "311000842",
@@ -676,7 +850,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-1.45, 50.12] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.45,
+          50.12
+        ]
+      },
       "properties": {
         "id": "SHP-030",
         "mmsi": "235098412",
@@ -699,7 +879,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [3.25, 52.35] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.25,
+          52.35
+        ]
+      },
       "properties": {
         "id": "SHP-031",
         "mmsi": "244615000",
@@ -722,7 +908,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [101.18, 2.78] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.18,
+          2.78
+        ]
+      },
       "properties": {
         "id": "SHP-032",
         "mmsi": "563098210",
@@ -745,7 +937,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [103.85, 1.18] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.85,
+          1.18
+        ]
+      },
       "properties": {
         "id": "SHP-033",
         "mmsi": "566014200",
@@ -768,7 +966,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [114.60, 16.80] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.6,
+          16.8
+        ]
+      },
       "properties": {
         "id": "SHP-034",
         "mmsi": "477812400",
@@ -791,7 +995,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [123.60, 30.20] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.6,
+          30.2
+        ]
+      },
       "properties": {
         "id": "SHP-035",
         "mmsi": "413209800",
@@ -814,7 +1024,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.10, 34.80] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.1,
+          34.8
+        ]
+      },
       "properties": {
         "id": "SHP-036",
         "mmsi": "431004210",
@@ -837,7 +1053,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-73.45, 40.25] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.45,
+          40.25
+        ]
+      },
       "properties": {
         "id": "SHP-037",
         "mmsi": "367104200",
@@ -860,7 +1082,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-79.82, 9.48] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.82,
+          9.48
+        ]
+      },
       "properties": {
         "id": "SHP-038",
         "mmsi": "371940200",
@@ -883,7 +1111,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [18.30, -33.80] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.3,
+          -33.8
+        ]
+      },
       "properties": {
         "id": "SHP-039",
         "mmsi": "636018410",
@@ -906,7 +1140,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [151.45, -33.90] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.45,
+          -33.9
+        ]
+      },
       "properties": {
         "id": "SHP-040",
         "mmsi": "503004120",
@@ -924,6 +1164,4588 @@
         "destinationPort": "Brisbane",
         "eta": "2026-12-07 18:00 UTC",
         "status": "Underway using engine",
+        "seaRegion": "East Asia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.78,
+          23.74
+        ]
+      },
+      "properties": {
+        "id": "SHP-041",
+        "mmsi": "422405617",
+        "imo": "9527179",
+        "name": "MT OMAN HORIZON",
+        "vesselType": "Crude Tanker",
+        "flag": "Oman",
+        "callsign": "VP51T",
+        "speedKnots": 13.2,
+        "heading": 128,
+        "draftM": 15.5,
+        "lengthM": 330,
+        "deadweightT": 280000,
+        "originPort": "Mina Al Fahal",
+        "destinationPort": "Fujairah",
+        "eta": "2026-12-09 06:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.95,
+          23.82
+        ]
+      },
+      "properties": {
+        "id": "SHP-042",
+        "mmsi": "422405754",
+        "imo": "9527598",
+        "name": "MT AL SULTAN",
+        "vesselType": "Crude Tanker",
+        "flag": "Marshall Islands",
+        "callsign": "VQ52W",
+        "speedKnots": 12.6,
+        "heading": 305,
+        "draftM": 16.4,
+        "lengthM": 318,
+        "deadweightT": 289000,
+        "originPort": "Ras Tanura",
+        "destinationPort": "Qingdao",
+        "eta": "2026-12-10 07:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.14,
+          23.7
+        ]
+      },
+      "properties": {
+        "id": "SHP-043",
+        "mmsi": "422405891",
+        "imo": "9528017",
+        "name": "MV SOHAR EXPRESS",
+        "vesselType": "Container Ship",
+        "flag": "Liberia",
+        "callsign": "VR53Z",
+        "speedKnots": 17.4,
+        "heading": 118,
+        "draftM": 17.3,
+        "lengthM": 335,
+        "deadweightT": 97000,
+        "originPort": "Jebel Ali",
+        "destinationPort": "Salalah",
+        "eta": "2026-12-11 08:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.35,
+          23.52
+        ]
+      },
+      "properties": {
+        "id": "SHP-044",
+        "mmsi": "422406028",
+        "imo": "9528436",
+        "name": "MT GULF SOVEREIGN",
+        "vesselType": "Crude Tanker",
+        "flag": "Panama",
+        "callsign": "VS54C",
+        "speedKnots": 13.8,
+        "heading": 122,
+        "draftM": 18.2,
+        "lengthM": 333,
+        "deadweightT": 307000,
+        "originPort": "Kharg Island",
+        "destinationPort": "Sikka",
+        "eta": "2026-12-12 09:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.58,
+          23.38
+        ]
+      },
+      "properties": {
+        "id": "SHP-045",
+        "mmsi": "422406165",
+        "imo": "9528855",
+        "name": "MV MUSCAT TRADER",
+        "vesselType": "Container Ship",
+        "flag": "Singapore",
+        "callsign": "VT55F",
+        "speedKnots": 16.5,
+        "heading": 308,
+        "draftM": 11.2,
+        "lengthM": 294,
+        "deadweightT": 116000,
+        "originPort": "Colombo",
+        "destinationPort": "Jebel Ali",
+        "eta": "2026-12-13 10:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.68,
+          23.92
+        ]
+      },
+      "properties": {
+        "id": "SHP-046",
+        "mmsi": "422406302",
+        "imo": "9529274",
+        "name": "MT SUR LNG",
+        "vesselType": "LNG Carrier",
+        "flag": "Oman",
+        "callsign": "VU56I",
+        "speedKnots": 16.2,
+        "heading": 134,
+        "draftM": 12.3,
+        "lengthM": 290,
+        "deadweightT": 106000,
+        "originPort": "Qalhat LNG",
+        "destinationPort": "Incheon",
+        "eta": "2026-12-14 11:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.84,
+          24.08
+        ]
+      },
+      "properties": {
+        "id": "SHP-047",
+        "mmsi": "422406439",
+        "imo": "9529693",
+        "name": "MV ARABIAN EMERALD",
+        "vesselType": "Bulk Carrier",
+        "flag": "Panama",
+        "callsign": "VV57L",
+        "speedKnots": 13.1,
+        "heading": 312,
+        "draftM": 13.4,
+        "lengthM": 225,
+        "deadweightT": 94000,
+        "originPort": "Mumbai",
+        "destinationPort": "Sohar",
+        "eta": "2026-12-15 12:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.06,
+          24.16
+        ]
+      },
+      "properties": {
+        "id": "SHP-048",
+        "mmsi": "422406576",
+        "imo": "9530112",
+        "name": "MT HARMONY WAVE",
+        "vesselType": "Chemical Tanker",
+        "flag": "Norway",
+        "callsign": "VW58O",
+        "speedKnots": 14,
+        "heading": 124,
+        "draftM": 8.8,
+        "lengthM": 183,
+        "deadweightT": 18700,
+        "originPort": "Jubail",
+        "destinationPort": "Singapore",
+        "eta": "2026-12-16 13:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.42,
+          24.02
+        ]
+      },
+      "properties": {
+        "id": "SHP-049",
+        "mmsi": "422406713",
+        "imo": "9530531",
+        "name": "MT BAHRI TABUK",
+        "vesselType": "Crude Tanker",
+        "flag": "Saudi Arabia",
+        "callsign": "VX59R",
+        "speedKnots": 14.4,
+        "heading": 116,
+        "draftM": 18.2,
+        "lengthM": 330,
+        "deadweightT": 307000,
+        "originPort": "Ras Tanura",
+        "destinationPort": "Ningbo",
+        "eta": "2026-12-17 14:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.78,
+          23.88
+        ]
+      },
+      "properties": {
+        "id": "SHP-050",
+        "mmsi": "422406850",
+        "imo": "9530950",
+        "name": "MV MAERSK SEMARANG",
+        "vesselType": "Container Ship",
+        "flag": "Denmark",
+        "callsign": "VY60U",
+        "speedKnots": 18.2,
+        "heading": 304,
+        "draftM": 19.1,
+        "lengthM": 366,
+        "deadweightT": 206000,
+        "originPort": "Singapore",
+        "destinationPort": "Jebel Ali",
+        "eta": "2026-12-18 15:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.12,
+          23.74
+        ]
+      },
+      "properties": {
+        "id": "SHP-051",
+        "mmsi": "422406987",
+        "imo": "9531369",
+        "name": "MT OMAN PRIDE",
+        "vesselType": "Crude Tanker",
+        "flag": "Liberia",
+        "callsign": "VZ61X",
+        "speedKnots": 12.9,
+        "heading": 114,
+        "draftM": 13.4,
+        "lengthM": 274,
+        "deadweightT": 280000,
+        "originPort": "Basra",
+        "destinationPort": "Visakhapatnam",
+        "eta": "2026-12-19 16:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.45,
+          23.56
+        ]
+      },
+      "properties": {
+        "id": "SHP-052",
+        "mmsi": "422407124",
+        "imo": "9531788",
+        "name": "MV BARKA CARRIER",
+        "vesselType": "General Cargo",
+        "flag": "Oman",
+        "callsign": "VA62A",
+        "speedKnots": 13.5,
+        "heading": 296,
+        "draftM": 8.8,
+        "lengthM": 152,
+        "deadweightT": 35500,
+        "originPort": "Karachi",
+        "destinationPort": "Muscat",
+        "eta": "2026-12-20 17:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.62,
+          23.66
+        ]
+      },
+      "properties": {
+        "id": "SHP-053",
+        "mmsi": "422407261",
+        "imo": "9532207",
+        "name": "MT MINA AL FAHAL",
+        "vesselType": "Crude Tanker",
+        "flag": "Oman",
+        "callsign": "VB63D",
+        "speedKnots": 0,
+        "heading": 210,
+        "draftM": 17.3,
+        "lengthM": 320,
+        "deadweightT": 298000,
+        "originPort": "Mina Al Fahal",
+        "destinationPort": "Mina Al Fahal Anchorage",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.69,
+          23.63
+        ]
+      },
+      "properties": {
+        "id": "SHP-054",
+        "mmsi": "422407398",
+        "imo": "9532626",
+        "name": "MV QABOOS FEEDER",
+        "vesselType": "Container Ship",
+        "flag": "Oman",
+        "callsign": "VC64G",
+        "speedKnots": 0.1,
+        "heading": 90,
+        "draftM": 7.2,
+        "lengthM": 175,
+        "deadweightT": 106500,
+        "originPort": "Sohar",
+        "destinationPort": "Muscat Anchorage",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.56,
+          23.71
+        ]
+      },
+      "properties": {
+        "id": "SHP-055",
+        "mmsi": "422407535",
+        "imo": "9533045",
+        "name": "TUG MUSCAT 04",
+        "vesselType": "Tug",
+        "flag": "Oman",
+        "callsign": "VD65J",
+        "speedKnots": 9.4,
+        "heading": 48,
+        "draftM": 4,
+        "lengthM": 34,
+        "deadweightT": 690,
+        "originPort": "Port Sultan Qaboos",
+        "destinationPort": "Mina Al Fahal",
+        "eta": "2026-12-11 20:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.42,
+          23.8
+        ]
+      },
+      "properties": {
+        "id": "SHP-056",
+        "mmsi": "422407672",
+        "imo": "9533464",
+        "name": "PILOT OMAN ALPHA",
+        "vesselType": "Pilot Vessel",
+        "flag": "Oman",
+        "callsign": "VE66M",
+        "speedKnots": 14.8,
+        "heading": 32,
+        "draftM": 4.6,
+        "lengthM": 26,
+        "deadweightT": 810,
+        "originPort": "Muscat",
+        "destinationPort": "SBM Terminal",
+        "eta": "2026-12-12 21:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.31,
+          23.89
+        ]
+      },
+      "properties": {
+        "id": "SHP-057",
+        "mmsi": "422407809",
+        "imo": "9533883",
+        "name": "ROPCG GUARDIAN",
+        "vesselType": "Coast Guard / Patrol",
+        "flag": "Oman",
+        "callsign": "VF67P",
+        "speedKnots": 19.6,
+        "heading": 315,
+        "draftM": 2.8,
+        "lengthM": 52,
+        "deadweightT": 31300,
+        "originPort": "Muscat",
+        "destinationPort": "Batinah Patrol",
+        "eta": "2026-12-13 06:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.74,
+          23.68
+        ]
+      },
+      "properties": {
+        "id": "SHP-058",
+        "mmsi": "422407946",
+        "imo": "9534302",
+        "name": "SY PEARL OF OMAN",
+        "vesselType": "Yacht / Pleasure",
+        "flag": "UAE",
+        "callsign": "VG68S",
+        "speedKnots": 11.4,
+        "heading": 72,
+        "draftM": 3.4,
+        "lengthM": 68,
+        "deadweightT": 2750,
+        "originPort": "Muscat Marina",
+        "destinationPort": "Daymaniyat Islands",
+        "eta": "2026-12-14 07:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.86,
+          24.34
+        ]
+      },
+      "properties": {
+        "id": "SHP-059",
+        "mmsi": "422408083",
+        "imo": "9534721",
+        "name": "RV OMAN SURVEYOR",
+        "vesselType": "Research Vessel",
+        "flag": "Norway",
+        "callsign": "VH69V",
+        "speedKnots": 10.2,
+        "heading": 240,
+        "draftM": 4,
+        "lengthM": 88,
+        "deadweightT": 14500,
+        "originPort": "Muscat",
+        "destinationPort": "Gulf of Oman Survey",
+        "eta": "2026-12-15 08:30 UTC",
+        "status": "Restricted Maneuverability",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          57.92,
+          24.18
+        ]
+      },
+      "properties": {
+        "id": "SHP-060",
+        "mmsi": "422408220",
+        "imo": "9535140",
+        "name": "MT SOHAR REFINER",
+        "vesselType": "Product Tanker",
+        "flag": "Marshall Islands",
+        "callsign": "VI70Y",
+        "speedKnots": 13.6,
+        "heading": 128,
+        "draftM": 8.8,
+        "lengthM": 185,
+        "deadweightT": 18700,
+        "originPort": "Sohar",
+        "destinationPort": "Fujairah",
+        "eta": "2026-12-16 09:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          57.45,
+          24.52
+        ]
+      },
+      "properties": {
+        "id": "SHP-061",
+        "mmsi": "422408357",
+        "imo": "9535559",
+        "name": "MV CMA CGM MUSCAT",
+        "vesselType": "Container Ship",
+        "flag": "France",
+        "callsign": "VJ71B",
+        "speedKnots": 17.8,
+        "heading": 314,
+        "draftM": 15.5,
+        "lengthM": 348,
+        "deadweightT": 78000,
+        "originPort": "Salalah",
+        "destinationPort": "Jebel Ali",
+        "eta": "2026-12-17 10:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          57.12,
+          24.78
+        ]
+      },
+      "properties": {
+        "id": "SHP-062",
+        "mmsi": "422408494",
+        "imo": "9535978",
+        "name": "MT KHORFAKKAN STAR",
+        "vesselType": "Crude Tanker",
+        "flag": "Greece",
+        "callsign": "VK72E",
+        "speedKnots": 13.4,
+        "heading": 136,
+        "draftM": 12.3,
+        "lengthM": 274,
+        "deadweightT": 289000,
+        "originPort": "Jebel Ali",
+        "destinationPort": "Cochin",
+        "eta": "2026-12-18 11:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.82,
+          24.94
+        ]
+      },
+      "properties": {
+        "id": "SHP-063",
+        "mmsi": "422408631",
+        "imo": "9536397",
+        "name": "MT EMIRATES CRUDE",
+        "vesselType": "Crude Tanker",
+        "flag": "UAE",
+        "callsign": "VL73H",
+        "speedKnots": 0,
+        "heading": 160,
+        "draftM": 17.3,
+        "lengthM": 333,
+        "deadweightT": 298000,
+        "originPort": "Fujairah",
+        "destinationPort": "Fujairah Anchorage",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.76,
+          25.12
+        ]
+      },
+      "properties": {
+        "id": "SHP-064",
+        "mmsi": "422408768",
+        "imo": "9536816",
+        "name": "MT NORDIC GRACE",
+        "vesselType": "Product Tanker",
+        "flag": "Liberia",
+        "callsign": "VM74K",
+        "speedKnots": 0.1,
+        "heading": 45,
+        "draftM": 8.8,
+        "lengthM": 183,
+        "deadweightT": 35500,
+        "originPort": "Jubail",
+        "destinationPort": "Fujairah Anchorage",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.92,
+          25.24
+        ]
+      },
+      "properties": {
+        "id": "SHP-065",
+        "mmsi": "422408905",
+        "imo": "9537235",
+        "name": "MV EVER GREEN SEA",
+        "vesselType": "Bulk Carrier",
+        "flag": "Panama",
+        "callsign": "VN75N",
+        "speedKnots": 0.2,
+        "heading": 330,
+        "draftM": 11.2,
+        "lengthM": 229,
+        "deadweightT": 148000,
+        "originPort": "Sohar",
+        "destinationPort": "Fujairah Anchorage",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.66,
+          25.18
+        ]
+      },
+      "properties": {
+        "id": "SHP-066",
+        "mmsi": "422409042",
+        "imo": "9537654",
+        "name": "OSV FUJAIRAH SUPPLY",
+        "vesselType": "Offshore Supply",
+        "flag": "UAE",
+        "callsign": "VO76Q",
+        "speedKnots": 10.6,
+        "heading": 82,
+        "draftM": 3.4,
+        "lengthM": 64,
+        "deadweightT": 18700,
+        "originPort": "Port of Fujairah",
+        "destinationPort": "Anchorage B",
+        "eta": "2026-12-10 15:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.98,
+          25.56
+        ]
+      },
+      "properties": {
+        "id": "SHP-067",
+        "mmsi": "422409179",
+        "imo": "9538073",
+        "name": "MT JASK VENTURE",
+        "vesselType": "Crude Tanker",
+        "flag": "Iran",
+        "callsign": "VP77T",
+        "speedKnots": 12.8,
+        "heading": 108,
+        "draftM": 16.4,
+        "lengthM": 318,
+        "deadweightT": 289000,
+        "originPort": "Bandar-e Jask",
+        "destinationPort": "Qingdao",
+        "eta": "2026-12-11 16:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          57.62,
+          25.28
+        ]
+      },
+      "properties": {
+        "id": "SHP-068",
+        "mmsi": "422409316",
+        "imo": "9538492",
+        "name": "MV MAKRAN SPIRIT",
+        "vesselType": "General Cargo",
+        "flag": "Iran",
+        "callsign": "VQ78W",
+        "speedKnots": 11.9,
+        "heading": 98,
+        "draftM": 8.8,
+        "lengthM": 145,
+        "deadweightT": 27100,
+        "originPort": "Bandar Abbas",
+        "destinationPort": "Chabahar",
+        "eta": "2026-12-12 17:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58.48,
+          25.06
+        ]
+      },
+      "properties": {
+        "id": "SHP-069",
+        "mmsi": "422409453",
+        "imo": "9538911",
+        "name": "MT OMAN SEA GAS",
+        "vesselType": "LNG Carrier",
+        "flag": "Qatar",
+        "callsign": "VR79Z",
+        "speedKnots": 18,
+        "heading": 106,
+        "draftM": 18.2,
+        "lengthM": 345,
+        "deadweightT": 94000,
+        "originPort": "Ras Laffan",
+        "destinationPort": "Futtsu",
+        "eta": "2026-12-13 18:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.3,
+          24.84
+        ]
+      },
+      "properties": {
+        "id": "SHP-070",
+        "mmsi": "422409590",
+        "imo": "9539330",
+        "name": "MV COSCO ARABIA",
+        "vesselType": "Container Ship",
+        "flag": "Hong Kong",
+        "callsign": "VS80C",
+        "speedKnots": 18.6,
+        "heading": 286,
+        "draftM": 19.1,
+        "lengthM": 366,
+        "deadweightT": 206000,
+        "originPort": "Port Klang",
+        "destinationPort": "Jebel Ali",
+        "eta": "2026-12-14 19:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.2,
+          24.62
+        ]
+      },
+      "properties": {
+        "id": "SHP-071",
+        "mmsi": "422409727",
+        "imo": "9539749",
+        "name": "FV AL SHARQIYAH 1",
+        "vesselType": "Fishing Vessel",
+        "flag": "Oman",
+        "callsign": "VT81F",
+        "speedKnots": 6.4,
+        "heading": 145,
+        "draftM": 4,
+        "lengthM": 28,
+        "deadweightT": 320,
+        "originPort": "Sur",
+        "destinationPort": "Oman Bank",
+        "eta": "Fishing Ops",
+        "status": "Engaged in Fishing",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.38,
+          24.48
+        ]
+      },
+      "properties": {
+        "id": "SHP-072",
+        "mmsi": "422409864",
+        "imo": "9540168",
+        "name": "FV AL SHARQIYAH 2",
+        "vesselType": "Fishing Vessel",
+        "flag": "Oman",
+        "callsign": "VU82I",
+        "speedKnots": 5.8,
+        "heading": 190,
+        "draftM": 4.6,
+        "lengthM": 26,
+        "deadweightT": 405,
+        "originPort": "Sur",
+        "destinationPort": "Oman Bank",
+        "eta": "Fishing Ops",
+        "status": "Engaged in Fishing",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.52,
+          24.22
+        ]
+      },
+      "properties": {
+        "id": "SHP-073",
+        "mmsi": "422410001",
+        "imo": "9540587",
+        "name": "FV SUR FISHER 09",
+        "vesselType": "Fishing Vessel",
+        "flag": "Oman",
+        "callsign": "VV83L",
+        "speedKnots": 0.2,
+        "heading": 60,
+        "draftM": 2.8,
+        "lengthM": 24,
+        "deadweightT": 490,
+        "originPort": "Sur",
+        "destinationPort": "Oman Bank",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.68,
+          24.08
+        ]
+      },
+      "properties": {
+        "id": "SHP-074",
+        "mmsi": "422410138",
+        "imo": "9541006",
+        "name": "FV RAS AL HADD 4",
+        "vesselType": "Fishing Vessel",
+        "flag": "Oman",
+        "callsign": "VW84O",
+        "speedKnots": 6.1,
+        "heading": 215,
+        "draftM": 3.4,
+        "lengthM": 31,
+        "deadweightT": 575,
+        "originPort": "Sur",
+        "destinationPort": "Arabian Margin",
+        "eta": "Fishing Ops",
+        "status": "Engaged in Fishing",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.82,
+          23.95
+        ]
+      },
+      "properties": {
+        "id": "SHP-075",
+        "mmsi": "422410275",
+        "imo": "9541425",
+        "name": "FV MAKRAN TRAWLER 7",
+        "vesselType": "Fishing Vessel",
+        "flag": "Iran",
+        "callsign": "VX85R",
+        "speedKnots": 5.4,
+        "heading": 172,
+        "draftM": 4,
+        "lengthM": 33,
+        "deadweightT": 660,
+        "originPort": "Chabahar",
+        "destinationPort": "Gulf of Oman",
+        "eta": "Fishing Ops",
+        "status": "Engaged in Fishing",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.96,
+          23.82
+        ]
+      },
+      "properties": {
+        "id": "SHP-076",
+        "mmsi": "422410412",
+        "imo": "9541844",
+        "name": "FV CHABAHAR FLEET 3",
+        "vesselType": "Fishing Vessel",
+        "flag": "Iran",
+        "callsign": "VY86U",
+        "speedKnots": 0.1,
+        "heading": 110,
+        "draftM": 4.6,
+        "lengthM": 29,
+        "deadweightT": 320,
+        "originPort": "Chabahar",
+        "destinationPort": "Fishing Zone B",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.15,
+          22.92
+        ]
+      },
+      "properties": {
+        "id": "SHP-077",
+        "mmsi": "422410549",
+        "imo": "9542263",
+        "name": "FV QALHAT BOAT 11",
+        "vesselType": "Fishing Vessel",
+        "flag": "Oman",
+        "callsign": "VZ87X",
+        "speedKnots": 6.2,
+        "heading": 42,
+        "draftM": 2.8,
+        "lengthM": 25,
+        "deadweightT": 405,
+        "originPort": "Sur",
+        "destinationPort": "Offshore Shelf",
+        "eta": "Fishing Ops",
+        "status": "Engaged in Fishing",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60.42,
+          22.74
+        ]
+      },
+      "properties": {
+        "id": "SHP-078",
+        "mmsi": "422410686",
+        "imo": "9542682",
+        "name": "FV AL KAMIL 8",
+        "vesselType": "Fishing Vessel",
+        "flag": "Oman",
+        "callsign": "VA88A",
+        "speedKnots": 0,
+        "heading": 200,
+        "draftM": 3.4,
+        "lengthM": 22,
+        "deadweightT": 490,
+        "originPort": "Sur",
+        "destinationPort": "Offshore Shelf",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Gulf of Oman"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.44,
+          26.44
+        ]
+      },
+      "properties": {
+        "id": "SHP-079",
+        "mmsi": "422410823",
+        "imo": "9543101",
+        "name": "MT PACIFIC VOYAGER",
+        "vesselType": "Crude Tanker",
+        "flag": "Marshall Islands",
+        "callsign": "VB89D",
+        "speedKnots": 13.1,
+        "heading": 142,
+        "draftM": 18.2,
+        "lengthM": 333,
+        "deadweightT": 307000,
+        "originPort": "Ras Tanura",
+        "destinationPort": "Chiba",
+        "eta": "2026-12-11 12:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Strait of Hormuz"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.58,
+          26.26
+        ]
+      },
+      "properties": {
+        "id": "SHP-080",
+        "mmsi": "422410960",
+        "imo": "9543520",
+        "name": "MT ENERGY FRONTIER",
+        "vesselType": "LNG Carrier",
+        "flag": "Bahamas",
+        "callsign": "VC90G",
+        "speedKnots": 16.4,
+        "heading": 162,
+        "draftM": 14.5,
+        "lengthM": 298,
+        "deadweightT": 130000,
+        "originPort": "Ras Laffan",
+        "destinationPort": "Dahej",
+        "eta": "2026-12-12 13:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Strait of Hormuz"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.22,
+          26.64
+        ]
+      },
+      "properties": {
+        "id": "SHP-081",
+        "mmsi": "422411097",
+        "imo": "9543939",
+        "name": "MV MSC OSCAR",
+        "vesselType": "Container Ship",
+        "flag": "Panama",
+        "callsign": "VD91J",
+        "speedKnots": 17.9,
+        "heading": 258,
+        "draftM": 15.5,
+        "lengthM": 395,
+        "deadweightT": 195000,
+        "originPort": "Colombo",
+        "destinationPort": "Jebel Ali",
+        "eta": "2026-12-13 14:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Strait of Hormuz"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.04,
+          26.58
+        ]
+      },
+      "properties": {
+        "id": "SHP-082",
+        "mmsi": "422411234",
+        "imo": "9544358",
+        "name": "MT HORMUZ GUARD",
+        "vesselType": "Product Tanker",
+        "flag": "Iran",
+        "callsign": "VE92M",
+        "speedKnots": 12.4,
+        "heading": 72,
+        "draftM": 7.2,
+        "lengthM": 184,
+        "deadweightT": 35500,
+        "originPort": "Bandar Abbas",
+        "destinationPort": "Fujairah",
+        "eta": "2026-12-14 15:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Strait of Hormuz"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.38,
+          26.98
+        ]
+      },
+      "properties": {
+        "id": "SHP-083",
+        "mmsi": "422411371",
+        "imo": "9544777",
+        "name": "MV SHAHID RAJAEE 2",
+        "vesselType": "Container Ship",
+        "flag": "Iran",
+        "callsign": "VF93P",
+        "speedKnots": 0,
+        "heading": 120,
+        "draftM": 13.4,
+        "lengthM": 268,
+        "deadweightT": 97000,
+        "originPort": "Bandar Abbas",
+        "destinationPort": "Shahid Rajaee Berth",
+        "eta": "Berthed",
+        "status": "Moored",
+        "seaRegion": "Strait of Hormuz"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.24,
+          27.02
+        ]
+      },
+      "properties": {
+        "id": "SHP-084",
+        "mmsi": "422411508",
+        "imo": "9545196",
+        "name": "TUG BANDAR ABBAS 1",
+        "vesselType": "Tug",
+        "flag": "Iran",
+        "callsign": "VG94S",
+        "speedKnots": 8.8,
+        "heading": 210,
+        "draftM": 4.6,
+        "lengthM": 32,
+        "deadweightT": 810,
+        "originPort": "Bandar Abbas",
+        "destinationPort": "Qeshm Channel",
+        "eta": "2026-12-16 17:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Strait of Hormuz"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.12,
+          26.86
+        ]
+      },
+      "properties": {
+        "id": "SHP-085",
+        "mmsi": "422411645",
+        "imo": "9545615",
+        "name": "MV QESHM FERRY 4",
+        "vesselType": "Ro-Ro / Passenger",
+        "flag": "Iran",
+        "callsign": "VH95V",
+        "speedKnots": 18.2,
+        "heading": 225,
+        "draftM": 2.8,
+        "lengthM": 72,
+        "deadweightT": 22900,
+        "originPort": "Bandar Abbas",
+        "destinationPort": "Qeshm Island",
+        "eta": "2026-12-17 18:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Strait of Hormuz"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.82,
+          26.44
+        ]
+      },
+      "properties": {
+        "id": "SHP-086",
+        "mmsi": "422411782",
+        "imo": "9546034",
+        "name": "MT GULF TITAN",
+        "vesselType": "Crude Tanker",
+        "flag": "Liberia",
+        "callsign": "VI96Y",
+        "speedKnots": 13.6,
+        "heading": 82,
+        "draftM": 15.5,
+        "lengthM": 330,
+        "deadweightT": 280000,
+        "originPort": "Basra",
+        "destinationPort": "Ulsan",
+        "eta": "2026-12-18 19:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Strait of Hormuz"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.56,
+          26.28
+        ]
+      },
+      "properties": {
+        "id": "SHP-087",
+        "mmsi": "422411919",
+        "imo": "9546453",
+        "name": "MV HAPAG EXPRESS",
+        "vesselType": "Container Ship",
+        "flag": "Germany",
+        "callsign": "VJ97B",
+        "speedKnots": 17.1,
+        "heading": 248,
+        "draftM": 16.4,
+        "lengthM": 368,
+        "deadweightT": 217000,
+        "originPort": "Port Klang",
+        "destinationPort": "Dammam",
+        "eta": "2026-12-19 20:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Strait of Hormuz"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.18,
+          26.08
+        ]
+      },
+      "properties": {
+        "id": "SHP-088",
+        "mmsi": "422412056",
+        "imo": "9546872",
+        "name": "MT AL KHAFJI",
+        "vesselType": "Crude Tanker",
+        "flag": "Saudi Arabia",
+        "callsign": "VK98E",
+        "speedKnots": 13.9,
+        "heading": 76,
+        "draftM": 17.3,
+        "lengthM": 333,
+        "deadweightT": 298000,
+        "originPort": "Juaymah",
+        "destinationPort": "Singapore",
+        "eta": "2026-12-20 21:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.92,
+          25.72
+        ]
+      },
+      "properties": {
+        "id": "SHP-089",
+        "mmsi": "422412193",
+        "imo": "9547291",
+        "name": "MV JEBEL ALI LINK",
+        "vesselType": "Container Ship",
+        "flag": "UAE",
+        "callsign": "VL10H",
+        "speedKnots": 15.8,
+        "heading": 52,
+        "draftM": 11.2,
+        "lengthM": 294,
+        "deadweightT": 106500,
+        "originPort": "Jebel Ali",
+        "destinationPort": "Sohar",
+        "eta": "2026-12-09 06:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.82,
+          25.32
+        ]
+      },
+      "properties": {
+        "id": "SHP-090",
+        "mmsi": "422412330",
+        "imo": "9547710",
+        "name": "SY DUBAI PEARL",
+        "vesselType": "Yacht / Pleasure",
+        "flag": "UAE",
+        "callsign": "VM11K",
+        "speedKnots": 12.2,
+        "heading": 312,
+        "draftM": 3.4,
+        "lengthM": 85,
+        "deadweightT": 2300,
+        "originPort": "Dubai Harbour",
+        "destinationPort": "Sir Bani Yas",
+        "eta": "2026-12-10 07:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.52,
+          25.68
+        ]
+      },
+      "properties": {
+        "id": "SHP-091",
+        "mmsi": "422412467",
+        "imo": "9548129",
+        "name": "MT ABU DHABI SPIRIT",
+        "vesselType": "LNG Carrier",
+        "flag": "Marshall Islands",
+        "callsign": "VN12N",
+        "speedKnots": 16.9,
+        "heading": 74,
+        "draftM": 13.4,
+        "lengthM": 290,
+        "deadweightT": 118000,
+        "originPort": "Das Island",
+        "destinationPort": "Yokohama",
+        "eta": "2026-12-11 08:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.24,
+          26.02
+        ]
+      },
+      "properties": {
+        "id": "SHP-092",
+        "mmsi": "422412604",
+        "imo": "9548548",
+        "name": "MV KISH EXPRESS",
+        "vesselType": "Ro-Ro / Passenger",
+        "flag": "Iran",
+        "callsign": "VO13Q",
+        "speedKnots": 16.5,
+        "heading": 342,
+        "draftM": 8.8,
+        "lengthM": 118,
+        "deadweightT": 27100,
+        "originPort": "Dubai",
+        "destinationPort": "Kish Island",
+        "eta": "2026-12-12 09:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.08,
+          26.38
+        ]
+      },
+      "properties": {
+        "id": "SHP-093",
+        "mmsi": "422412741",
+        "imo": "9548967",
+        "name": "MV LENGEH TRADER",
+        "vesselType": "General Cargo",
+        "flag": "Iran",
+        "callsign": "VP14T",
+        "speedKnots": 11.4,
+        "heading": 275,
+        "draftM": 6.4,
+        "lengthM": 128,
+        "deadweightT": 31300,
+        "originPort": "Bandar Lengeh",
+        "destinationPort": "Doha",
+        "eta": "2026-12-13 10:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.55,
+          26.48
+        ]
+      },
+      "properties": {
+        "id": "SHP-094",
+        "mmsi": "422412878",
+        "imo": "9549386",
+        "name": "MT PERSIAN EAGLE",
+        "vesselType": "Crude Tanker",
+        "flag": "Iran",
+        "callsign": "VQ15W",
+        "speedKnots": 13.2,
+        "heading": 108,
+        "draftM": 18.2,
+        "lengthM": 332,
+        "deadweightT": 307000,
+        "originPort": "Kharg Island",
+        "destinationPort": "Bandar Abbas",
+        "eta": "2026-12-14 11:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.22,
+          25.95
+        ]
+      },
+      "properties": {
+        "id": "SHP-095",
+        "mmsi": "422413015",
+        "imo": "9549805",
+        "name": "OSV DAS SUPPORT",
+        "vesselType": "Offshore Supply",
+        "flag": "UAE",
+        "callsign": "VR16Z",
+        "speedKnots": 11.8,
+        "heading": 286,
+        "draftM": 4,
+        "lengthM": 72,
+        "deadweightT": 14500,
+        "originPort": "Abu Dhabi",
+        "destinationPort": "Das Island Field",
+        "eta": "2026-12-15 12:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.88,
+          26.52
+        ]
+      },
+      "properties": {
+        "id": "SHP-096",
+        "mmsi": "422413152",
+        "imo": "9550224",
+        "name": "MT SOUTH PARS 12",
+        "vesselType": "LNG Carrier",
+        "flag": "Iran",
+        "callsign": "VS17C",
+        "speedKnots": 15.1,
+        "heading": 118,
+        "draftM": 14.5,
+        "lengthM": 292,
+        "deadweightT": 130000,
+        "originPort": "Asaluyeh",
+        "destinationPort": "Bandar Abbas",
+        "eta": "2026-12-16 13:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.54,
+          26.86
+        ]
+      },
+      "properties": {
+        "id": "SHP-097",
+        "mmsi": "422413289",
+        "imo": "9550643",
+        "name": "OSV PARS GUARDIAN",
+        "vesselType": "Offshore Supply",
+        "flag": "Iran",
+        "callsign": "VT18F",
+        "speedKnots": 10.4,
+        "heading": 205,
+        "draftM": 2.8,
+        "lengthM": 78,
+        "deadweightT": 22900,
+        "originPort": "Asaluyeh",
+        "destinationPort": "SPD-14 Platform",
+        "eta": "2026-12-17 14:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.32,
+          26.14
+        ]
+      },
+      "properties": {
+        "id": "SHP-098",
+        "mmsi": "422413426",
+        "imo": "9551062",
+        "name": "MT AL RUWAIS",
+        "vesselType": "LNG Carrier",
+        "flag": "Marshall Islands",
+        "callsign": "VU19I",
+        "speedKnots": 17.2,
+        "heading": 92,
+        "draftM": 17.3,
+        "lengthM": 315,
+        "deadweightT": 106000,
+        "originPort": "Ras Laffan",
+        "destinationPort": "Zeebrugge",
+        "eta": "2026-12-18 15:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.08,
+          25.88
+        ]
+      },
+      "properties": {
+        "id": "SHP-099",
+        "mmsi": "422413563",
+        "imo": "9551481",
+        "name": "TUG RAS LAFFAN 7",
+        "vesselType": "Tug",
+        "flag": "Qatar",
+        "callsign": "VV20L",
+        "speedKnots": 9.2,
+        "heading": 65,
+        "draftM": 4,
+        "lengthM": 36,
+        "deadweightT": 690,
+        "originPort": "Ras Laffan",
+        "destinationPort": "LNG Berth 4",
+        "eta": "2026-12-19 16:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.96,
+          26.42
+        ]
+      },
+      "properties": {
+        "id": "SHP-100",
+        "mmsi": "422413700",
+        "imo": "9551900",
+        "name": "MV DOHA BRIDGE",
+        "vesselType": "Container Ship",
+        "flag": "Qatar",
+        "callsign": "VW21O",
+        "speedKnots": 16,
+        "heading": 128,
+        "draftM": 14.5,
+        "lengthM": 262,
+        "deadweightT": 116000,
+        "originPort": "Hamad Port",
+        "destinationPort": "Jebel Ali",
+        "eta": "2026-12-20 17:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.72,
+          26.96
+        ]
+      },
+      "properties": {
+        "id": "SHP-101",
+        "mmsi": "422413837",
+        "imo": "9552319",
+        "name": "MT BAHRAIN CREST",
+        "vesselType": "Product Tanker",
+        "flag": "Bahrain",
+        "callsign": "VX22R",
+        "speedKnots": 13,
+        "heading": 114,
+        "draftM": 6.4,
+        "lengthM": 183,
+        "deadweightT": 14500,
+        "originPort": "Sitra",
+        "destinationPort": "Fujairah",
+        "eta": "2026-12-09 18:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.44,
+          27.18
+        ]
+      },
+      "properties": {
+        "id": "SHP-102",
+        "mmsi": "422413974",
+        "imo": "9552738",
+        "name": "MV DAMMAM STAR",
+        "vesselType": "Bulk Carrier",
+        "flag": "Saudi Arabia",
+        "callsign": "VY23U",
+        "speedKnots": 12.9,
+        "heading": 304,
+        "draftM": 12.3,
+        "lengthM": 225,
+        "deadweightT": 94000,
+        "originPort": "Jebel Ali",
+        "destinationPort": "Dammam",
+        "eta": "2026-12-10 19:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.02,
+          27.54
+        ]
+      },
+      "properties": {
+        "id": "SHP-103",
+        "mmsi": "422414111",
+        "imo": "9553157",
+        "name": "MT JUBAIL CHEM",
+        "vesselType": "Chemical Tanker",
+        "flag": "Saudi Arabia",
+        "callsign": "VZ24X",
+        "speedKnots": 14.3,
+        "heading": 126,
+        "draftM": 8,
+        "lengthM": 186,
+        "deadweightT": 22900,
+        "originPort": "Jubail",
+        "destinationPort": "Rotterdam",
+        "eta": "2026-12-11 20:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.68,
+          28.05
+        ]
+      },
+      "properties": {
+        "id": "SHP-104",
+        "mmsi": "422414248",
+        "imo": "9553576",
+        "name": "MT RAS TANURA PRIDE",
+        "vesselType": "Crude Tanker",
+        "flag": "Saudi Arabia",
+        "callsign": "VA25A",
+        "speedKnots": 13.7,
+        "heading": 134,
+        "draftM": 18.2,
+        "lengthM": 333,
+        "deadweightT": 307000,
+        "originPort": "Ras Tanura",
+        "destinationPort": "Houston",
+        "eta": "2026-12-12 21:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.45,
+          28.48
+        ]
+      },
+      "properties": {
+        "id": "SHP-105",
+        "mmsi": "422414385",
+        "imo": "9553995",
+        "name": "FV BUSHEHR BOAT 5",
+        "vesselType": "Fishing Vessel",
+        "flag": "Iran",
+        "callsign": "VB26D",
+        "speedKnots": 5.6,
+        "heading": 250,
+        "draftM": 2.8,
+        "lengthM": 26,
+        "deadweightT": 660,
+        "originPort": "Bushehr",
+        "destinationPort": "Mid-Gulf Reef",
+        "eta": "Fishing Ops",
+        "status": "Engaged in Fishing",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.76,
+          28.62
+        ]
+      },
+      "properties": {
+        "id": "SHP-106",
+        "mmsi": "422414522",
+        "imo": "9554414",
+        "name": "FV BUSHEHR BOAT 9",
+        "vesselType": "Fishing Vessel",
+        "flag": "Iran",
+        "callsign": "VC27G",
+        "speedKnots": 0.1,
+        "heading": 140,
+        "draftM": 3.4,
+        "lengthM": 24,
+        "deadweightT": 320,
+        "originPort": "Bushehr",
+        "destinationPort": "Coastal Bank",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.08,
+          29.18
+        ]
+      },
+      "properties": {
+        "id": "SHP-107",
+        "mmsi": "422414659",
+        "imo": "9554833",
+        "name": "MT KHARG SOVEREIGN",
+        "vesselType": "Crude Tanker",
+        "flag": "Iran",
+        "callsign": "VD28J",
+        "speedKnots": 0,
+        "heading": 295,
+        "draftM": 16.4,
+        "lengthM": 333,
+        "deadweightT": 289000,
+        "originPort": "Kharg Island",
+        "destinationPort": "Kharg Anchorage",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.84,
+          29.36
+        ]
+      },
+      "properties": {
+        "id": "SHP-108",
+        "mmsi": "422414796",
+        "imo": "9555252",
+        "name": "MV IMAM KHOMEINI",
+        "vesselType": "Bulk Carrier",
+        "flag": "Iran",
+        "callsign": "VE29M",
+        "speedKnots": 12.2,
+        "heading": 326,
+        "draftM": 14.5,
+        "lengthM": 228,
+        "deadweightT": 112000,
+        "originPort": "Bandar Abbas",
+        "destinationPort": "Bandar Imam Khomeini",
+        "eta": "2026-12-16 09:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.42,
+          29.44
+        ]
+      },
+      "properties": {
+        "id": "SHP-109",
+        "mmsi": "422414933",
+        "imo": "9555671",
+        "name": "MT BASRA GLORY",
+        "vesselType": "Crude Tanker",
+        "flag": "Iraq",
+        "callsign": "VF30P",
+        "speedKnots": 13.5,
+        "heading": 132,
+        "draftM": 18.2,
+        "lengthM": 318,
+        "deadweightT": 307000,
+        "originPort": "Al Basrah Oil Terminal",
+        "destinationPort": "Sikka",
+        "eta": "2026-12-17 10:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.92,
+          29.26
+        ]
+      },
+      "properties": {
+        "id": "SHP-110",
+        "mmsi": "422415070",
+        "imo": "9556090",
+        "name": "MV KUWAIT VOYAGER",
+        "vesselType": "Container Ship",
+        "flag": "Kuwait",
+        "callsign": "VG31S",
+        "speedKnots": 14.8,
+        "heading": 122,
+        "draftM": 12.3,
+        "lengthM": 294,
+        "deadweightT": 116000,
+        "originPort": "Shuwaikh",
+        "destinationPort": "Jebel Ali",
+        "eta": "2026-12-18 11:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.65,
+          28.68
+        ]
+      },
+      "properties": {
+        "id": "SHP-111",
+        "mmsi": "422415207",
+        "imo": "9556509",
+        "name": "OSV KHAFJI WORKER",
+        "vesselType": "Offshore Supply",
+        "flag": "Kuwait",
+        "callsign": "VH32V",
+        "speedKnots": 11.1,
+        "heading": 40,
+        "draftM": 4,
+        "lengthM": 68,
+        "deadweightT": 31300,
+        "originPort": "Mina Al Ahmadi",
+        "destinationPort": "Al Khafji Field",
+        "eta": "2026-12-19 12:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.92,
+          26.82
+        ]
+      },
+      "properties": {
+        "id": "SHP-112",
+        "mmsi": "422415344",
+        "imo": "9556928",
+        "name": "SY AL RAYYAN",
+        "vesselType": "Yacht / Pleasure",
+        "flag": "Qatar",
+        "callsign": "VI33Y",
+        "speedKnots": 13.8,
+        "heading": 350,
+        "draftM": 4.6,
+        "lengthM": 74,
+        "deadweightT": 2750,
+        "originPort": "Lusail Marina",
+        "destinationPort": "Bahrain Bay",
+        "eta": "2026-12-20 13:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.68,
+          25.92
+        ]
+      },
+      "properties": {
+        "id": "SHP-113",
+        "mmsi": "422415481",
+        "imo": "9557347",
+        "name": "FV SHARJAH TRAWLER",
+        "vesselType": "Fishing Vessel",
+        "flag": "UAE",
+        "callsign": "VJ34B",
+        "speedKnots": 6.2,
+        "heading": 310,
+        "draftM": 2.8,
+        "lengthM": 25,
+        "deadweightT": 490,
+        "originPort": "Sharjah",
+        "destinationPort": "Abu Musa Bank",
+        "eta": "Fishing Ops",
+        "status": "Engaged in Fishing",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.44,
+          26.92
+        ]
+      },
+      "properties": {
+        "id": "SHP-114",
+        "mmsi": "422415618",
+        "imo": "9557766",
+        "name": "IRCG PATROL KHALIJ",
+        "vesselType": "Coast Guard / Patrol",
+        "flag": "Iran",
+        "callsign": "VK35E",
+        "speedKnots": 22.4,
+        "heading": 292,
+        "draftM": 3.4,
+        "lengthM": 54,
+        "deadweightT": 18700,
+        "originPort": "Bushehr",
+        "destinationPort": "Central Gulf Patrol",
+        "eta": "2026-12-10 15:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Persian Gulf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.15,
+          37.82
+        ]
+      },
+      "properties": {
+        "id": "SHP-115",
+        "mmsi": "422415755",
+        "imo": "9558185",
+        "name": "MV ANZALI PIONEER",
+        "vesselType": "General Cargo",
+        "flag": "Iran",
+        "callsign": "VL36H",
+        "speedKnots": 11.4,
+        "heading": 18,
+        "draftM": 8,
+        "lengthM": 136,
+        "deadweightT": 22900,
+        "originPort": "Bandar Anzali",
+        "destinationPort": "Astrakhan",
+        "eta": "2026-12-11 16:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.85,
+          37.45
+        ]
+      },
+      "properties": {
+        "id": "SHP-116",
+        "mmsi": "422415892",
+        "imo": "9558604",
+        "name": "MV MAZANDARAN STAR",
+        "vesselType": "General Cargo",
+        "flag": "Iran",
+        "callsign": "VM37K",
+        "speedKnots": 10.8,
+        "heading": 315,
+        "draftM": 8.8,
+        "lengthM": 124,
+        "deadweightT": 27100,
+        "originPort": "Noshahr",
+        "destinationPort": "Baku",
+        "eta": "2026-12-12 17:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.1,
+          37.65
+        ]
+      },
+      "properties": {
+        "id": "SHP-117",
+        "mmsi": "422416029",
+        "imo": "9559023",
+        "name": "MT CASPIAN CRUDE",
+        "vesselType": "Product Tanker",
+        "flag": "Azerbaijan",
+        "callsign": "VN38N",
+        "speedKnots": 12.2,
+        "heading": 168,
+        "draftM": 6.4,
+        "lengthM": 148,
+        "deadweightT": 31300,
+        "originPort": "Baku",
+        "destinationPort": "Neka",
+        "eta": "2026-12-13 18:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.68,
+          38.4
+        ]
+      },
+      "properties": {
+        "id": "SHP-118",
+        "mmsi": "422416166",
+        "imo": "9559442",
+        "name": "MV AMIRABAD LINK",
+        "vesselType": "Bulk Carrier",
+        "flag": "Iran",
+        "callsign": "VO39Q",
+        "speedKnots": 11.6,
+        "heading": 355,
+        "draftM": 7.2,
+        "lengthM": 140,
+        "deadweightT": 112000,
+        "originPort": "Amirabad",
+        "destinationPort": "Aktau",
+        "eta": "2026-12-14 19:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.72,
+          39.25
+        ]
+      },
+      "properties": {
+        "id": "SHP-119",
+        "mmsi": "422416303",
+        "imo": "9559861",
+        "name": "MV TURKMENBASHI EXPRESS",
+        "vesselType": "Ro-Ro / Passenger",
+        "flag": "Turkmenistan",
+        "callsign": "VP40T",
+        "speedKnots": 14.8,
+        "heading": 272,
+        "draftM": 8,
+        "lengthM": 152,
+        "deadweightT": 14500,
+        "originPort": "Turkmenbashi",
+        "destinationPort": "Alat (Baku)",
+        "eta": "2026-12-15 20:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.62,
+          39.68
+        ]
+      },
+      "properties": {
+        "id": "SHP-120",
+        "mmsi": "422416440",
+        "imo": "9560280",
+        "name": "MT SHAH DENIZ SUPPLY",
+        "vesselType": "Offshore Supply",
+        "flag": "Azerbaijan",
+        "callsign": "VQ41W",
+        "speedKnots": 12.5,
+        "heading": 134,
+        "draftM": 4.6,
+        "lengthM": 82,
+        "deadweightT": 18700,
+        "originPort": "Baku",
+        "destinationPort": "Shah Deniz Field",
+        "eta": "2026-12-16 21:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.82,
+          38.45
+        ]
+      },
+      "properties": {
+        "id": "SHP-121",
+        "mmsi": "422416577",
+        "imo": "9560699",
+        "name": "FV GILAN FISHER 2",
+        "vesselType": "Fishing Vessel",
+        "flag": "Iran",
+        "callsign": "VR42Z",
+        "speedKnots": 5.5,
+        "heading": 62,
+        "draftM": 2.8,
+        "lengthM": 28,
+        "deadweightT": 320,
+        "originPort": "Bandar Anzali",
+        "destinationPort": "South Caspian",
+        "eta": "Fishing Ops",
+        "status": "Engaged in Fishing",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.28,
+          37.18
+        ]
+      },
+      "properties": {
+        "id": "SHP-122",
+        "mmsi": "422416714",
+        "imo": "9561118",
+        "name": "FV GOLESTAN BOAT 6",
+        "vesselType": "Fishing Vessel",
+        "flag": "Iran",
+        "callsign": "VS43C",
+        "speedKnots": 0.2,
+        "heading": 300,
+        "draftM": 3.4,
+        "lengthM": 26,
+        "deadweightT": 405,
+        "originPort": "Bandar Torkaman",
+        "destinationPort": "SE Caspian Shelf",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.32,
+          41.25
+        ]
+      },
+      "properties": {
+        "id": "SHP-123",
+        "mmsi": "422416851",
+        "imo": "9561537",
+        "name": "MT BAKU SPIRIT",
+        "vesselType": "Crude Tanker",
+        "flag": "Azerbaijan",
+        "callsign": "VT44F",
+        "speedKnots": 13,
+        "heading": 22,
+        "draftM": 8,
+        "lengthM": 150,
+        "deadweightT": 298000,
+        "originPort": "Baku",
+        "destinationPort": "Makhachkala",
+        "eta": "2026-12-19 08:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.05,
+          42.1
+        ]
+      },
+      "properties": {
+        "id": "SHP-124",
+        "mmsi": "422416988",
+        "imo": "9561956",
+        "name": "MV VOLGA DON 214",
+        "vesselType": "General Cargo",
+        "flag": "Russia",
+        "callsign": "VU45I",
+        "speedKnots": 11.2,
+        "heading": 172,
+        "draftM": 8.8,
+        "lengthM": 138,
+        "deadweightT": 35500,
+        "originPort": "Astrakhan",
+        "destinationPort": "Bandar Anzali",
+        "eta": "2026-12-20 09:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.45,
+          42.55
+        ]
+      },
+      "properties": {
+        "id": "SHP-125",
+        "mmsi": "422417125",
+        "imo": "9562375",
+        "name": "MV DAGESTAN TRADER",
+        "vesselType": "Bulk Carrier",
+        "flag": "Russia",
+        "callsign": "VV46L",
+        "speedKnots": 11.8,
+        "heading": 158,
+        "draftM": 6.4,
+        "lengthM": 141,
+        "deadweightT": 148000,
+        "originPort": "Makhachkala",
+        "destinationPort": "Amirabad",
+        "eta": "2026-12-09 10:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.72,
+          43.2
+        ]
+      },
+      "properties": {
+        "id": "SHP-126",
+        "mmsi": "422417262",
+        "imo": "9562794",
+        "name": "MT KAZAKHSTAN STAR",
+        "vesselType": "Crude Tanker",
+        "flag": "Kazakhstan",
+        "callsign": "VW47O",
+        "speedKnots": 12.4,
+        "heading": 210,
+        "draftM": 7.2,
+        "lengthM": 150,
+        "deadweightT": 280000,
+        "originPort": "Aktau",
+        "destinationPort": "Baku",
+        "eta": "2026-12-10 11:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.68,
+          37.56
+        ]
+      },
+      "properties": {
+        "id": "SHP-127",
+        "mmsi": "422417399",
+        "imo": "9563213",
+        "name": "MV CASPIAN PEARL",
+        "vesselType": "General Cargo",
+        "flag": "Iran",
+        "callsign": "VX48R",
+        "speedKnots": 0,
+        "heading": 45,
+        "draftM": 8,
+        "lengthM": 120,
+        "deadweightT": 22900,
+        "originPort": "Bandar Anzali",
+        "destinationPort": "Anzali Anchorage",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.12,
+          40.28
+        ]
+      },
+      "properties": {
+        "id": "SHP-128",
+        "mmsi": "422417536",
+        "imo": "9563632",
+        "name": "TUG BAKU PORT 3",
+        "vesselType": "Tug",
+        "flag": "Azerbaijan",
+        "callsign": "VY49U",
+        "speedKnots": 8.4,
+        "heading": 112,
+        "draftM": 4.6,
+        "lengthM": 34,
+        "deadweightT": 810,
+        "originPort": "Baku",
+        "destinationPort": "Alat Terminal",
+        "eta": "2026-12-12 13:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.45,
+          38.12
+        ]
+      },
+      "properties": {
+        "id": "SHP-129",
+        "mmsi": "422417673",
+        "imo": "9564051",
+        "name": "RV CASPIAN HYDRO",
+        "vesselType": "Research Vessel",
+        "flag": "Russia",
+        "callsign": "VZ50X",
+        "speedKnots": 9.8,
+        "heading": 195,
+        "draftM": 2.8,
+        "lengthM": 76,
+        "deadweightT": 31300,
+        "originPort": "Astrakhan",
+        "destinationPort": "Caspian Basin",
+        "eta": "2026-12-13 14:30 UTC",
+        "status": "Restricted Maneuverability",
+        "seaRegion": "Caspian Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.42,
+          28.45
+        ]
+      },
+      "properties": {
+        "id": "SHP-130",
+        "mmsi": "422417810",
+        "imo": "9564470",
+        "name": "MV EVER GIVEN II",
+        "vesselType": "Container Ship",
+        "flag": "Panama",
+        "callsign": "VA51A",
+        "speedKnots": 16.8,
+        "heading": 148,
+        "draftM": 19.1,
+        "lengthM": 399,
+        "deadweightT": 206000,
+        "originPort": "Suez",
+        "destinationPort": "Singapore",
+        "eta": "2026-12-14 15:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Red Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.85,
+          26.62
+        ]
+      },
+      "properties": {
+        "id": "SHP-131",
+        "mmsi": "422417947",
+        "imo": "9564889",
+        "name": "MT RED SEA VOYAGER",
+        "vesselType": "Crude Tanker",
+        "flag": "Saudi Arabia",
+        "callsign": "VB52D",
+        "speedKnots": 13.4,
+        "heading": 326,
+        "draftM": 15.5,
+        "lengthM": 330,
+        "deadweightT": 280000,
+        "originPort": "Yanbu",
+        "destinationPort": "Suez",
+        "eta": "2026-12-15 16:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Red Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.2,
+          24.48
+        ]
+      },
+      "properties": {
+        "id": "SHP-132",
+        "mmsi": "422418084",
+        "imo": "9565308",
+        "name": "MV MSC MINA",
+        "vesselType": "Container Ship",
+        "flag": "Panama",
+        "callsign": "VC53G",
+        "speedKnots": 18.4,
+        "heading": 146,
+        "draftM": 16.4,
+        "lengthM": 400,
+        "deadweightT": 228000,
+        "originPort": "Rotterdam",
+        "destinationPort": "Jebel Ali",
+        "eta": "2026-12-16 17:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Red Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.45,
+          22.85
+        ]
+      },
+      "properties": {
+        "id": "SHP-133",
+        "mmsi": "422418221",
+        "imo": "9565727",
+        "name": "MT YANBU GAS",
+        "vesselType": "LNG Carrier",
+        "flag": "Marshall Islands",
+        "callsign": "VD54J",
+        "speedKnots": 17,
+        "heading": 328,
+        "draftM": 11.2,
+        "lengthM": 295,
+        "deadweightT": 94000,
+        "originPort": "Ras Laffan",
+        "destinationPort": "Milford Haven",
+        "eta": "2026-12-17 18:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Red Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.85,
+          21.12
+        ]
+      },
+      "properties": {
+        "id": "SHP-134",
+        "mmsi": "422418358",
+        "imo": "9566146",
+        "name": "MV JEDDAH EXPRESS",
+        "vesselType": "Container Ship",
+        "flag": "Saudi Arabia",
+        "callsign": "VE55M",
+        "speedKnots": 0.1,
+        "heading": 180,
+        "draftM": 18.2,
+        "lengthM": 310,
+        "deadweightT": 106500,
+        "originPort": "Jeddah",
+        "destinationPort": "Jeddah Anchorage",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Red Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.42,
+          19.65
+        ]
+      },
+      "properties": {
+        "id": "SHP-135",
+        "mmsi": "422418495",
+        "imo": "9566565",
+        "name": "MT ARABIAN SEA",
+        "vesselType": "Chemical Tanker",
+        "flag": "Liberia",
+        "callsign": "VF56P",
+        "speedKnots": 14.2,
+        "heading": 150,
+        "draftM": 8,
+        "lengthM": 185,
+        "deadweightT": 31300,
+        "originPort": "Suez",
+        "destinationPort": "Fujairah",
+        "eta": "2026-12-19 20:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Red Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.62,
+          17.52
+        ]
+      },
+      "properties": {
+        "id": "SHP-136",
+        "mmsi": "422418632",
+        "imo": "9566984",
+        "name": "MV PORT SUDAN BULK",
+        "vesselType": "Bulk Carrier",
+        "flag": "Panama",
+        "callsign": "VG57S",
+        "speedKnots": 12.6,
+        "heading": 332,
+        "draftM": 14.5,
+        "lengthM": 225,
+        "deadweightT": 76000,
+        "originPort": "Salalah",
+        "destinationPort": "Port Sudan",
+        "eta": "2026-12-20 21:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Red Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.85,
+          15.2
+        ]
+      },
+      "properties": {
+        "id": "SHP-137",
+        "mmsi": "422418769",
+        "imo": "9567403",
+        "name": "MV MAERSK KINLOSS",
+        "vesselType": "Container Ship",
+        "flag": "United Kingdom",
+        "callsign": "VH58V",
+        "speedKnots": 17.6,
+        "heading": 152,
+        "draftM": 16.4,
+        "lengthM": 353,
+        "deadweightT": 195000,
+        "originPort": "Tangier",
+        "destinationPort": "Colombo",
+        "eta": "2026-12-09 06:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Red Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.95,
+          13.45
+        ]
+      },
+      "properties": {
+        "id": "SHP-138",
+        "mmsi": "422418906",
+        "imo": "9567822",
+        "name": "MT SUEZ MAXIMUS",
+        "vesselType": "Crude Tanker",
+        "flag": "Greece",
+        "callsign": "VI59Y",
+        "speedKnots": 13.2,
+        "heading": 334,
+        "draftM": 12.3,
+        "lengthM": 274,
+        "deadweightT": 298000,
+        "originPort": "Basra",
+        "destinationPort": "Augusta",
+        "eta": "2026-12-10 07:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Red Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.1,
+          12.15
+        ]
+      },
+      "properties": {
+        "id": "SHP-139",
+        "mmsi": "422419043",
+        "imo": "9568241",
+        "name": "MV ADEN CORRIDOR",
+        "vesselType": "Bulk Carrier",
+        "flag": "Marshall Islands",
+        "callsign": "VJ60B",
+        "speedKnots": 13.8,
+        "heading": 72,
+        "draftM": 13.4,
+        "lengthM": 229,
+        "deadweightT": 130000,
+        "originPort": "Suez",
+        "destinationPort": "Mundra",
+        "eta": "2026-12-11 08:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Red Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.85,
+          12.88
+        ]
+      },
+      "properties": {
+        "id": "SHP-140",
+        "mmsi": "422419180",
+        "imo": "9568660",
+        "name": "MV CMA CGM ANTOINE",
+        "vesselType": "Container Ship",
+        "flag": "France",
+        "callsign": "VK61E",
+        "speedKnots": 19.2,
+        "heading": 254,
+        "draftM": 19.1,
+        "lengthM": 400,
+        "deadweightT": 228000,
+        "originPort": "Port Klang",
+        "destinationPort": "Southampton",
+        "eta": "2026-12-12 09:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Red Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.65,
+          13.65
+        ]
+      },
+      "properties": {
+        "id": "SHP-141",
+        "mmsi": "422419317",
+        "imo": "9569079",
+        "name": "MT SOCOTRA WAVE",
+        "vesselType": "Crude Tanker",
+        "flag": "Liberia",
+        "callsign": "VL62H",
+        "speedKnots": 13.6,
+        "heading": 78,
+        "draftM": 15.5,
+        "lengthM": 330,
+        "deadweightT": 280000,
+        "originPort": "Yanbu",
+        "destinationPort": "Ningbo",
+        "eta": "2026-12-13 10:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Red Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.9,
+          15.85
+        ]
+      },
+      "properties": {
+        "id": "SHP-142",
+        "mmsi": "422419454",
+        "imo": "9569498",
+        "name": "MV SALALAH FEEDER",
+        "vesselType": "Container Ship",
+        "flag": "Oman",
+        "callsign": "VM63K",
+        "speedKnots": 16.4,
+        "heading": 42,
+        "draftM": 12.3,
+        "lengthM": 260,
+        "deadweightT": 87500,
+        "originPort": "Salalah",
+        "destinationPort": "Sohar",
+        "eta": "2026-12-14 11:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Indian Ocean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.45,
+          18.2
+        ]
+      },
+      "properties": {
+        "id": "SHP-143",
+        "mmsi": "422419591",
+        "imo": "9569917",
+        "name": "MT DUQM CRUDE",
+        "vesselType": "Crude Tanker",
+        "flag": "Oman",
+        "callsign": "VN64N",
+        "speedKnots": 13.9,
+        "heading": 34,
+        "draftM": 17.3,
+        "lengthM": 318,
+        "deadweightT": 298000,
+        "originPort": "Salalah",
+        "destinationPort": "Duqm",
+        "eta": "2026-12-15 12:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Indian Ocean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          61.85,
+          22.85
+        ]
+      },
+      "properties": {
+        "id": "SHP-144",
+        "mmsi": "422419728",
+        "imo": "9570336",
+        "name": "MT ARABIAN TITAN",
+        "vesselType": "Crude Tanker",
+        "flag": "Marshall Islands",
+        "callsign": "VO65Q",
+        "speedKnots": 13.8,
+        "heading": 118,
+        "draftM": 18.2,
+        "lengthM": 333,
+        "deadweightT": 307000,
+        "originPort": "Fujairah",
+        "destinationPort": "Singapore",
+        "eta": "2026-12-16 13:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Indian Ocean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          64.5,
+          20.4
+        ]
+      },
+      "properties": {
+        "id": "SHP-145",
+        "mmsi": "422419865",
+        "imo": "9570755",
+        "name": "MV MSC IRINA",
+        "vesselType": "Container Ship",
+        "flag": "Liberia",
+        "callsign": "VP66T",
+        "speedKnots": 19,
+        "heading": 294,
+        "draftM": 19.1,
+        "lengthM": 400,
+        "deadweightT": 195000,
+        "originPort": "Singapore",
+        "destinationPort": "Jebel Ali",
+        "eta": "2026-12-17 14:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Indian Ocean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          66.2,
+          23.1
+        ]
+      },
+      "properties": {
+        "id": "SHP-146",
+        "mmsi": "422420002",
+        "imo": "9571174",
+        "name": "MV KARACHI EXPRESS",
+        "vesselType": "Container Ship",
+        "flag": "Pakistan",
+        "callsign": "VQ67W",
+        "speedKnots": 16.2,
+        "heading": 128,
+        "draftM": 12.3,
+        "lengthM": 294,
+        "deadweightT": 78000,
+        "originPort": "Karachi",
+        "destinationPort": "Colombo",
+        "eta": "2026-12-18 15:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Indian Ocean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          69.8,
+          19.6
+        ]
+      },
+      "properties": {
+        "id": "SHP-147",
+        "mmsi": "422420139",
+        "imo": "9571593",
+        "name": "MT MUMBAI SPIRIT",
+        "vesselType": "Product Tanker",
+        "flag": "India",
+        "callsign": "VR68Z",
+        "speedKnots": 13.5,
+        "heading": 288,
+        "draftM": 8,
+        "lengthM": 185,
+        "deadweightT": 31300,
+        "originPort": "Sikka",
+        "destinationPort": "Fujairah",
+        "eta": "2026-12-19 16:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Indian Ocean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          71.4,
+          15.8
+        ]
+      },
+      "properties": {
+        "id": "SHP-148",
+        "mmsi": "422420276",
+        "imo": "9572012",
+        "name": "MV NHAVA SHEVA LINK",
+        "vesselType": "Container Ship",
+        "flag": "Singapore",
+        "callsign": "VS69C",
+        "speedKnots": 17.4,
+        "heading": 154,
+        "draftM": 17.3,
+        "lengthM": 334,
+        "deadweightT": 97000,
+        "originPort": "Nhava Sheva",
+        "destinationPort": "Colombo",
+        "eta": "2026-12-20 17:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Indian Ocean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.2,
+          10.6
+        ]
+      },
+      "properties": {
+        "id": "SHP-149",
+        "mmsi": "422420413",
+        "imo": "9572431",
+        "name": "MV INDIAN BULKER",
+        "vesselType": "Bulk Carrier",
+        "flag": "Panama",
+        "callsign": "VT70F",
+        "speedKnots": 13,
+        "heading": 318,
+        "draftM": 11.2,
+        "lengthM": 229,
+        "deadweightT": 130000,
+        "originPort": "Fremantle",
+        "destinationPort": "Jebel Ali",
+        "eta": "2026-12-09 18:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Indian Ocean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.9,
+          6.2
+        ]
+      },
+      "properties": {
+        "id": "SHP-150",
+        "mmsi": "422420550",
+        "imo": "9572850",
+        "name": "MV ONE INNOVATION",
+        "vesselType": "Container Ship",
+        "flag": "Liberia",
+        "callsign": "VU71I",
+        "speedKnots": 19.6,
+        "heading": 98,
+        "draftM": 19.1,
+        "lengthM": 400,
+        "deadweightT": 206000,
+        "originPort": "Colombo",
+        "destinationPort": "Singapore",
+        "eta": "2026-12-10 19:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Indian Ocean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          84.5,
+          5.8
+        ]
+      },
+      "properties": {
+        "id": "SHP-151",
+        "mmsi": "422420687",
+        "imo": "9573269",
+        "name": "MT BENGAL VOYAGER",
+        "vesselType": "Crude Tanker",
+        "flag": "Greece",
+        "callsign": "VV72L",
+        "speedKnots": 13.4,
+        "heading": 92,
+        "draftM": 15.5,
+        "lengthM": 330,
+        "deadweightT": 280000,
+        "originPort": "Ras Tanura",
+        "destinationPort": "Qingdao",
+        "eta": "2026-12-11 20:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Indian Ocean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.2,
+          6.1
+        ]
+      },
+      "properties": {
+        "id": "SHP-152",
+        "mmsi": "422420824",
+        "imo": "9573688",
+        "name": "MV MAERSK HONAM II",
+        "vesselType": "Container Ship",
+        "flag": "Denmark",
+        "callsign": "VW73O",
+        "speedKnots": 18.8,
+        "heading": 274,
+        "draftM": 16.4,
+        "lengthM": 353,
+        "deadweightT": 228000,
+        "originPort": "Singapore",
+        "destinationPort": "Salalah",
+        "eta": "2026-12-12 21:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Indian Ocean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          57.2,
+          12.4
+        ]
+      },
+      "properties": {
+        "id": "SHP-153",
+        "mmsi": "422420961",
+        "imo": "9574107",
+        "name": "FV ARABIAN TUNA 14",
+        "vesselType": "Fishing Vessel",
+        "flag": "Oman",
+        "callsign": "VX74R",
+        "speedKnots": 6.8,
+        "heading": 165,
+        "draftM": 2.8,
+        "lengthM": 36,
+        "deadweightT": 490,
+        "originPort": "Salalah",
+        "destinationPort": "Arabian Basin",
+        "eta": "Fishing Ops",
+        "status": "Engaged in Fishing",
+        "seaRegion": "Indian Ocean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.8,
+          32.1
+        ]
+      },
+      "properties": {
+        "id": "SHP-154",
+        "mmsi": "422421098",
+        "imo": "9574526",
+        "name": "MT PORT SAID CRUDE",
+        "vesselType": "Crude Tanker",
+        "flag": "Egypt",
+        "callsign": "VY75U",
+        "speedKnots": 12.8,
+        "heading": 304,
+        "draftM": 12.3,
+        "lengthM": 274,
+        "deadweightT": 307000,
+        "originPort": "Sidi Kerir",
+        "destinationPort": "Trieste",
+        "eta": "2026-12-14 07:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Mediterranean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.4,
+          33.4
+        ]
+      },
+      "properties": {
+        "id": "SHP-155",
+        "mmsi": "422421235",
+        "imo": "9574945",
+        "name": "MV ALEXANDRIA STAR",
+        "vesselType": "Container Ship",
+        "flag": "Malta",
+        "callsign": "VZ76X",
+        "speedKnots": 17.2,
+        "heading": 124,
+        "draftM": 19.1,
+        "lengthM": 366,
+        "deadweightT": 217000,
+        "originPort": "Piraeus",
+        "destinationPort": "Port Said",
+        "eta": "2026-12-15 08:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Mediterranean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8,
+          34.6
+        ]
+      },
+      "properties": {
+        "id": "SHP-156",
+        "mmsi": "422421372",
+        "imo": "9575364",
+        "name": "MT CRETE CARRIER",
+        "vesselType": "LNG Carrier",
+        "flag": "Greece",
+        "callsign": "VA77A",
+        "speedKnots": 16.6,
+        "heading": 292,
+        "draftM": 14.5,
+        "lengthM": 298,
+        "deadweightT": 130000,
+        "originPort": "Idku",
+        "destinationPort": "Barcelona",
+        "eta": "2026-12-16 09:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Mediterranean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.85,
+          37.25
+        ]
+      },
+      "properties": {
+        "id": "SHP-157",
+        "mmsi": "422421509",
+        "imo": "9575783",
+        "name": "MV PIRAEUS FERRY",
+        "vesselType": "Ro-Ro / Passenger",
+        "flag": "Greece",
+        "callsign": "VB78D",
+        "speedKnots": 21.4,
+        "heading": 162,
+        "draftM": 6.4,
+        "lengthM": 198,
+        "deadweightT": 22900,
+        "originPort": "Piraeus",
+        "destinationPort": "Heraklion",
+        "eta": "2026-12-17 10:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Mediterranean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.4,
+          35.8
+        ]
+      },
+      "properties": {
+        "id": "SHP-158",
+        "mmsi": "422421646",
+        "imo": "9576202",
+        "name": "MV IONIAN BULK",
+        "vesselType": "Bulk Carrier",
+        "flag": "Cyprus",
+        "callsign": "VC79G",
+        "speedKnots": 13.2,
+        "heading": 286,
+        "draftM": 12.3,
+        "lengthM": 225,
+        "deadweightT": 112000,
+        "originPort": "Novorossiysk",
+        "destinationPort": "Gibraltar",
+        "eta": "2026-12-18 11:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Mediterranean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.6,
+          36.2
+        ]
+      },
+      "properties": {
+        "id": "SHP-159",
+        "mmsi": "422421783",
+        "imo": "9576621",
+        "name": "MV CMA CGM JACQUES",
+        "vesselType": "Container Ship",
+        "flag": "France",
+        "callsign": "VD80J",
+        "speedKnots": 18.9,
+        "heading": 108,
+        "draftM": 18.2,
+        "lengthM": 400,
+        "deadweightT": 217000,
+        "originPort": "Algeciras",
+        "destinationPort": "Port Said",
+        "eta": "2026-12-19 12:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Mediterranean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.8,
+          36.45
+        ]
+      },
+      "properties": {
+        "id": "SHP-160",
+        "mmsi": "422421920",
+        "imo": "9577040",
+        "name": "MT MALTA BUNKERS",
+        "vesselType": "Product Tanker",
+        "flag": "Malta",
+        "callsign": "VE81M",
+        "speedKnots": 0.1,
+        "heading": 240,
+        "draftM": 8.8,
+        "lengthM": 142,
+        "deadweightT": 35500,
+        "originPort": "Valletta",
+        "destinationPort": "Hurd Bank Anchorage",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Mediterranean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.8,
+          38.4
+        ]
+      },
+      "properties": {
+        "id": "SHP-161",
+        "mmsi": "422422057",
+        "imo": "9577459",
+        "name": "MV PALERMO CRUISE",
+        "vesselType": "Passenger / Cruise",
+        "flag": "Italy",
+        "callsign": "VF82P",
+        "speedKnots": 19.6,
+        "heading": 338,
+        "draftM": 15.5,
+        "lengthM": 315,
+        "deadweightT": 14500,
+        "originPort": "Palermo",
+        "destinationPort": "Genoa",
+        "eta": "2026-12-09 14:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Mediterranean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.4,
+          42.1
+        ]
+      },
+      "properties": {
+        "id": "SHP-162",
+        "mmsi": "422422194",
+        "imo": "9577878",
+        "name": "SY MONACO AZURE",
+        "vesselType": "Yacht / Pleasure",
+        "flag": "Cayman Islands",
+        "callsign": "VG83S",
+        "speedKnots": 14.2,
+        "heading": 218,
+        "draftM": 3.4,
+        "lengthM": 92,
+        "deadweightT": 2300,
+        "originPort": "Monaco",
+        "destinationPort": "Sardinia",
+        "eta": "2026-12-10 15:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Mediterranean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.2,
+          41.2
+        ]
+      },
+      "properties": {
+        "id": "SHP-163",
+        "mmsi": "422422331",
+        "imo": "9578297",
+        "name": "MV MARSEILLE EXPRESS",
+        "vesselType": "Ro-Ro / Passenger",
+        "flag": "France",
+        "callsign": "VH84V",
+        "speedKnots": 20.1,
+        "heading": 174,
+        "draftM": 8,
+        "lengthM": 188,
+        "deadweightT": 22900,
+        "originPort": "Marseille",
+        "destinationPort": "Algiers",
+        "eta": "2026-12-11 16:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Mediterranean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.4,
+          39.6
+        ]
+      },
+      "properties": {
+        "id": "SHP-164",
+        "mmsi": "422422468",
+        "imo": "9578716",
+        "name": "MV BARCELONA LINK",
+        "vesselType": "Container Ship",
+        "flag": "Spain",
+        "callsign": "VI85Y",
+        "speedKnots": 17.5,
+        "heading": 228,
+        "draftM": 18.2,
+        "lengthM": 334,
+        "deadweightT": 106500,
+        "originPort": "Barcelona",
+        "destinationPort": "Valencia",
+        "eta": "2026-12-12 17:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Mediterranean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.8,
+          36.4
+        ]
+      },
+      "properties": {
+        "id": "SHP-165",
+        "mmsi": "422422605",
+        "imo": "9579135",
+        "name": "MT ALBORAN SPIRIT",
+        "vesselType": "Crude Tanker",
+        "flag": "Greece",
+        "callsign": "VJ86B",
+        "speedKnots": 13.8,
+        "heading": 266,
+        "draftM": 11.2,
+        "lengthM": 274,
+        "deadweightT": 316000,
+        "originPort": "Ceyhan",
+        "destinationPort": "Rotterdam",
+        "eta": "2026-12-13 18:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Mediterranean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.35,
+          36.04
+        ]
+      },
+      "properties": {
+        "id": "SHP-166",
+        "mmsi": "422422742",
+        "imo": "9579554",
+        "name": "TUG GIBRALTAR 2",
+        "vesselType": "Tug",
+        "flag": "United Kingdom",
+        "callsign": "VK87E",
+        "speedKnots": 9.6,
+        "heading": 185,
+        "draftM": 3.4,
+        "lengthM": 35,
+        "deadweightT": 570,
+        "originPort": "Gibraltar",
+        "destinationPort": "Bay Anchorage",
+        "eta": "2026-12-14 19:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Mediterranean"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.4,
+          42.1
+        ]
+      },
+      "properties": {
+        "id": "SHP-167",
+        "mmsi": "422422879",
+        "imo": "9579973",
+        "name": "MV BLACK SEA GRAIN",
+        "vesselType": "Bulk Carrier",
+        "flag": "Turkey",
+        "callsign": "VL88H",
+        "speedKnots": 12.4,
+        "heading": 212,
+        "draftM": 8,
+        "lengthM": 190,
+        "deadweightT": 94000,
+        "originPort": "Constanta",
+        "destinationPort": "Istanbul",
+        "eta": "2026-12-15 20:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Black Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.8,
+          43.1
+        ]
+      },
+      "properties": {
+        "id": "SHP-168",
+        "mmsi": "422423016",
+        "imo": "9580392",
+        "name": "MT NOVOROSSIYSK STAR",
+        "vesselType": "Crude Tanker",
+        "flag": "Liberia",
+        "callsign": "VM89K",
+        "speedKnots": 13.2,
+        "heading": 238,
+        "draftM": 14.5,
+        "lengthM": 274,
+        "deadweightT": 298000,
+        "originPort": "Novorossiysk",
+        "destinationPort": "Augusta",
+        "eta": "2026-12-16 21:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Black Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.6,
+          43.25
+        ]
+      },
+      "properties": {
+        "id": "SHP-169",
+        "mmsi": "422423153",
+        "imo": "9580811",
+        "name": "MV BATUMI TRADER",
+        "vesselType": "General Cargo",
+        "flag": "Georgia",
+        "callsign": "VN90N",
+        "speedKnots": 11.5,
+        "heading": 278,
+        "draftM": 6.4,
+        "lengthM": 138,
+        "deadweightT": 22900,
+        "originPort": "Batumi",
+        "destinationPort": "Varna",
+        "eta": "2026-12-17 06:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Black Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.8,
+          43.9
+        ]
+      },
+      "properties": {
+        "id": "SHP-170",
+        "mmsi": "422423290",
+        "imo": "9581230",
+        "name": "MV ODESSA BULK",
+        "vesselType": "Bulk Carrier",
+        "flag": "Panama",
+        "callsign": "VO91Q",
+        "speedKnots": 12.1,
+        "heading": 196,
+        "draftM": 12.3,
+        "lengthM": 225,
+        "deadweightT": 148000,
+        "originPort": "Chornomorsk",
+        "destinationPort": "Bosphorus",
+        "eta": "2026-12-18 07:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Black Sea"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.8,
+          49.55
+        ]
+      },
+      "properties": {
+        "id": "SHP-171",
+        "mmsi": "422423427",
+        "imo": "9581649",
+        "name": "MV BRITTANY EXPRESS",
+        "vesselType": "Ro-Ro / Passenger",
+        "flag": "France",
+        "callsign": "VP92T",
+        "speedKnots": 20.8,
+        "heading": 245,
+        "draftM": 8,
+        "lengthM": 195,
+        "deadweightT": 31300,
+        "originPort": "Portsmouth",
+        "destinationPort": "Santander",
+        "eta": "2026-12-19 08:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "North Atlantic"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.25,
+          50.32
+        ]
+      },
+      "properties": {
+        "id": "SHP-172",
+        "mmsi": "422423564",
+        "imo": "9582068",
+        "name": "MV CMA CGM BOUGAINVILLE",
+        "vesselType": "Container Ship",
+        "flag": "France",
+        "callsign": "VQ93W",
+        "speedKnots": 18.2,
+        "heading": 68,
+        "draftM": 16.4,
+        "lengthM": 398,
+        "deadweightT": 228000,
+        "originPort": "Le Havre",
+        "destinationPort": "Rotterdam",
+        "eta": "2026-12-20 09:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "North Atlantic"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.48,
+          51.02
+        ]
+      },
+      "properties": {
+        "id": "SHP-173",
+        "mmsi": "422423701",
+        "imo": "9582487",
+        "name": "MV DOVER SPIRIT",
+        "vesselType": "Ro-Ro / Passenger",
+        "flag": "United Kingdom",
+        "callsign": "VR94Z",
+        "speedKnots": 19.4,
+        "heading": 128,
+        "draftM": 11.2,
+        "lengthM": 210,
+        "deadweightT": 14500,
+        "originPort": "Dover",
+        "destinationPort": "Calais",
+        "eta": "2026-12-09 10:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "North Atlantic"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.55,
+          51.78
+        ]
+      },
+      "properties": {
+        "id": "SHP-174",
+        "mmsi": "422423838",
+        "imo": "9582906",
+        "name": "MT NORTH SEA CRUDE",
+        "vesselType": "Crude Tanker",
+        "flag": "Norway",
+        "callsign": "VS95C",
+        "speedKnots": 13.4,
+        "heading": 224,
+        "draftM": 12.3,
+        "lengthM": 274,
+        "deadweightT": 307000,
+        "originPort": "Sullom Voe",
+        "destinationPort": "Antwerp",
+        "eta": "2026-12-10 11:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "North Atlantic"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.62,
+          52.04
+        ]
+      },
+      "properties": {
+        "id": "SHP-175",
+        "mmsi": "422423975",
+        "imo": "9583325",
+        "name": "MV ROTTERDAM ANCHOR 1",
+        "vesselType": "Container Ship",
+        "flag": "Netherlands",
+        "callsign": "VT96F",
+        "speedKnots": 0,
+        "heading": 95,
+        "draftM": 19.1,
+        "lengthM": 366,
+        "deadweightT": 217000,
+        "originPort": "Rotterdam",
+        "destinationPort": "Maasvlakte Anchorage",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "North Atlantic"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.78,
+          52.22
+        ]
+      },
+      "properties": {
+        "id": "SHP-176",
+        "mmsi": "422424112",
+        "imo": "9583744",
+        "name": "OSV NORTH SEA WIND",
+        "vesselType": "Offshore Supply",
+        "flag": "Netherlands",
+        "callsign": "VU97I",
+        "speedKnots": 12.6,
+        "heading": 340,
+        "draftM": 4.6,
+        "lengthM": 84,
+        "deadweightT": 27100,
+        "originPort": "IJmuiden",
+        "destinationPort": "Hollandse Kust Wind",
+        "eta": "2026-12-12 13:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "North Atlantic"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.4,
+          54.3
+        ]
+      },
+      "properties": {
+        "id": "SHP-177",
+        "mmsi": "422424249",
+        "imo": "9584163",
+        "name": "MV HAMBURG EXPRESS",
+        "vesselType": "Container Ship",
+        "flag": "Germany",
+        "callsign": "VV98L",
+        "speedKnots": 17.8,
+        "heading": 86,
+        "draftM": 16.4,
+        "lengthM": 399,
+        "deadweightT": 195000,
+        "originPort": "Rotterdam",
+        "destinationPort": "Hamburg",
+        "eta": "2026-12-13 14:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "North Atlantic"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.1,
+          55.8
+        ]
+      },
+      "properties": {
+        "id": "SHP-178",
+        "mmsi": "422424386",
+        "imo": "9584582",
+        "name": "FV ABERDEEN TRAWLER",
+        "vesselType": "Fishing Vessel",
+        "flag": "United Kingdom",
+        "callsign": "VW10O",
+        "speedKnots": 6.4,
+        "heading": 15,
+        "draftM": 3.4,
+        "lengthM": 42,
+        "deadweightT": 490,
+        "originPort": "Peterhead",
+        "destinationPort": "Dogger Bank",
+        "eta": "Fishing Ops",
+        "status": "Engaged in Fishing",
+        "seaRegion": "North Atlantic"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.8,
+          39.2
+        ]
+      },
+      "properties": {
+        "id": "SHP-179",
+        "mmsi": "422424523",
+        "imo": "9585001",
+        "name": "MV LISBON TRADER",
+        "vesselType": "Container Ship",
+        "flag": "Portugal",
+        "callsign": "VX11R",
+        "speedKnots": 17.2,
+        "heading": 186,
+        "draftM": 13.4,
+        "lengthM": 294,
+        "deadweightT": 106500,
+        "originPort": "Rotterdam",
+        "destinationPort": "Sines",
+        "eta": "2026-12-15 16:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "North Atlantic"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5,
+          42.1
+        ]
+      },
+      "properties": {
+        "id": "SHP-180",
+        "mmsi": "422424660",
+        "imo": "9585420",
+        "name": "MV ATLANTIC STAR",
+        "vesselType": "Container Ship",
+        "flag": "Germany",
+        "callsign": "VY12U",
+        "speedKnots": 19.4,
+        "heading": 262,
+        "draftM": 19.1,
+        "lengthM": 366,
+        "deadweightT": 228000,
+        "originPort": "Antwerp",
+        "destinationPort": "New York",
+        "eta": "2026-12-16 17:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "North Atlantic"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -72.8,
+          39.4
+        ]
+      },
+      "properties": {
+        "id": "SHP-181",
+        "mmsi": "422424797",
+        "imo": "9585839",
+        "name": "MT DELAWARE SPIRIT",
+        "vesselType": "Product Tanker",
+        "flag": "United States",
+        "callsign": "VZ13X",
+        "speedKnots": 14.1,
+        "heading": 214,
+        "draftM": 6.4,
+        "lengthM": 185,
+        "deadweightT": 22900,
+        "originPort": "Newark",
+        "destinationPort": "Houston",
+        "eta": "2026-12-17 18:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "North Atlantic"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.9,
+          36.2
+        ]
+      },
+      "properties": {
+        "id": "SHP-182",
+        "mmsi": "422424934",
+        "imo": "9586258",
+        "name": "MV NORFOLK BULKER",
+        "vesselType": "Bulk Carrier",
+        "flag": "Marshall Islands",
+        "callsign": "VA14A",
+        "speedKnots": 13,
+        "heading": 148,
+        "draftM": 12.3,
+        "lengthM": 229,
+        "deadweightT": 94000,
+        "originPort": "Norfolk",
+        "destinationPort": "Rotterdam",
+        "eta": "2026-12-18 19:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "North Atlantic"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6,
+          5.35
+        ]
+      },
+      "properties": {
+        "id": "SHP-183",
+        "mmsi": "422425071",
+        "imo": "9586677",
+        "name": "MT MALACCA GIANT",
+        "vesselType": "Crude Tanker",
+        "flag": "Panama",
+        "callsign": "VB15D",
+        "speedKnots": 13.4,
+        "heading": 134,
+        "draftM": 17.3,
+        "lengthM": 333,
+        "deadweightT": 298000,
+        "originPort": "Fujairah",
+        "destinationPort": "Ningbo",
+        "eta": "2026-12-19 20:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Malacca Strait"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.15,
+          3.72
+        ]
+      },
+      "properties": {
+        "id": "SHP-184",
+        "mmsi": "422425208",
+        "imo": "9587096",
+        "name": "MV MSC TESSA",
+        "vesselType": "Container Ship",
+        "flag": "Liberia",
+        "callsign": "VC16G",
+        "speedKnots": 18.6,
+        "heading": 314,
+        "draftM": 18.2,
+        "lengthM": 400,
+        "deadweightT": 228000,
+        "originPort": "Singapore",
+        "destinationPort": "Rotterdam",
+        "eta": "2026-12-20 21:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Malacca Strait"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.4,
+          1.88
+        ]
+      },
+      "properties": {
+        "id": "SHP-185",
+        "mmsi": "422425345",
+        "imo": "9587515",
+        "name": "MT STRAIT GAS",
+        "vesselType": "LNG Carrier",
+        "flag": "Malaysia",
+        "callsign": "VD17J",
+        "speedKnots": 16.2,
+        "heading": 128,
+        "draftM": 11.2,
+        "lengthM": 290,
+        "deadweightT": 94000,
+        "originPort": "Bintulu",
+        "destinationPort": "Kochi",
+        "eta": "2026-12-09 06:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Malacca Strait"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.72,
+          1.12
+        ]
+      },
+      "properties": {
+        "id": "SHP-186",
+        "mmsi": "422425482",
+        "imo": "9587934",
+        "name": "MT SINGAPORE ANCHOR",
+        "vesselType": "Crude Tanker",
+        "flag": "Singapore",
+        "callsign": "VE18M",
+        "speedKnots": 0,
+        "heading": 80,
+        "draftM": 15.5,
+        "lengthM": 320,
+        "deadweightT": 280000,
+        "originPort": "Singapore",
+        "destinationPort": "Eastern Anchorage",
+        "eta": "Anchored",
+        "status": "At Anchor",
+        "seaRegion": "Malacca Strait"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.98,
+          1.24
+        ]
+      },
+      "properties": {
+        "id": "SHP-187",
+        "mmsi": "422425619",
+        "imo": "9588353",
+        "name": "TUG PSA LION",
+        "vesselType": "Tug",
+        "flag": "Singapore",
+        "callsign": "VF19P",
+        "speedKnots": 10.2,
+        "heading": 260,
+        "draftM": 4,
+        "lengthM": 34,
+        "deadweightT": 690,
+        "originPort": "Tuas Mega Port",
+        "destinationPort": "Keppel Terminal",
+        "eta": "2026-12-11 08:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Malacca Strait"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.35,
+          1.38
+        ]
+      },
+      "properties": {
+        "id": "SHP-188",
+        "mmsi": "422425756",
+        "imo": "9588772",
+        "name": "MV EVER ACE",
+        "vesselType": "Container Ship",
+        "flag": "Panama",
+        "callsign": "VG20S",
+        "speedKnots": 17.4,
+        "heading": 62,
+        "draftM": 17.3,
+        "lengthM": 400,
+        "deadweightT": 228000,
+        "originPort": "Singapore",
+        "destinationPort": "Yantian",
+        "eta": "2026-12-12 09:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "Malacca Strait"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.2,
+          5.4
+        ]
+      },
+      "properties": {
+        "id": "SHP-189",
+        "mmsi": "422425893",
+        "imo": "9589191",
+        "name": "MT PACIFIC CREST",
+        "vesselType": "Crude Tanker",
+        "flag": "Marshall Islands",
+        "callsign": "VH21V",
+        "speedKnots": 13.8,
+        "heading": 32,
+        "draftM": 18.2,
+        "lengthM": 330,
+        "deadweightT": 307000,
+        "originPort": "Singapore",
+        "destinationPort": "Zhoushan",
+        "eta": "2026-12-13 10:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "East Asia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.4,
+          10.8
+        ]
+      },
+      "properties": {
+        "id": "SHP-190",
+        "mmsi": "422426030",
+        "imo": "9589610",
+        "name": "MV SAIGON EXPRESS",
+        "vesselType": "Container Ship",
+        "flag": "Singapore",
+        "callsign": "VI22Y",
+        "speedKnots": 17.6,
+        "heading": 206,
+        "draftM": 12.3,
+        "lengthM": 294,
+        "deadweightT": 116000,
+        "originPort": "Hong Kong",
+        "destinationPort": "Singapore",
+        "eta": "2026-12-14 11:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "East Asia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.9,
+          21.85
+        ]
+      },
+      "properties": {
+        "id": "SHP-191",
+        "mmsi": "422426167",
+        "imo": "9590029",
+        "name": "MV HONG KONG BRIDGE",
+        "vesselType": "Container Ship",
+        "flag": "Hong Kong",
+        "callsign": "VJ23B",
+        "speedKnots": 15.8,
+        "heading": 120,
+        "draftM": 15.5,
+        "lengthM": 366,
+        "deadweightT": 217000,
+        "originPort": "Hong Kong",
+        "destinationPort": "Kaohsiung",
+        "eta": "2026-12-15 12:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "East Asia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.6,
+          24.4
+        ]
+      },
+      "properties": {
+        "id": "SHP-192",
+        "mmsi": "422426304",
+        "imo": "9590448",
+        "name": "MV TAIWAN STRAIT",
+        "vesselType": "Bulk Carrier",
+        "flag": "Panama",
+        "callsign": "VK24E",
+        "speedKnots": 13.1,
+        "heading": 24,
+        "draftM": 14.5,
+        "lengthM": 229,
+        "deadweightT": 94000,
+        "originPort": "Kaohsiung",
+        "destinationPort": "Shanghai",
+        "eta": "2026-12-16 13:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "East Asia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          122.4,
+          28.8
+        ]
+      },
+      "properties": {
+        "id": "SHP-193",
+        "mmsi": "422426441",
+        "imo": "9590867",
+        "name": "MT NINGBO ENERGY",
+        "vesselType": "LNG Carrier",
+        "flag": "China",
+        "callsign": "VL25H",
+        "speedKnots": 16.4,
+        "heading": 18,
+        "draftM": 11.2,
+        "lengthM": 295,
+        "deadweightT": 94000,
+        "originPort": "Dampier",
+        "destinationPort": "Ningbo",
+        "eta": "2026-12-17 14:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "East Asia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          122.9,
+          31.1
+        ]
+      },
+      "properties": {
+        "id": "SHP-194",
+        "mmsi": "422426578",
+        "imo": "9591286",
+        "name": "MV SHANGHAI GIANT",
+        "vesselType": "Container Ship",
+        "flag": "China",
+        "callsign": "VM26K",
+        "speedKnots": 14.2,
+        "heading": 92,
+        "draftM": 18.2,
+        "lengthM": 400,
+        "deadweightT": 206000,
+        "originPort": "Yangshan",
+        "destinationPort": "Busan",
+        "eta": "2026-12-18 15:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "East Asia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.8,
+          34.4
+        ]
+      },
+      "properties": {
+        "id": "SHP-195",
+        "mmsi": "422426715",
+        "imo": "9591705",
+        "name": "MV HMM ALGECIRAS",
+        "vesselType": "Container Ship",
+        "flag": "South Korea",
+        "callsign": "VN27N",
+        "speedKnots": 19.2,
+        "heading": 228,
+        "draftM": 19.1,
+        "lengthM": 400,
+        "deadweightT": 217000,
+        "originPort": "Busan",
+        "destinationPort": "Shanghai",
+        "eta": "2026-12-19 16:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "East Asia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.2,
+          33.3
+        ]
+      },
+      "properties": {
+        "id": "SHP-196",
+        "mmsi": "422426852",
+        "imo": "9592124",
+        "name": "MV NYK VEGA",
+        "vesselType": "Container Ship",
+        "flag": "Japan",
+        "callsign": "VO28Q",
+        "speedKnots": 18.4,
+        "heading": 72,
+        "draftM": 15.5,
+        "lengthM": 338,
+        "deadweightT": 78000,
+        "originPort": "Kobe",
+        "destinationPort": "Tokyo",
+        "eta": "2026-12-20 17:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "East Asia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.85,
+          35.15
+        ]
+      },
+      "properties": {
+        "id": "SHP-197",
+        "mmsi": "422426989",
+        "imo": "9592543",
+        "name": "MT TOKYO BAY LNG",
+        "vesselType": "LNG Carrier",
+        "flag": "Japan",
+        "callsign": "VP29T",
+        "speedKnots": 12.6,
+        "heading": 14,
+        "draftM": 11.2,
+        "lengthM": 292,
+        "deadweightT": 94000,
+        "originPort": "Ras Laffan",
+        "destinationPort": "Futtsu",
+        "eta": "2026-12-09 18:30 UTC",
+        "status": "Underway using engine",
+        "seaRegion": "East Asia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.2,
+          29.6
+        ]
+      },
+      "properties": {
+        "id": "SHP-198",
+        "mmsi": "422427126",
+        "imo": "9592962",
+        "name": "FV ZHOUSHAN FLEET 8",
+        "vesselType": "Fishing Vessel",
+        "flag": "China",
+        "callsign": "VQ30W",
+        "speedKnots": 5.8,
+        "heading": 110,
+        "draftM": 3.4,
+        "lengthM": 34,
+        "deadweightT": 490,
+        "originPort": "Zhoushan",
+        "destinationPort": "East China Shelf",
+        "eta": "Fishing Ops",
+        "status": "Engaged in Fishing",
         "seaRegion": "East Asia"
       }
     }

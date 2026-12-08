@@ -13,6 +13,10 @@ import {
   Radar,
 } from 'lucide-react'
 import { useMapLayers } from '../context/MapLayersContext'
+import {
+  SHIP_CATEGORY_PALETTE,
+  resolveShipCategory,
+} from '../layers/ship/shipIcons'
 import AircraftThumb from './AircraftThumb'
 import type {
   AircraftEntity,
@@ -223,15 +227,16 @@ export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
 
         {selectedEntity.category === 'ships' && (() => {
           const shp = activeData as ShipEntity
+          const shipPalette = SHIP_CATEGORY_PALETTE[resolveShipCategory(shp.vesselType)]
           return (
             <>
               <div
                 className="ase-popup-header"
-                style={{ background: 'rgba(16, 185, 129, 0.16)' }}
+                style={{ background: `${shipPalette.accent}26` }}
               >
                 <div className="ase-popup-header-text">
                   <div className="ase-popup-title-row">
-                    <Ship size={16} style={{ color: '#34d399' }} />
+                    <Ship size={16} style={{ color: shipPalette.fill }} />
                     <span className="ase-popup-title">{shp.name}</span>
                   </div>
                   <span className="ase-popup-subtitle">
@@ -249,17 +254,17 @@ export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
               <div className="ase-popup-body">
                 <div className="ase-popup-metrics">
                   <div className="ase-metric-box">
-                    <Gauge size={13} style={{ color: '#34d399' }} />
+                    <Gauge size={13} style={{ color: shipPalette.fill }} />
                     <span className="ase-metric-label">Speed</span>
                     <span className="ase-metric-val">{shp.speedKnots} kn</span>
                   </div>
                   <div className="ase-metric-box">
-                    <Compass size={13} style={{ color: '#34d399' }} />
+                    <Compass size={13} style={{ color: shipPalette.fill }} />
                     <span className="ase-metric-label">Course</span>
                     <span className="ase-metric-val">{shp.heading}°</span>
                   </div>
                   <div className="ase-metric-box">
-                    <Anchor size={13} style={{ color: '#34d399' }} />
+                    <Anchor size={13} style={{ color: shipPalette.fill }} />
                     <span className="ase-metric-label">Draft</span>
                     <span className="ase-metric-val">{shp.draftM} m</span>
                   </div>
