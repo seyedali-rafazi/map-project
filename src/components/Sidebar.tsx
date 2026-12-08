@@ -1,12 +1,15 @@
-import { Home, Settings, X, Layers } from 'lucide-react'
+import { Home, Settings, X, Layers, Filter } from 'lucide-react'
 import { useMapLayers } from '../context/MapLayersContext'
+import { useQueryFilter } from '../context/QueryFilterContext'
 import LayersPanel from './LayersPanel'
+import FilterPanel from './FilterPanel'
 import SettingsPanel from './SettingsPanel'
 
-export type SidebarPanelId = 'layers' | 'settings' | null
+export type SidebarPanelId = 'layers' | 'filter' | 'settings' | null
 
 const PANEL_TITLES: Record<Exclude<SidebarPanelId, null>, string> = {
   layers: 'Layers',
+  filter: 'Filter',
   settings: 'Setting',
 }
 
@@ -21,6 +24,7 @@ export default function Sidebar({
 }: SidebarProps) {
   const isDrawerOpen = Boolean(activePanel)
   const { categoryEnabled } = useMapLayers()
+  const { isFilterActive, activeRuleCount } = useQueryFilter()
 
   const activeCategoryCount = Object.values(categoryEnabled).filter(Boolean).length
 
@@ -61,6 +65,27 @@ export default function Sidebar({
             </div>
             <span className="rail-label">Layers</span>
           </button>
+
+          <button
+            type="button"
+            className={`rail-item ${activePanel === 'filter' ? 'is-active' : ''}`}
+            onClick={() => handleRailClick('filter')}
+            title="Advanced Query Filter"
+          >
+            <div className="rail-icon-wrap">
+              <Filter size={20} strokeWidth={1.9} />
+              {(isFilterActive || activeRuleCount > 0) && (
+                <span
+                  className={`rail-badge ${
+                    isFilterActive ? 'rail-badge-live' : ''
+                  }`}
+                >
+                  {activeRuleCount > 0 ? activeRuleCount : '●'}
+                </span>
+              )}
+            </div>
+            <span className="rail-label">Filter</span>
+          </button>
         </div>
 
         <div className="rail-bottom-group">
@@ -94,6 +119,7 @@ export default function Sidebar({
             </div>
 
             {activePanel === 'layers' && <LayersPanel />}
+            {activePanel === 'filter' && <FilterPanel />}
             {activePanel === 'settings' && <SettingsPanel />}
           </div>
         )}

@@ -181,8 +181,14 @@ body, html {
   pointer-events: auto;
 }
 
+.sidebar-drawer.is-open.is-wide {
+  width: 376px;
+  min-width: 376px;
+}
+
 .drawer-inner {
-  width: 288px;
+  width: 100%;
+  min-width: 288px;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -1551,4 +1557,326 @@ body, html {
 .ase-toggle-label {
   font-size: 0.86rem;
   color: rgba(255, 255, 255, 0.92);
+}
+
+/* ==========================================================================
+   Filter Panel (Clean Minimal Form Style)
+   ========================================================================== */
+
+.rail-badge-live {
+  background: #10b981;
+}
+
+.flt-form {
+  gap: 12px;
+}
+
+.flt-fields-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+}
+
+.flt-fields-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.flt-fields-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+}
+
+.flt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.flt-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #9ca3af;
+}
+
+.flt-control {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: #1d1f20;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f3f4f6;
+  font-size: 0.8rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.flt-control:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.flt-control:focus {
+  border-color: #1976d2;
+  background: #222528;
+}
+
+.flt-control::placeholder {
+  color: #6b7280;
+}
+
+.flt-control option {
+  background: #1d1f20;
+  color: #f3f4f6;
+}
+
+.flt-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.flt-search-icon {
+  position: absolute;
+  left: 10px;
+  color: #6b7280;
+  pointer-events: none;
+}
+
+.flt-control-search {
+  padding-left: 30px;
+}
+
+.flt-range-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.flt-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 2px 0;
+}
+
+/* Minimal Direct Area Draw Controls */
+.flt-area-tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.flt-area-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  border-radius: 7px;
+  background: #1d1f20;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  font-size: 0.74rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.flt-area-btn:hover {
+  background: #26292d;
+  color: #ffffff;
+}
+
+.flt-area-btn.is-active {
+  background: rgba(25, 118, 210, 0.22);
+  border-color: #1976d2;
+  color: #60a5fa;
+}
+
+.flt-shape-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: #23262a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 2px;
+}
+
+.flt-shape-chip-name {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #f3f4f6;
+}
+
+.flt-shape-clear {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.flt-shape-clear:hover {
+  background: rgba(239, 68, 68, 0.18);
+  color: #f87171;
+}
+
+.flt-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.flt-mode-btn {
+  height: 30px;
+  border-radius: 7px;
+  background: #1d1f20;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #9ca3af;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.flt-mode-btn:hover {
+  color: #e5e7eb;
+}
+
+.flt-mode-btn.is-within.is-active {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.55);
+  color: #34d399;
+}
+
+.flt-mode-btn.is-outside.is-active {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #f87171;
+}
+
+/* Footer */
+.flt-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.flt-result-line {
+  font-size: 0.74rem;
+  color: #34d399;
+  font-weight: 600;
+  text-align: center;
+}
+
+.flt-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flt-apply-btn {
+  flex: 1;
+  height: 34px;
+  border-radius: 7px;
+  background: #1976d2;
+  border: none;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.flt-apply-btn:hover:not(:disabled) {
+  background: #1e88e5;
+}
+
+.flt-apply-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.flt-reset-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: #24272b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #9ca3af;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.flt-reset-btn:hover {
+  background: #30343a;
+  color: #ffffff;
+}
+
+/* Minimal Active Filter Pill on Map */
+.map-filter-banner {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 14;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: rgba(24, 26, 29, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  color: #f3f4f6;
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.map-filter-banner-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.map-filter-banner-close {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.map-filter-banner-close:hover {
+  background: rgba(239, 68, 68, 0.3);
+  color: #ffffff;
 }

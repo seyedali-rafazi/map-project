@@ -10,6 +10,7 @@ import {
 import Map, { type OsmLayersState } from './components/Map'
 import Sidebar, { type SidebarPanelId } from './components/Sidebar'
 import { MapLayersProvider } from './context/MapLayersContext'
+import { QueryFilterProvider } from './context/QueryFilterContext'
 
 const MARTIN_SERVER_URL = 'http://localhost:3000'
 
@@ -33,30 +34,32 @@ function AppContent() {
 
   return (
     <MapLayersProvider>
-      <div className={`app-root theme-${theme}`}>
-        <Sidebar
-          activePanel={activePanel}
-          onPanelChange={setActivePanel}
-        />
-
-        <main className="map-view-area">
-          <Map
-            theme={theme}
-            onThemeChange={(nextTheme) => dispatch(setMapTheme(nextTheme))}
-            brightness={mapBrightness}
-            onBrightnessChange={(nextBrightness) =>
-              dispatch(setMapBrightness(nextBrightness))
-            }
-            dayNightEnabled={showDayNightLine}
-            onDayNightChange={(enabled) =>
-              dispatch(setShowDayNightLine(enabled))
-            }
-            serverUrl={MARTIN_SERVER_URL}
-            layersState={layersState}
-            setLayersState={setLayersState}
+      <QueryFilterProvider>
+        <div className={`app-root theme-${theme}`}>
+          <Sidebar
+            activePanel={activePanel}
+            onPanelChange={setActivePanel}
           />
-        </main>
-      </div>
+
+          <main className="map-view-area">
+            <Map
+              theme={theme}
+              onThemeChange={(nextTheme) => dispatch(setMapTheme(nextTheme))}
+              brightness={mapBrightness}
+              onBrightnessChange={(nextBrightness) =>
+                dispatch(setMapBrightness(nextBrightness))
+              }
+              dayNightEnabled={showDayNightLine}
+              onDayNightChange={(enabled) =>
+                dispatch(setShowDayNightLine(enabled))
+              }
+              serverUrl={MARTIN_SERVER_URL}
+              layersState={layersState}
+              setLayersState={setLayersState}
+            />
+          </main>
+        </div>
+      </QueryFilterProvider>
     </MapLayersProvider>
   )
 }

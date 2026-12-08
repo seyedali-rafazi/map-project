@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import * as maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+import { X } from 'lucide-react'
 import { createMapStyle, type ThemeId } from '../style/mapStyle'
 import {
   MapInstanceProvider,
@@ -11,6 +12,7 @@ import {
   toast,
 } from '../map-tools'
 import { useMapLayers } from '../context/MapLayersContext'
+import { useQueryFilter } from '../context/QueryFilterContext'
 import { useAppSelector } from '../store/hooks'
 import {
   INTERACTIVE_LAYER_IDS,
@@ -19,6 +21,8 @@ import {
   syncEntitiesOnMap,
 } from '../layers/syncMockLayers'
 import { createMapServerWeatherOverlays } from '../layers/weather/createMapServerWeatherOverlays'
+import { useFilterShapeDraw } from '../query/useFilterShapeDraw'
+import type { LayerCategory } from '../types/entities'
 import MapItemPopup from './MapItemPopup'
 
 maplibregl.setWorkerUrl(workerUrl)
@@ -78,18 +82,75 @@ export default function Map({
     getEntityData,
   } = useMapLayers()
 
-  const activeToolRef = useRef(activeTool)
-  activeToolRef.current = activeTool
+  const {
+    filterShape,
+    setFilterShape,
+    shapeOperator,
+    filterDrawMode,
+    setFilterDrawMode,
+    activeResult,
+    isFilterActive,
+    clearFilter,
+    isEntityMatchingFilter,
+    isCategoryAllowedByFilter,
+  } = useQueryFilter()
+
+  // Keep MapTools and Filter area drawing mutually exclusive
+  useEffect(() => {
+    if (filterDrawMode && activeTool) {
+      setActiveTool(null)
+    }
+  }, [filterDrawMode, activeTool])
+
+  const handleMapToolsChange = useCallback(
+    (nextTool: string | null) => {
+      setActiveTool(nextTool)
+      if (nextTool && filterDrawMode) {
+        setFilterDrawMode(null)
+      }
+    },
+    [filterDrawMode, setFilterDrawMode]
+  )
+
+  const isAnyDrawActiveRef = useRef(false)
+  isAnyDrawActiveRef.current = Boolean(activeTool || filterDrawMode)
+
+  const effectiveCategoryEnabled = useMemo<Record<LayerCategory, boolean>>(
+    () =>
+      isFilterActive
+        ? {
+            aircrafts:
+              categoryEnabled.aircrafts &&
+              isCategoryAllowedByFilter('aircrafts'),
+            airports:
+              categoryEnabled.airports && isCategoryAllowedByFilter('airports'),
+            ships: categoryEnabled.ships && isCategoryAllowedByFilter('ships'),
+            maritimeTowers:
+              categoryEnabled.maritimeTowers &&
+              isCategoryAllowedByFilter('maritimeTowers'),
+          }
+        : categoryEnabled,
+    [categoryEnabled, isFilterActive, isCategoryAllowedByFilter]
+  )
+
+  const effectiveIsItemVisible = useCallback(
+    (category: LayerCategory, id: string) => {
+      if (!isItemVisible(category, id)) return false
+      if (isFilterActive && !isEntityMatchingFilter(category, id)) return false
+      return true
+    },
+    [isItemVisible, isFilterActive, isEntityMatchingFilter]
+  )
 
   const syncPayloadRef = useRef({
     aircrafts,
     airports,
     ships,
     maritimeTowers,
-    categoryEnabled,
+    categoryEnabled: effectiveCategoryEnabled,
     categoryLabels,
     layerSettings,
-    isItemVisible,
+    isItemVisible: effectiveIsItemVisible,
     theme,
   })
   syncPayloadRef.current = {
@@ -97,10 +158,10 @@ export default function Map({
     airports,
     ships,
     maritimeTowers,
-    categoryEnabled,
+    categoryEnabled: effectiveCategoryEnabled,
     categoryLabels,
     layerSettings,
-    isItemVisible,
+    isItemVisible: effectiveIsItemVisible,
     theme,
   }
 
@@ -170,7 +231,7 @@ export default function Map({
     mapInstance.on('styledata', handleStyleData)
 
     const handleEntityClick = (e: maplibregl.MapMouseEvent) => {
-      if (activeToolRef.current) return
+      if (isAnyDrawActiveRef.current) return
 
       const existing = INTERACTIVE_LAYER_IDS.filter((id) =>
         Boolean(mapInstance.getLayer(id))
@@ -191,13 +252,13 @@ export default function Map({
     }
 
     const handleMouseEnter = () => {
-      if (!activeToolRef.current) {
+      if (!isAnyDrawActiveRef.current) {
         mapInstance.getCanvas().style.cursor = 'pointer'
       }
     }
 
     const handleMouseLeave = () => {
-      if (!activeToolRef.current) {
+      if (!isAnyDrawActiveRef.current) {
         mapInstance.getCanvas().style.cursor = ''
       }
     }
@@ -220,7 +281,7 @@ export default function Map({
     }
   }, [mapInstance, selectEntity])
 
-  // Sync entity layers whenever context state changes
+  // Sync entity layers whenever context state or active query filter changes
   useEffect(() => {
     if (!isMapStyleReady(mapInstance)) return
     void syncEntitiesOnMap(mapInstance!, {
@@ -228,10 +289,10 @@ export default function Map({
       airports,
       ships,
       maritimeTowers,
-      categoryEnabled,
+      categoryEnabled: effectiveCategoryEnabled,
       categoryLabels,
       layerSettings,
-      isItemVisible,
+      isItemVisible: effectiveIsItemVisible,
       theme,
     })
   }, [
@@ -240,13 +301,26 @@ export default function Map({
     airports,
     ships,
     maritimeTowers,
-    categoryEnabled,
+    effectiveCategoryEnabled,
     categoryLabels,
     layerSettings,
     itemVisibility,
-    isItemVisible,
+    effectiveIsItemVisible,
+    isFilterActive,
+    activeResult,
     theme,
   ])
+
+  // Direct lightweight drawing & rendering for Filter spatial area (no modals, no color picker)
+  useFilterShapeDraw({
+    map: mapInstance,
+    drawMode: filterDrawMode,
+    onDrawModeChange: setFilterDrawMode,
+    shape: filterShape,
+    shapeOperator,
+    onShapeComplete: setFilterShape,
+    theme,
+  })
 
   // Fly to focused entity (modeled after asemanha-main MapFocusController)
   useEffect(() => {
@@ -407,13 +481,28 @@ export default function Map({
     <div className="map-wrapper">
       <div ref={mapContainer} className="map-container" />
 
+      {isFilterActive && activeResult && (
+        <div className="map-filter-banner">
+          <span className="map-filter-banner-dot" />
+          <span>{activeResult.totalMatched} matched</span>
+          <button
+            type="button"
+            className="map-filter-banner-close"
+            onClick={clearFilter}
+            title="Clear filter"
+          >
+            <X size={13} />
+          </button>
+        </div>
+      )}
+
       <MapItemPopup map={mapInstance} />
 
       <MapInstanceProvider map={mapInstance}>
         {mapInstance && (
           <MapTools
             activeTool={activeTool}
-            onActiveToolChange={setActiveTool}
+            onActiveToolChange={handleMapToolsChange}
             afterDrawMode="modal"
             extraActions={extraActions}
             homeCenter={[51.389, 35.689]}
@@ -435,7 +524,10 @@ export default function Map({
             onOsmLayersChange={setLayersState}
             color={toolsSurfaceColor}
             coordinateBackground={toolsSurfaceColor}
-            onDrawEnd={(event: { tool: string; metrics?: Record<string, unknown> }) => {
+            onDrawEnd={(event: {
+              tool: string
+              metrics?: Record<string, unknown>
+            }) => {
               const metricText = event.metrics?.areaSqKm
                 ? ` (${event.metrics.areaSqKm} km²)`
                 : event.metrics?.distanceKm
