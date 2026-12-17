@@ -29,11 +29,21 @@ import type {
 const POPUP_WIDTH = 300
 const POPUP_OFFSET_Y = 20
 
-function InfoRow({ label, value }: { label: string; value: string | number }) {
+function InfoRow({
+  label,
+  value,
+  latinDigits = false,
+}: {
+  label: string
+  value: string | number
+  latinDigits?: boolean
+}) {
   return (
     <div className="ase-popup-info-row">
       <span className="ase-popup-info-label">{label}</span>
-      <span className="ase-popup-info-value">{value}</span>
+      <span className={`ase-popup-info-value ${latinDigits ? 'latin-digits' : ''}`}>
+        {value}
+      </span>
     </div>
   )
 }
@@ -167,18 +177,25 @@ export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
                   </div>
                 </div>
                 <div className="ase-popup-divider" />
-                <InfoRow label={t('popup.registration')} value={ac.registration} />
+                <InfoRow
+                  label={t('popup.registration')}
+                  value={ac.registration}
+                  latinDigits
+                />
                 <InfoRow
                   label={t('popup.origin')}
                   value={`${ac.origin} · ${ac.originName}`}
+                  latinDigits
                 />
                 <InfoRow
                   label={t('popup.destination')}
                   value={`${ac.destination} · ${ac.destinationName}`}
+                  latinDigits
                 />
                 <InfoRow
                   label={t('popup.squawkStatus')}
                   value={`${ac.squawk} · ${ac.status}`}
+                  latinDigits
                 />
                 <InfoRow
                   label={t('popup.position')}
@@ -216,8 +233,12 @@ export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
                 </button>
               </div>
               <div className="ase-popup-body">
-                <InfoRow label={t('popup.iataIcao')} value={`${ap.iata} / ${ap.icao}`} />
-                <InfoRow label={t('popup.category')} value={ap.type} />
+                <InfoRow
+                  label={t('popup.iataIcao')}
+                  value={`${ap.iata} / ${ap.icao}`}
+                  latinDigits
+                />
+                <InfoRow label={t('popup.category')} value={ap.type} latinDigits />
                 <InfoRow
                   label={t('popup.elevation')}
                   value={`${ap.elevationFt.toLocaleString()} ${t('filter.units.ft')}`}
@@ -226,7 +247,7 @@ export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
                   label={t('popup.runways')}
                   value={`${ap.runways} (${t('popup.max')} ${ap.longestRunwayM} m)`}
                 />
-                <InfoRow label={t('popup.status')} value={ap.status} />
+                <InfoRow label={t('popup.status')} value={ap.status} latinDigits />
                 <InfoRow
                   label={t('popup.position')}
                   value={`${ap.lat.toFixed(3)}°, ${ap.lon.toFixed(3)}°`}
@@ -284,17 +305,22 @@ export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
                   </div>
                 </div>
                 <div className="ase-popup-divider" />
-                <InfoRow label={t('popup.mmsiImo')} value={`${shp.mmsi} / ${shp.imo}`} />
+                <InfoRow
+                  label={t('popup.mmsiImo')}
+                  value={`${shp.mmsi} / ${shp.imo}`}
+                  latinDigits
+                />
                 <InfoRow
                   label={t('popup.voyage')}
                   value={`${shp.originPort} → ${shp.destinationPort}`}
+                  latinDigits
                 />
                 <InfoRow
                   label={t('popup.sizeDwt')}
                   value={`${shp.lengthM}m · ${shp.deadweightT.toLocaleString()} t`}
                 />
-                <InfoRow label={t('popup.region')} value={shp.seaRegion} />
-                <InfoRow label={t('popup.status')} value={shp.status} />
+                <InfoRow label={t('popup.region')} value={shp.seaRegion} latinDigits />
+                <InfoRow label={t('popup.status')} value={shp.status} latinDigits />
               </div>
             </>
           )
@@ -352,14 +378,19 @@ export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
                   </div>
                 </div>
                 <div className="ase-popup-divider" />
-                <InfoRow label={t('popup.stationCode')} value={twr.code} />
+                <InfoRow label={t('popup.stationCode')} value={twr.code} latinDigits />
                 <InfoRow
                   label={t('popup.waterway')}
                   value={`${twr.waterBody} · ${twr.country}`}
+                  latinDigits
                 />
-                <InfoRow label={t('popup.vhfBand')} value={`${twr.vhfChannel}`} />
-                <InfoRow label={t('popup.operator')} value={twr.operator} />
-                <InfoRow label={t('popup.status')} value={twr.status} />
+                <InfoRow
+                  label={t('popup.vhfBand')}
+                  value={`${twr.vhfChannel}`}
+                  latinDigits
+                />
+                <InfoRow label={t('popup.operator')} value={twr.operator} latinDigits />
+                <InfoRow label={t('popup.status')} value={twr.status} latinDigits />
               </div>
             </>
           )

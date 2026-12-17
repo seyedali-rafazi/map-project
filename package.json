@@ -18,7 +18,8 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-i18next": "^17.1.13",
-    "react-redux": "^9.3.1"
+    "react-redux": "^9.3.1",
+    "vazirmatn": "^33.0.3"
   },
   "devDependencies": {
     "@rolldown/binding-win32-x64-msvc": "^0.15.1",

@@ -107,7 +107,7 @@ export default function FilterPanel() {
                 </label>
                 <select
                   id={`flt-${field.key}`}
-                  className="flt-control"
+                  className="flt-control latin-digits"
                   value={selectValues[field.key] ?? ''}
                   onChange={(e) => setSelectValue(field.key, e.target.value)}
                 >

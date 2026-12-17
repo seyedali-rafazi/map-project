@@ -59,7 +59,8 @@ function getItemLabel(category: LayerCategory, item: MapEntity) {
     const a = item as AircraftEntity
     return {
       primary: a.callsign,
-      secondary: `${a.airline} · ${a.aircraftType} · ${a.origin}→${a.destination}`,
+      secondaryText: `${a.airline} · ${a.aircraftType} · ${a.origin}→${a.destination}`,
+      secondaryMetric: null as string | null,
     }
   }
   if (category === 'airports') {
@@ -68,20 +69,23 @@ function getItemLabel(category: LayerCategory, item: MapEntity) {
     const location = [a.city, a.country].filter(Boolean).join(', ')
     return {
       primary: a.name,
-      secondary: [codes, location].filter(Boolean).join(' · '),
+      secondaryText: [codes, location].filter(Boolean).join(' · '),
+      secondaryMetric: null as string | null,
     }
   }
   if (category === 'ships') {
     const s = item as ShipEntity
     return {
       primary: s.name,
-      secondary: `${s.vesselType} · ${s.originPort}→${s.destinationPort} · ${s.speedKnots} kn`,
+      secondaryText: `${s.vesselType} · ${s.originPort}→${s.destinationPort}`,
+      secondaryMetric: `${s.speedKnots} kn`,
     }
   }
   const t = item as MaritimeTowerEntity
   return {
     primary: t.name,
-    secondary: `${t.code} · ${t.waterBody} · ${t.radarRangeNm} NM`,
+    secondaryText: `${t.code} · ${t.waterBody}`,
+    secondaryMetric: `${t.radarRangeNm} NM`,
   }
 }
 
@@ -92,7 +96,8 @@ function matchesSearch(
 ): boolean {
   const q = query.toLowerCase().trim()
   if (!q) return true
-  const { primary, secondary } = getItemLabel(category, item)
+  const { primary, secondaryText, secondaryMetric } = getItemLabel(category, item)
+  const secondary = [secondaryText, secondaryMetric].filter(Boolean).join(' · ')
   if (
     primary.toLowerCase().includes(q) ||
     secondary.toLowerCase().includes(q) ||
@@ -268,7 +273,10 @@ export default function LayersPanel() {
           </div>
         ) : (
           items.map((item) => {
-            const { primary, secondary } = getItemLabel(activeCategory, item)
+            const { primary, secondaryText, secondaryMetric } = getItemLabel(
+              activeCategory,
+              item
+            )
             const visible = isItemVisible(activeCategory, item.id)
             const isSelected =
               selectedEntity?.category === activeCategory &&
@@ -303,7 +311,10 @@ export default function LayersPanel() {
                     )}
                     <span className="drawer-row-title">{primary}</span>
                   </div>
-                  <span className="drawer-row-sub">{secondary}</span>
+                  <span className="drawer-row-sub">
+                    <span className="latin-digits">{secondaryText}</span>
+                    {secondaryMetric && <> · {secondaryMetric}</>}
+                  </span>
                 </div>
                 <button
                   type="button"
@@ -341,8 +352,11 @@ export default function LayersPanel() {
             return (
               <>
                 <div className="ase-selected-name">{ac.callsign}</div>
-                <div className="ase-selected-meta">{ac.airline}</div>
-                <div className="ase-selected-meta" style={{ marginTop: 4 }}>
+                <div className="ase-selected-meta latin-digits">{ac.airline}</div>
+                <div
+                  className="ase-selected-meta latin-digits"
+                  style={{ marginTop: 4 }}
+                >
                   {ac.originName} → {ac.destinationName}
                 </div>
                 <div className="ase-selected-meta">
@@ -359,11 +373,12 @@ export default function LayersPanel() {
             return (
               <>
                 <div className="ase-selected-name">{ap.name}</div>
-                <div className="ase-selected-meta">
+                <div className="ase-selected-meta latin-digits">
                   {ap.iata} / {ap.icao}
                 </div>
                 <div className="ase-selected-meta" style={{ marginTop: 4 }}>
-                  {ap.city} · {ap.runways} {t('layers.runways')}
+                  <span className="latin-digits">{ap.city}</span> · {ap.runways}{' '}
+                  {t('layers.runways')}
                 </div>
               </>
             )
@@ -374,12 +389,14 @@ export default function LayersPanel() {
             return (
               <>
                 <div className="ase-selected-name">{shp.name}</div>
-                <div className="ase-selected-meta">
+                <div className="ase-selected-meta latin-digits">
                   {shp.vesselType} · MMSI {shp.mmsi}
                 </div>
                 <div className="ase-selected-meta" style={{ marginTop: 4 }}>
-                  {shp.originPort} → {shp.destinationPort} · {shp.speedKnots}{' '}
-                  {t('filter.units.kn')}
+                  <span className="latin-digits">
+                    {shp.originPort} → {shp.destinationPort}
+                  </span>{' '}
+                  · {shp.speedKnots} {t('filter.units.kn')}
                 </div>
               </>
             )
@@ -390,12 +407,12 @@ export default function LayersPanel() {
             return (
               <>
                 <div className="ase-selected-name">{twr.name}</div>
-                <div className="ase-selected-meta">
+                <div className="ase-selected-meta latin-digits">
                   {twr.code} · {twr.towerType}
                 </div>
                 <div className="ase-selected-meta" style={{ marginTop: 4 }}>
                   {t('layers.range')}: {twr.radarRangeNm} {t('filter.units.NM')}{' '}
-                  · {twr.status}
+                  · <span className="latin-digits">{twr.status}</span>
                 </div>
               </>
             )

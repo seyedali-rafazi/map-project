@@ -1,6 +1,7 @@
 :root {
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-fa: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-fa: 'Vazirmatn', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-fa-fd: 'Vazirmatn FD', 'Vazirmatn', 'Segoe UI', Tahoma, system-ui, sans-serif;
   --font-mono: 'Consolas', 'Courier New', monospace;
 
   /* Theme: Dark (Default) */
@@ -70,7 +71,23 @@ body, html {
 html[lang='fa'] body,
 html[lang='fa'] button,
 html[lang='fa'] input,
-html[lang='fa'] select {
+html[lang='fa'] select,
+html[lang='fa'] textarea {
+  font-family: var(--font-fa-fd);
+}
+
+/* Keep Latin digits inside names, callsigns, model codes, and identifiers */
+html[lang='fa'] .latin-digits,
+html[lang='fa'] .rail-badge-globe,
+html[lang='fa'] .drawer-row-title,
+html[lang='fa'] .drawer-search-input,
+html[lang='fa'] .flt-control-search,
+html[lang='fa'] .ase-selected-name,
+html[lang='fa'] .ase-selected-id-chip,
+html[lang='fa'] .ase-popup-title,
+html[lang='fa'] .ase-popup-subtitle,
+html[lang='fa'] .ase-popup-chip,
+html[lang='fa'] .sql-code {
   font-family: var(--font-fa);
 }
 
