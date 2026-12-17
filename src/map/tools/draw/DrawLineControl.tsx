@@ -1,0 +1,182 @@
+import { useMapTool } from '../context/MapToolContext'
+import { CheckIcon, LineIcon } from '../ui/Icons'
+import { Modal } from '../ui/Modal'
+import type { DrawControlProps } from './DrawCircleControl'
+import { DrawModalFooter } from './DrawModalFooter'
+import { DrawQuickActions } from './DrawQuickActions'
+import { useDrawLine } from './useDrawLine'
+
+export function DrawLineControl({
+  config,
+  extraActions: propExtraActions,
+}: DrawControlProps) {
+  const { extraActions: contextExtraActions } = useMapTool()
+  const mergedActions =
+    propExtraActions || config?.extraActions || contextExtraActions
+
+  const {
+    map,
+    isDrawingLine,
+    setIsDrawingLine,
+    hasEnoughPoints,
+    handleFinishDrawing,
+    open,
+    setOpen,
+    lineData,
+    isExisting,
+    handleCloseModal,
+    handlePropertyChange,
+    handleSave,
+    handleDelete,
+  } = useDrawLine()
+
+  const lineFeature = {
+    type: 'Feature' as const,
+    geometry: {
+      type: 'LineString' as const,
+      coordinates: lineData.coordinates,
+    },
+    properties: { ...lineData },
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        className={`mlt-icon-btn ${isDrawingLine ? 'mlt-icon-btn-active' : ''}`}
+        onClick={() => setIsDrawingLine(!isDrawingLine)}
+        title={
+          isDrawingLine
+            ? 'Click points to draw line. Double click or click checkmark to finish'
+            : 'Draw Custom Polyline'
+        }
+      >
+        <LineIcon size={18} />
+      </button>
+
+      {isDrawingLine && hasEnoughPoints && (
+        <button
+          type="button"
+          className="mlt-icon-btn"
+          onClick={handleFinishDrawing}
+          title="Finish Drawing Line"
+          style={{
+            width: 32,
+            height: 32,
+            backgroundColor: '#10b981',
+            color: '#ffffff',
+            boxShadow: '0 2px 6px rgba(16, 185, 129, 0.4)',
+          }}
+        >
+          <CheckIcon size={16} />
+        </button>
+      )}
+
+      <Modal
+        open={open}
+        onClose={handleCloseModal}
+        title={isExisting ? 'Edit Line' : 'New Line'}
+        footer={
+          <DrawModalFooter
+            isExisting={isExisting}
+            onDelete={handleDelete}
+            onCancel={handleCloseModal}
+            onSave={handleSave}
+          />
+        }
+      >
+        <div className="mlt-form-group">
+          <label className="mlt-form-label">Name / Label</label>
+          <input
+            type="text"
+            className="mlt-input"
+            value={lineData.name}
+            onChange={(e) => handlePropertyChange({ name: e.target.value })}
+            placeholder="e.g. Route Alpha"
+          />
+        </div>
+
+        {lineData.distanceKm !== undefined && (
+          <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#2563eb' }}>
+            Total Length: {lineData.distanceKm} km
+          </div>
+        )}
+
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: '12px',
+            alignItems: 'center',
+          }}
+        >
+          <div className="mlt-form-group">
+            <label className="mlt-form-label">Line Color</label>
+            <input
+              type="color"
+              className="mlt-color-picker"
+              value={lineData.lineColor}
+              onChange={(e) =>
+                handlePropertyChange({ lineColor: e.target.value })
+              }
+            />
+          </div>
+
+          <div className="mlt-form-group">
+            <label className="mlt-form-label">
+              Width ({lineData.lineWidth}px)
+            </label>
+            <input
+              type="range"
+              className="mlt-slider"
+              min={1}
+              max={16}
+              value={lineData.lineWidth}
+              onChange={(e) =>
+                handlePropertyChange({ lineWidth: Number(e.target.value) })
+              }
+            />
+          </div>
+        </div>
+
+        <div className="mlt-form-group">
+          <label className="mlt-form-label">
+            Opacity ({lineData.opacity}%)
+          </label>
+          <input
+            type="range"
+            className="mlt-slider"
+            min={10}
+            max={100}
+            value={lineData.opacity}
+            onChange={(e) =>
+              handlePropertyChange({ opacity: Number(e.target.value) })
+            }
+          />
+        </div>
+
+        <DrawQuickActions
+          copyPayload={JSON.stringify({
+            type: 'Feature',
+            geometry: lineFeature.geometry,
+            properties: {
+              name: lineData.name,
+              distanceKm: lineData.distanceKm,
+            },
+          })}
+          copySuccessMessage="Copied Line GeoJSON"
+          actions={mergedActions}
+          context={{
+            tool: 'line',
+            feature: lineFeature,
+            coordinates: lineData.coordinates,
+            properties: { ...lineData },
+            metrics: { distanceKm: lineData.distanceKm },
+            map,
+            closeModal: () => setOpen(false),
+          }}
+        />
+      </Modal>
+    </>
+  )
+}

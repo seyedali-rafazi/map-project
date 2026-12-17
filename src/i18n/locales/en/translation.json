@@ -1,0 +1,181 @@
+{
+  "sidebar": {
+    "ariaLabel": "Sidebar Navigation",
+    "primaryRailAriaLabel": "Primary Navigation Rail",
+    "sections": {
+      "pages": "PAGES",
+      "map": "MAP",
+      "account": "ACCOUNT"
+    },
+    "items": {
+      "home": "Home",
+      "layers": "Layers",
+      "filter": "Filter",
+      "globe": "Globe",
+      "setting": "Setting",
+      "switchLanguage": "فارسی"
+    },
+    "tooltips": {
+      "home": "Home (Collapse Panel)",
+      "layers": "Manage Map Layers",
+      "filter": "Advanced Query Filter",
+      "globeTo2d": "Switch to Flat 2D Map",
+      "globeTo3d": "Switch to 3D Globe Mode",
+      "setting": "Settings",
+      "switchLanguage": "تغییر زبان به فارسی"
+    },
+    "badges": {
+      "globe3d": "3D"
+    },
+    "closePanel": "Close panel"
+  },
+  "layers": {
+    "categories": {
+      "aircrafts": "Aircrafts",
+      "aircraftsShort": "Aircrafts",
+      "airports": "Airports",
+      "airportsShort": "Airports",
+      "ships": "Ships",
+      "shipsShort": "Ships",
+      "maritimeTowers": "Maritime Towers",
+      "maritimeTowersShort": "Towers"
+    },
+    "showCategory": "Show {{category}}",
+    "showAll": "Show all items",
+    "hideAll": "Hide all items",
+    "toggleLabels": "Toggle map labels",
+    "refresh": "Refresh data",
+    "searchPlaceholder": "Search {{category}}...",
+    "loadingItems": "Loading {{category}}...",
+    "errorLoading": "Failed to load data",
+    "retry": "Retry",
+    "noItemsFound": "No {{category}} found",
+    "showItem": "Show item",
+    "hideItem": "Hide item",
+    "selected": "SELECTED",
+    "alt": "Alt",
+    "runways": "runways",
+    "range": "Range"
+  },
+  "filter": {
+    "type": "Type",
+    "keyword": "Keyword",
+    "keywordPlaceholder": "Name, callsign, code...",
+    "all": "All",
+    "min": "Min",
+    "max": "Max",
+    "area": "Area",
+    "areaMode": "Area mode",
+    "circle": "Circle",
+    "rect": "Rect",
+    "polygon": "Polygon",
+    "circleHint": "Click center then radius on map",
+    "rectHint": "Click two corners on map",
+    "polygonHint": "Click points, double-click to finish",
+    "removeArea": "Remove area",
+    "inside": "Inside",
+    "exclude": "Exclude",
+    "matched": "{{count}} matched",
+    "filtering": "Filtering...",
+    "applyFilter": "Apply Filter",
+    "resetFilter": "Reset filter",
+    "clearFilter": "Clear filter",
+    "queryError": "Failed to execute filter query. Please try again.",
+    "targets": {
+      "all": "All Types",
+      "aircrafts": "Aircrafts",
+      "airports": "Airports",
+      "ships": "Ships",
+      "maritimeTowers": "Maritime Towers"
+    },
+    "fields": {
+      "status": "Status",
+      "category": "Category",
+      "airline": "Airline",
+      "aircraftType": "Aircraft Model",
+      "origin": "Origin",
+      "destination": "Destination",
+      "altitudeFt": "Altitude",
+      "speedKnots": "Speed",
+      "type": "Airport Type",
+      "country": "Country",
+      "city": "City",
+      "runways": "Runways",
+      "vesselType": "Vessel Type",
+      "flag": "Flag",
+      "seaRegion": "Sea Region",
+      "towerType": "Tower Type",
+      "waterBody": "Water Body",
+      "radarRangeNm": "Radar Range"
+    },
+    "units": {
+      "ft": "ft",
+      "kts": "kts",
+      "kn": "kn",
+      "NM": "NM"
+    }
+  },
+  "settings": {
+    "iconSize": "Icon size: {{size}}px",
+    "language": {
+      "title": "Language",
+      "en": "English",
+      "fa": "فارسی"
+    },
+    "layers": {
+      "aircrafts": {
+        "title": "Airplane Settings",
+        "toggleLabel": "Show altitude labels"
+      },
+      "airports": {
+        "title": "Airport Settings",
+        "toggleLabel": "Show IATA labels"
+      },
+      "ships": {
+        "title": "Ship Settings",
+        "toggleLabel": "Show vessel labels"
+      },
+      "maritimeTowers": {
+        "title": "Tower Settings",
+        "toggleLabel": "Show station labels"
+      }
+    }
+  },
+  "popup": {
+    "closePopup": "Close popup",
+    "alt": "Alt",
+    "speed": "Speed",
+    "hdg": "Hdg",
+    "registration": "Registration",
+    "origin": "Origin",
+    "destination": "Destination",
+    "squawkStatus": "Squawk / Status",
+    "position": "Position",
+    "iataIcao": "IATA / ICAO",
+    "category": "Category",
+    "elevation": "Elevation",
+    "runways": "Runways",
+    "max": "Max",
+    "status": "Status",
+    "flag": "Flag",
+    "course": "Course",
+    "draft": "Draft",
+    "mmsiImo": "MMSI / IMO",
+    "voyage": "Voyage",
+    "sizeDwt": "Size / DWT",
+    "region": "Region",
+    "radar": "Radar",
+    "ais": "AIS",
+    "height": "Height",
+    "stationCode": "Station Code",
+    "waterway": "Waterway",
+    "vhfBand": "VHF / Band",
+    "operator": "Operator"
+  },
+  "map": {
+    "exportGeoJson": "Export GeoJSON",
+    "exportedGeoJson": "Exported GeoJSON file",
+    "copyCoords": "Copy Coords",
+    "coordsCopied": "Coordinates copied to clipboard"
+  }
+}
