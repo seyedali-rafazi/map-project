@@ -1,20 +1,25 @@
 import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
 import { useAppDispatch, useAppSelector } from '../../../app/store/hooks'
-import { isRtlLanguage, type AppLanguage } from '../../../i18n'
+import { isRtlLanguage } from '../../../i18n'
 import type { LayerCategory } from '../../../shared/types/entities'
 import { LAYER_ACCORDIONS } from '../constants/settingsConfig'
-import { selectLayerDisplaySettings } from '../store/settingsSelectors'
-import { setLayerIconSize, toggleLayerLabels } from '../store/settingsSlice'
+import {
+  selectLanguage,
+  selectLayerDisplaySettings,
+} from '../store/settingsSelectors'
+import {
+  setLanguage,
+  setLayerIconSize,
+  toggleLayerLabels,
+} from '../store/settingsSlice'
 import { LanguageCard } from './LanguageCard'
 import { LayerAccordionCard } from './LayerAccordionCard'
 
 export function SettingsPanel() {
-  const { i18n } = useTranslation()
   const dispatch = useAppDispatch()
+  const activeLang = useAppSelector(selectLanguage)
   const layerSettings = useAppSelector(selectLayerDisplaySettings)
-  const isRtl = isRtlLanguage(i18n.language)
-  const activeLang: AppLanguage = isRtl ? 'fa' : 'en'
+  const isRtl = isRtlLanguage(activeLang)
 
   const [expandedMap, setExpandedMap] = useState<Record<LayerCategory, boolean>>({
     aircrafts: true,
@@ -35,7 +40,10 @@ export function SettingsPanel() {
   return (
     <div className="drawer-body ase-settings-scroll">
       <div className="ase-settings-stack">
-        <LanguageCard activeLang={activeLang} />
+        <LanguageCard
+          activeLang={activeLang}
+          onLanguageChange={(lang) => dispatch(setLanguage(lang))}
+        />
 
         {LAYER_ACCORDIONS.map((item) => (
           <LayerAccordionCard

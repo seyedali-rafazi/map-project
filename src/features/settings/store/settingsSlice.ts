@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import type { LayerCategory } from '../../../shared/types/entities'
 import type {
+  AppLanguage,
   MapProjectionMode,
   OsmLayersState,
   SettingsState,
@@ -8,6 +9,7 @@ import type {
 } from './settings.types'
 
 const initialState: SettingsState = {
+  language: 'en',
   mapTheme: 'osm',
   mapBrightness: 100,
   showDayNightLine: false,
@@ -44,6 +46,12 @@ const settingsSlice = createSlice({
   name: 'settings',
   initialState,
   reducers: {
+    setLanguage(state, action: PayloadAction<AppLanguage>) {
+      state.language = action.payload
+    },
+    toggleLanguage(state) {
+      state.language = state.language === 'fa' ? 'en' : 'fa'
+    },
     setMapTheme(state, action: PayloadAction<ThemeId>) {
       state.mapTheme = action.payload
     },
@@ -91,6 +99,8 @@ const settingsSlice = createSlice({
 })
 
 export const {
+  setLanguage,
+  toggleLanguage,
   setMapTheme,
   setMapBrightness,
   setShowDayNightLine,

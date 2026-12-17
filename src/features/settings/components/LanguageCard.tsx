@@ -1,12 +1,16 @@
 import { Languages } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { setAppLanguage, type AppLanguage } from '../../../i18n'
+import type { AppLanguage } from '../../../i18n'
 
 export interface LanguageCardProps {
   activeLang: AppLanguage
+  onLanguageChange: (lang: AppLanguage) => void
 }
 
-export function LanguageCard({ activeLang }: LanguageCardProps) {
+export function LanguageCard({
+  activeLang,
+  onLanguageChange,
+}: LanguageCardProps) {
   const { t } = useTranslation()
 
   return (
@@ -29,7 +33,7 @@ export function LanguageCard({ activeLang }: LanguageCardProps) {
         <button
           type="button"
           className={`ase-lang-option ${activeLang === 'en' ? 'is-active' : ''}`}
-          onClick={() => void setAppLanguage('en')}
+          onClick={() => onLanguageChange('en')}
           aria-pressed={activeLang === 'en'}
         >
           {t('settings.language.en')}
@@ -37,7 +41,7 @@ export function LanguageCard({ activeLang }: LanguageCardProps) {
         <button
           type="button"
           className={`ase-lang-option ${activeLang === 'fa' ? 'is-active' : ''}`}
-          onClick={() => void setAppLanguage('fa')}
+          onClick={() => onLanguageChange('fa')}
           aria-pressed={activeLang === 'fa'}
         >
           {t('settings.language.fa')}

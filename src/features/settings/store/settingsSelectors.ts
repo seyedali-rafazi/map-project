@@ -3,6 +3,7 @@ import type { RootState } from '../../../app/store'
 import type { LayerCategory } from '../../../shared/types/entities'
 
 export const selectSettingsState = (state: RootState) => state.settings
+export const selectLanguage = (state: RootState) => state.settings.language
 export const selectMapTheme = (state: RootState) => state.settings.mapTheme
 export const selectMapBrightness = (state: RootState) =>
   state.settings.mapBrightness

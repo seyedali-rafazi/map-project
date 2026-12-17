@@ -1,5 +1,7 @@
 export { SettingsPanel } from './components/SettingsPanel'
 export {
+  setLanguage,
+  toggleLanguage,
   setMapTheme,
   setMapBrightness,
   setShowDayNightLine,
@@ -13,6 +15,7 @@ export {
 } from './store/settingsSlice'
 export {
   selectSettingsState,
+  selectLanguage,
   selectMapTheme,
   selectMapBrightness,
   selectShowDayNightLine,
@@ -23,6 +26,7 @@ export {
   selectCategoryLabelsMap,
 } from './store/settingsSelectors'
 export type {
+  AppLanguage,
   ThemeId,
   MapProjectionMode,
   OsmLayersState,

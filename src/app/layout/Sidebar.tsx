@@ -5,9 +5,9 @@ import { FilterPanel, useActiveFilter } from '../../features/filter'
 import {
   SettingsPanel,
   selectIsGlobeMode,
+  toggleLanguage,
   toggleMapProjection,
 } from '../../features/settings'
-import { toggleAppLanguage } from '../../i18n'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { SidebarRail, type SidebarPanelId } from './SidebarRail'
 
@@ -51,7 +51,7 @@ export function Sidebar({ activePanel = null, onPanelChange }: SidebarProps) {
         activeRuleCount={activeRuleCount}
         onSelectPanel={handleRailClick}
         onToggleGlobe={() => dispatch(toggleMapProjection())}
-        onToggleLanguage={() => void toggleAppLanguage()}
+        onToggleLanguage={() => dispatch(toggleLanguage())}
       />
 
       <div className={`sidebar-drawer ${isDrawerOpen ? 'is-open' : ''}`}>

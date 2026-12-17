@@ -1,3 +1,4 @@
+import type { AppLanguage } from '../../../i18n'
 import type {
   LayerDisplaySettings,
   MapProjectionMode,
@@ -7,6 +8,7 @@ import type {
 import type { LayerCategory } from '../../../shared/types/entities'
 
 export type {
+  AppLanguage,
   LayerDisplaySettings,
   MapProjectionMode,
   OsmLayersState,
@@ -14,6 +16,7 @@ export type {
 }
 
 export interface SettingsState {
+  language: AppLanguage
   mapTheme: ThemeId
   mapBrightness: number
   showDayNightLine: boolean

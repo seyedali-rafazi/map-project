@@ -3,6 +3,5 @@ export {
   type AppLanguage,
   isRtlLanguage,
   applyDocumentLanguage,
-  toggleAppLanguage,
-  setAppLanguage,
+  syncAppLanguage,
 } from './config'
