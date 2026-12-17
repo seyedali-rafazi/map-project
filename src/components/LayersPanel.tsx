@@ -8,6 +8,7 @@ import {
   Eye,
   EyeOff,
   Tag,
+  RefreshCw,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useMapLayers } from '../context/MapLayersContext'
@@ -129,7 +130,11 @@ export default function LayersPanel() {
     ships,
     maritimeTowers,
     getEntityData,
+    categoryStatus,
+    refetchEntities,
   } = useMapLayers()
+
+  const activeStatus = categoryStatus[activeCategory]
 
   const items = useMemo(() => {
     const data: MapEntity[] =
@@ -249,6 +254,15 @@ export default function LayersPanel() {
         >
           <Tag size={14} />
         </button>
+        <button
+          type="button"
+          className={`circle-action-btn ${activeStatus.isFetching ? 'is-spinning' : ''}`}
+          title={t('layers.refresh')}
+          disabled={activeStatus.isFetching}
+          onClick={() => void refetchEntities(activeCategory)}
+        >
+          <RefreshCw size={14} />
+        </button>
       </div>
 
       {/* Search Box */}
@@ -267,7 +281,22 @@ export default function LayersPanel() {
 
       {/* Scrollable Entity List */}
       <div className="drawer-list">
-        {items.length === 0 ? (
+        {activeStatus.isLoading ? (
+          <div className="empty-state">
+            {t('layers.loadingItems', { category: searchCategoryText })}
+          </div>
+        ) : activeStatus.isError ? (
+          <div className="empty-state drawer-error-state">
+            <span>{t('layers.errorLoading')}</span>
+            <button
+              type="button"
+              className="drawer-retry-btn"
+              onClick={() => void refetchEntities(activeCategory)}
+            >
+              {t('layers.retry')}
+            </button>
+          </div>
+        ) : items.length === 0 ? (
           <div className="empty-state">
             {t('layers.noItemsFound', { category: searchCategoryText })}
           </div>

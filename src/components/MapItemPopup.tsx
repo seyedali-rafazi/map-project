@@ -13,6 +13,7 @@ import {
   Radar,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useEntityDetailQuery } from '../api'
 import { useMapLayers } from '../context/MapLayersContext'
 import {
   SHIP_CATEGORY_PALETTE,
@@ -51,7 +52,11 @@ function InfoRow({
 export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
   const { t } = useTranslation()
   const { selectedEntity, selectEntity, getSelectedEntityData } = useMapLayers()
-  const activeData = getSelectedEntityData()
+  const detailQuery = useEntityDetailQuery(
+    selectedEntity?.category ?? null,
+    selectedEntity?.id ?? null
+  )
+  const activeData = detailQuery.data ?? getSelectedEntityData()
   const skipCloseRef = useRef(false)
   const [screenPos, setScreenPos] = useState<{ left: number; top: number } | null>(
     null

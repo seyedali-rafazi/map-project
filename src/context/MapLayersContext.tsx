@@ -7,12 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import {
-  MOCK_AIRCRAFTS,
-  MOCK_AIRPORTS,
-  MOCK_MARITIME_TOWERS,
-  MOCK_SHIPS,
-} from '../mock'
+import { useAllMapEntities, type CategoryQueryStatus } from '../api'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { toggleLayerLabels as toggleLayerLabelsAction } from '../store/settingsSlice'
 import type {
@@ -51,6 +46,11 @@ interface MapLayersContextValue {
   airports: AirportEntity[]
   ships: ShipEntity[]
   maritimeTowers: MaritimeTowerEntity[]
+  categoryStatus: Record<LayerCategory, CategoryQueryStatus>
+  isLoadingEntities: boolean
+  isFetchingEntities: boolean
+  entitiesError: Error | null
+  refetchEntities: (category?: LayerCategory) => Promise<void>
 }
 
 const MapLayersContext = createContext<MapLayersContextValue | null>(null)
@@ -59,10 +59,17 @@ export function MapLayersProvider({ children }: { children: ReactNode }) {
   const dispatch = useAppDispatch()
   const reduxLayersSettings = useAppSelector((state) => state.settings.layers)
 
-  const [aircrafts] = useState<AircraftEntity[]>(MOCK_AIRCRAFTS)
-  const [airports] = useState<AirportEntity[]>(MOCK_AIRPORTS)
-  const [ships] = useState<ShipEntity[]>(MOCK_SHIPS)
-  const [maritimeTowers] = useState<MaritimeTowerEntity[]>(MOCK_MARITIME_TOWERS)
+  const {
+    aircrafts,
+    airports,
+    ships,
+    maritimeTowers,
+    categoryStatus,
+    isLoading: isLoadingEntities,
+    isFetching: isFetchingEntities,
+    error: entitiesError,
+    refetchEntities,
+  } = useAllMapEntities()
 
   // O(1) lookup maps matching asemanha-main's MapLayersContext pattern
   const aircraftsById = useMemo(
@@ -265,6 +272,11 @@ export function MapLayersProvider({ children }: { children: ReactNode }) {
       airports,
       ships,
       maritimeTowers,
+      categoryStatus,
+      isLoadingEntities,
+      isFetchingEntities,
+      entitiesError,
+      refetchEntities,
     }),
     [
       activeCategory,
@@ -288,6 +300,11 @@ export function MapLayersProvider({ children }: { children: ReactNode }) {
       airports,
       ships,
       maritimeTowers,
+      categoryStatus,
+      isLoadingEntities,
+      isFetchingEntities,
+      entitiesError,
+      refetchEntities,
     ]
   )
 

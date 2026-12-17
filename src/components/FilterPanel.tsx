@@ -30,6 +30,7 @@ export default function FilterPanel() {
     filterDrawMode,
     setFilterDrawMode,
     isExecuting,
+    queryError,
     activeResult,
     isFilterActive,
     runQuery,
@@ -247,6 +248,12 @@ export default function FilterPanel() {
 
       {/* Footer */}
       <div className="flt-footer">
+        {queryError && (
+          <div className="flt-error-line" role="alert">
+            {t('filter.queryError')}
+          </div>
+        )}
+
         {isFilterActive && activeResult && (
           <div className="flt-result-line">
             <span>

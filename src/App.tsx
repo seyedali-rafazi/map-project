@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import { Provider } from 'react-redux'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { MARTIN_SERVER_URL, queryClient } from './api'
 import { store } from './store'
 import { useAppDispatch, useAppSelector } from './store/hooks'
 import {
@@ -11,8 +14,6 @@ import Map, { type OsmLayersState } from './components/Map'
 import Sidebar, { type SidebarPanelId } from './components/Sidebar'
 import { MapLayersProvider } from './context/MapLayersContext'
 import { QueryFilterProvider } from './context/QueryFilterContext'
-
-const MARTIN_SERVER_URL = 'http://localhost:3000'
 
 function AppContent() {
   const dispatch = useAppDispatch()
@@ -68,8 +69,13 @@ function AppContent() {
 
 export default function App() {
   return (
-    <Provider store={store}>
-      <AppContent />
-    </Provider>
+    <QueryClientProvider client={queryClient}>
+      <Provider store={store}>
+        <AppContent />
+      </Provider>
+      {import.meta.env.DEV && (
+        <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
+      )}
+    </QueryClientProvider>
   )
 }

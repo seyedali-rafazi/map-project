@@ -6,11 +6,8 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { useMapLayers } from './MapLayersContext'
-import {
-  buildFormQueryPayload,
-  executeMockAdvancedQuery,
-} from '../query/mockQueryService'
+import { useAdvancedEntityQueryMutation } from '../api'
+import { buildFormQueryPayload } from '../query/mockQueryService'
 import type { LayerCategory } from '../types/entities'
 import type {
   AdvancedQueryPayload,
@@ -46,9 +43,10 @@ interface QueryFilterContextValue {
   filterDrawMode: SpatialShapeType | null
   setFilterDrawMode: (mode: SpatialShapeType | null) => void
 
-  // Query Execution & Active Filter State
+  // Query Execution & Active Filter State (powered by React Query)
   queryPayload: AdvancedQueryPayload
   isExecuting: boolean
+  queryError: Error | null
   activeResult: AdvancedQueryResponse | null
   isFilterActive: boolean
   activeRuleCount: number
@@ -62,13 +60,6 @@ interface QueryFilterContextValue {
 const QueryFilterContext = createContext<QueryFilterContextValue | null>(null)
 
 export function QueryFilterProvider({ children }: { children: ReactNode }) {
-  const { aircrafts, airports, ships, maritimeTowers } = useMapLayers()
-
-  const datasets = useMemo(
-    () => ({ aircrafts, airports, ships, maritimeTowers }),
-    [aircrafts, airports, ships, maritimeTowers]
-  )
-
   const [target, setTargetState] = useState<QueryTarget>('all')
   const [keyword, setKeyword] = useState('')
   const [selectValues, setSelectValues] = useState<Record<string, string>>({})
@@ -80,9 +71,16 @@ export function QueryFilterProvider({ children }: { children: ReactNode }) {
   const [filterDrawMode, setFilterDrawMode] =
     useState<SpatialShapeType | null>(null)
 
-  const [isExecuting, setIsExecuting] = useState(false)
-  const [activeResult, setActiveResult] =
-    useState<AdvancedQueryResponse | null>(null)
+  const queryMutation = useAdvancedEntityQueryMutation()
+  const {
+    mutateAsync: executeQueryMutation,
+    reset: resetQueryMutation,
+    isPending: isExecuting,
+    data: mutationResult,
+    error: queryError,
+  } = queryMutation
+
+  const activeResult = mutationResult ?? null
 
   const shapesById = useMemo(() => {
     const map = new Map<string, DrawnShapeItem>()
@@ -144,22 +142,16 @@ export function QueryFilterProvider({ children }: { children: ReactNode }) {
   )
 
   const runQuery = useCallback(async () => {
-    setIsExecuting(true)
     try {
-      const response = await executeMockAdvancedQuery(
-        queryPayload,
-        datasets,
-        shapesById
-      )
-      setActiveResult(response)
-    } finally {
-      setIsExecuting(false)
+      await executeQueryMutation(queryPayload)
+    } catch {
+      // Error state is exposed via queryError from React Query mutation
     }
-  }, [queryPayload, datasets, shapesById])
+  }, [executeQueryMutation, queryPayload])
 
   const clearFilter = useCallback(() => {
-    setActiveResult(null)
-  }, [])
+    resetQueryMutation()
+  }, [resetQueryMutation])
 
   const resetAll = useCallback(() => {
     setTargetState('all')
@@ -169,8 +161,8 @@ export function QueryFilterProvider({ children }: { children: ReactNode }) {
     setFilterShape(null)
     setShapeOperator('within')
     setFilterDrawMode(null)
-    setActiveResult(null)
-  }, [])
+    resetQueryMutation()
+  }, [resetQueryMutation])
 
   const isFilterActive = activeResult !== null
 
@@ -231,6 +223,7 @@ export function QueryFilterProvider({ children }: { children: ReactNode }) {
       setFilterDrawMode,
       queryPayload,
       isExecuting,
+      queryError,
       activeResult,
       isFilterActive,
       activeRuleCount,
@@ -254,6 +247,7 @@ export function QueryFilterProvider({ children }: { children: ReactNode }) {
       filterDrawMode,
       queryPayload,
       isExecuting,
+      queryError,
       activeResult,
       isFilterActive,
       activeRuleCount,

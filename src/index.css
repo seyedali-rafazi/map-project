@@ -2113,3 +2113,54 @@ html[lang='fa'] .sql-code {
   height: 100%;
   display: block;
 }
+
+/* React Query Refresh / Loading / Error States */
+@keyframes rq-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.circle-action-btn.is-spinning svg {
+  animation: rq-spin 0.85s linear infinite;
+}
+
+.circle-action-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.drawer-error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #f87171;
+}
+
+.drawer-retry-btn {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  background: rgba(248, 113, 113, 0.12);
+  color: #fca5a5;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.drawer-retry-btn:hover {
+  background: rgba(248, 113, 113, 0.22);
+  border-color: rgba(248, 113, 113, 0.65);
+}
+
+.flt-error-line {
+  font-size: 0.74rem;
+  color: #f87171;
+  font-weight: 500;
+  text-align: center;
+}

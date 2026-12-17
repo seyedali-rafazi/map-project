@@ -107,5 +107,5 @@ export interface AdvancedQueryResponse {
   items: MatchedEntityItem[]
   executedAt: string
   durationMs: number
-  source: 'frontend-sample'
+  source: 'frontend-sample' | 'mock' | 'api'
 }
