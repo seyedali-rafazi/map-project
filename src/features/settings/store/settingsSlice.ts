@@ -19,7 +19,6 @@ const initialState: SettingsState = {
   coordinateFormat: 'DD',
   showScaleBar: true,
   showGraticule: false,
-  enableClustering: true,
   viewportLoading: true,
   osmLayers: {
     earth: true,
@@ -101,12 +100,6 @@ const settingsSlice = createSlice({
     toggleGraticule(state) {
       state.showGraticule = !state.showGraticule
     },
-    setEnableClustering(state, action: PayloadAction<boolean>) {
-      state.enableClustering = action.payload
-    },
-    toggleClustering(state) {
-      state.enableClustering = !state.enableClustering
-    },
     setViewportLoading(state, action: PayloadAction<boolean>) {
       state.viewportLoading = action.payload
     },
@@ -152,8 +145,6 @@ export const {
   toggleScaleBar,
   setShowGraticule,
   toggleGraticule,
-  setEnableClustering,
-  toggleClustering,
   setViewportLoading,
   toggleViewportLoading,
   setOsmLayers,

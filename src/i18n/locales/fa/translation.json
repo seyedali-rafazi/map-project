@@ -129,7 +129,6 @@
       "coordinateFormat": "فرمت مختصات",
       "scaleBar": "نمایش خط مقیاس",
       "graticule": "نمایش شبکه مختصات",
-      "clustering": "خوشه‌بندی نقاط (زوم پایین)",
       "viewportLoading": "بارگذاری بر اساس محدوده دید (BBox)"
     },
     "layers": {

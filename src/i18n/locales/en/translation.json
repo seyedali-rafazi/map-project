@@ -129,7 +129,6 @@
       "coordinateFormat": "Coordinate Format",
       "scaleBar": "Show Scale Bar",
       "graticule": "Show Graticule Grid",
-      "clustering": "Point Clustering (Low Zoom)",
       "viewportLoading": "Viewport Loading (BBox)"
     },
     "layers": {

@@ -19,8 +19,6 @@ export const selectShowScaleBar = (state: RootState) =>
   state.settings.showScaleBar ?? true
 export const selectShowGraticule = (state: RootState) =>
   state.settings.showGraticule ?? false
-export const selectEnableClustering = (state: RootState) =>
-  state.settings.enableClustering ?? true
 export const selectViewportLoading = (state: RootState) =>
   state.settings.viewportLoading ?? true
 export const selectOsmLayers = (state: RootState) => state.settings.osmLayers

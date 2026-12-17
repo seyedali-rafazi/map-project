@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 import { useAppDispatch, useAppSelector } from '../../../app/store/hooks'
 import type {
@@ -38,7 +38,6 @@ export function MapItemPopup({ map }: MapItemPopupProps) {
       ? getEntityData(selectedEntity.category, selectedEntity.id)
       : null)
 
-  const skipCloseRef = useRef(false)
   const [screenPos, setScreenPos] = useState<{ left: number; top: number } | null>(
     null
   )
@@ -73,25 +72,6 @@ export function MapItemPopup({ map }: MapItemPopupProps) {
       map.off('resize', updatePos)
     }
   }, [map, selectedEntity, activeData])
-
-  useEffect(() => {
-    if (!map || !selectedEntity) return
-    skipCloseRef.current = true
-    const timer = window.setTimeout(() => {
-      skipCloseRef.current = false
-    }, 150)
-
-    const handleMapClick = () => {
-      if (skipCloseRef.current) return
-      dispatch(clearSelectedEntity())
-    }
-
-    map.on('click', handleMapClick)
-    return () => {
-      window.clearTimeout(timer)
-      map.off('click', handleMapClick)
-    }
-  }, [map, selectedEntity, dispatch])
 
   if (!selectedEntity || !activeData || !screenPos) return null
 

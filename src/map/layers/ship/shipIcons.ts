@@ -1,6 +1,4 @@
-import type { Map as MapLibreMap } from 'maplibre-gl'
 import type { ShipEntity } from '../../../shared/types/entities'
-import { registerSvgIcon } from '../../core/svgToMapImage'
 
 export type ShipVisualCategory =
   | 'tanker'
@@ -28,7 +26,7 @@ export const SHIP_CATEGORY_PALETTE: Record<ShipVisualCategory, ShipPaletteEntry>
   other: { fill: '#CBD5E1', stroke: '#475569', accent: '#94A3B8', label: 'Other' },
 }
 
-const ALL_SHIP_CATEGORIES = Object.keys(
+export const ALL_SHIP_CATEGORIES = Object.keys(
   SHIP_CATEGORY_PALETTE
 ) as ShipVisualCategory[]
 
@@ -129,38 +127,16 @@ export function resolveShipVisual(
   }
 }
 
-function buildMovingShipSvg(fill: string, stroke: string): string {
+export function buildMovingShipSvg(fill: string, stroke: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <path d="M64 10 L102 112 L64 84 L26 112 Z"
         fill="${fill}" fill-opacity="0.94" stroke="${stroke}" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="8"/>
 </svg>`
 }
 
-function buildStationaryShipSvg(fill: string, stroke: string): string {
+export function buildStationaryShipSvg(fill: string, stroke: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <circle cx="64" cy="64" r="25"
           fill="${fill}" fill-opacity="0.94" stroke="${stroke}" stroke-width="7.5"/>
 </svg>`
-}
-
-export async function ensureShipIcons(map: MapLibreMap): Promise<void> {
-  const tasks: Promise<void>[] = []
-  for (const cat of ALL_SHIP_CATEGORIES) {
-    const { fill, stroke } = SHIP_CATEGORY_PALETTE[cat]
-    tasks.push(
-      registerSvgIcon(
-        map,
-        getShipIconId(cat, false),
-        buildMovingShipSvg(fill, stroke),
-        128
-      ),
-      registerSvgIcon(
-        map,
-        getShipIconId(cat, true),
-        buildStationaryShipSvg(fill, stroke),
-        128
-      )
-    )
-  }
-  await Promise.all(tasks)
 }

@@ -26,7 +26,6 @@ export interface SettingsState {
   coordinateFormat: CoordinateFormat
   showScaleBar: boolean
   showGraticule: boolean
-  enableClustering: boolean
   viewportLoading: boolean
   osmLayers: OsmLayersState
   layers: Record<LayerCategory, LayerDisplaySettings>

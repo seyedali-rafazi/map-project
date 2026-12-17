@@ -38,6 +38,7 @@ function getFirstOverlayAnchorLayerId(map: MapLibreMap): string | undefined {
       if (
         lyr.id.startsWith(DAY_NIGHT_PREFIX) ||
         lyr.id === BRIGHTNESS_LAYER_ID ||
+        lyr.id.startsWith('deck-maplibre-layer-group') ||
         lyr.id.startsWith('ase-') ||
         lyr.id.startsWith('mlt-draw-')
       ) {

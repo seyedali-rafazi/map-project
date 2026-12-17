@@ -15,6 +15,7 @@ export function getFirstForegroundLayerId(
     for (const lyr of styleLayers) {
       if (
         (includeBrightness && lyr.id === BRIGHTNESS_LAYER_ID) ||
+        lyr.id.startsWith('deck-maplibre-layer-group') ||
         lyr.id.startsWith('ase-') ||
         lyr.id.startsWith('mlt-draw-')
       ) {

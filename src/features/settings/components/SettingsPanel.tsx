@@ -5,7 +5,6 @@ import type { LayerCategory } from '../../../shared/types/entities'
 import { LAYER_ACCORDIONS } from '../constants/settingsConfig'
 import {
   selectCoordinateFormat,
-  selectEnableClustering,
   selectLanguage,
   selectLayerDisplaySettings,
   selectShowGraticule,
@@ -16,7 +15,6 @@ import {
   setCoordinateFormat,
   setLanguage,
   setLayerIconSize,
-  toggleClustering,
   toggleGraticule,
   toggleLayerLabels,
   toggleScaleBar,
@@ -33,7 +31,6 @@ export function SettingsPanel() {
   const coordinateFormat = useAppSelector(selectCoordinateFormat)
   const showScaleBar = useAppSelector(selectShowScaleBar)
   const showGraticule = useAppSelector(selectShowGraticule)
-  const enableClustering = useAppSelector(selectEnableClustering)
   const viewportLoading = useAppSelector(selectViewportLoading)
   const isRtl = isRtlLanguage(activeLang)
 
@@ -65,12 +62,10 @@ export function SettingsPanel() {
           coordinateFormat={coordinateFormat}
           showScaleBar={showScaleBar}
           showGraticule={showGraticule}
-          enableClustering={enableClustering}
           viewportLoading={viewportLoading}
           onCoordinateFormatChange={(fmt) => dispatch(setCoordinateFormat(fmt))}
           onToggleScaleBar={() => dispatch(toggleScaleBar())}
           onToggleGraticule={() => dispatch(toggleGraticule())}
-          onToggleClustering={() => dispatch(toggleClustering())}
           onToggleViewportLoading={() => dispatch(toggleViewportLoading())}
         />
 

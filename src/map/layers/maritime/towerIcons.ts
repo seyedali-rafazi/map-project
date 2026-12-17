@@ -1,7 +1,4 @@
-import type { Map as MapLibreMap } from 'maplibre-gl'
-import { registerSvgIcon } from '../../core/svgToMapImage'
-
-const TOWER_ACTIVE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+export const TOWER_ACTIVE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <defs>
     <linearGradient id="twr-bg-a" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#8B5CF6"/>
@@ -18,7 +15,7 @@ const TOWER_ACTIVE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="128" he
   <rect x="47" y="87" width="34" height="5" rx="2.5" fill="#FFFFFF"/>
 </svg>`
 
-const TOWER_STANDBY_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+export const TOWER_STANDBY_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <defs>
     <linearGradient id="twr-bg-s" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#64748B"/>
@@ -37,10 +34,3 @@ const TOWER_STANDBY_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="128" h
 
 export const TOWER_ACTIVE_ICON_ID = 'ase-tower-active'
 export const TOWER_STANDBY_ICON_ID = 'ase-tower-standby'
-
-export async function ensureTowerIcons(map: MapLibreMap): Promise<void> {
-  await Promise.all([
-    registerSvgIcon(map, TOWER_ACTIVE_ICON_ID, TOWER_ACTIVE_SVG, 128),
-    registerSvgIcon(map, TOWER_STANDBY_ICON_ID, TOWER_STANDBY_SVG, 128),
-  ])
-}

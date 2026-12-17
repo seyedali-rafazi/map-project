@@ -9,12 +9,10 @@ export interface MapDisplayCardProps {
   coordinateFormat: CoordinateFormat
   showScaleBar: boolean
   showGraticule: boolean
-  enableClustering: boolean
   viewportLoading: boolean
   onCoordinateFormatChange: (fmt: CoordinateFormat) => void
   onToggleScaleBar: () => void
   onToggleGraticule: () => void
-  onToggleClustering: () => void
   onToggleViewportLoading: () => void
 }
 
@@ -22,12 +20,10 @@ export function MapDisplayCard({
   coordinateFormat,
   showScaleBar,
   showGraticule,
-  enableClustering,
   viewportLoading,
   onCoordinateFormatChange,
   onToggleScaleBar,
   onToggleGraticule,
-  onToggleClustering,
   onToggleViewportLoading,
 }: MapDisplayCardProps) {
   const { t } = useTranslation()
@@ -44,12 +40,6 @@ export function MapDisplayCard({
       label: t('settings.mapDisplay.graticule'),
       checked: showGraticule,
       onToggle: onToggleGraticule,
-    },
-    {
-      id: 'clustering',
-      label: t('settings.mapDisplay.clustering'),
-      checked: enableClustering,
-      onToggle: onToggleClustering,
     },
     {
       id: 'viewportLoading',

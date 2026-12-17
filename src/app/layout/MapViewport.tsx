@@ -7,6 +7,7 @@ import {
   selectEntity,
   selectFocusRequest,
   selectIsEntityVisibleFn,
+  selectSelectedEntity,
   useEntityLookup,
 } from '../../features/entities'
 import {
@@ -22,7 +23,6 @@ import {
   cycleCoordinateFormat,
   selectCategoryLabelsMap,
   selectCoordinateFormat,
-  selectEnableClustering,
   selectLayerDisplaySettings,
   selectMapBrightness,
   selectMapProjection,
@@ -103,7 +103,6 @@ export function MapViewport({
   const coordinateFormat = useAppSelector(selectCoordinateFormat)
   const showScaleBar = useAppSelector(selectShowScaleBar)
   const showGraticule = useAppSelector(selectShowGraticule)
-  const enableClustering = useAppSelector(selectEnableClustering)
   const viewportLoading = useAppSelector(selectViewportLoading)
   const osmLayers = useAppSelector(selectOsmLayers)
   const layerSettings = useAppSelector(selectLayerDisplaySettings)
@@ -112,6 +111,7 @@ export function MapViewport({
   // Entities UI (Redux) + Server Entities (TanStack Query)
   const categoryEnabled = useAppSelector(selectCategoryEnabled)
   const isItemVisible = useAppSelector(selectIsEntityVisibleFn)
+  const selectedEntity = useAppSelector(selectSelectedEntity)
   const focusRequest = useAppSelector(selectFocusRequest)
   const { aircrafts, airports, ships, maritimeTowers, getEntityData } =
     useEntityLookup()
@@ -268,8 +268,9 @@ export function MapViewport({
       categoryLabels,
       layerSettings,
       isItemVisible: effectiveIsItemVisible,
+      selectedEntity,
       theme,
-      enableClustering,
+      projection,
     }),
     [
       aircrafts,
@@ -280,8 +281,9 @@ export function MapViewport({
       categoryLabels,
       layerSettings,
       effectiveIsItemVisible,
+      selectedEntity,
       theme,
-      enableClustering,
+      projection,
     ]
   )
 
@@ -292,11 +294,16 @@ export function MapViewport({
     [dispatch]
   )
 
+  const handleClearSelection = useCallback(() => {
+    dispatch(clearSelectedEntity())
+  }, [dispatch])
+
   useEntityLayersSync({
     map: mapInstance,
     syncInput,
     isAnyDrawActive: Boolean(activeTool || filterDrawMode),
     onSelectEntity: handleSelectEntity,
+    onClearSelection: handleClearSelection,
     focusRequest,
     getEntityData,
   })

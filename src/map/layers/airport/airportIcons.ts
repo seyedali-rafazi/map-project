@@ -1,6 +1,3 @@
-import type { Map as MapLibreMap } from 'maplibre-gl'
-import { registerSvgIcon } from '../../core/svgToMapImage'
-
 export const AIRPORT_PIN_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <defs>
     <linearGradient id="ap-bg" x1="0" y1="0" x2="0" y2="1">
@@ -19,7 +16,3 @@ export const AIRPORT_PIN_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1
 </svg>`
 
 export const AIRPORT_ICON_ID = 'ase-airport-pin'
-
-export async function ensureAirportIcon(map: MapLibreMap): Promise<void> {
-  await registerSvgIcon(map, AIRPORT_ICON_ID, AIRPORT_PIN_SVG, 128)
-}
