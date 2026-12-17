@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { Circle, Square, Pentagon, RotateCcw, Search, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useMapLayers } from '../context/MapLayersContext'
 import { useQueryFilter } from '../context/QueryFilterContext'
 import {
@@ -10,6 +11,7 @@ import {
 import type { QueryTarget, SpatialShapeType } from '../query/queryTypes'
 
 export default function FilterPanel() {
+  const { t } = useTranslation()
   const { aircrafts, airports, ships, maritimeTowers } = useMapLayers()
 
   const {
@@ -56,7 +58,7 @@ export default function FilterPanel() {
         {/* Type Selector */}
         <div className="flt-field">
           <label className="flt-label" htmlFor="flt-type-select">
-            Type
+            {t('filter.type')}
           </label>
           <select
             id="flt-type-select"
@@ -66,7 +68,7 @@ export default function FilterPanel() {
           >
             {TARGET_TYPE_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
-                {opt.label}
+                {t(`filter.targets.${opt.value}`, { defaultValue: opt.label })}
               </option>
             ))}
           </select>
@@ -75,7 +77,7 @@ export default function FilterPanel() {
         {/* Keyword Search */}
         <div className="flt-field">
           <label className="flt-label" htmlFor="flt-keyword-input">
-            Keyword
+            {t('filter.keyword')}
           </label>
           <div className="flt-search-wrap">
             <Search size={14} className="flt-search-icon" />
@@ -83,7 +85,7 @@ export default function FilterPanel() {
               id="flt-keyword-input"
               type="text"
               className="flt-control flt-control-search"
-              placeholder="Name, callsign, code..."
+              placeholder={t('filter.keywordPlaceholder')}
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
             />
@@ -92,12 +94,16 @@ export default function FilterPanel() {
 
         {/* Dynamic Select & Range Fields */}
         {formFields.map((field) => {
+          const fieldLabel = t(`filter.fields.${field.key}`, {
+            defaultValue: field.label,
+          })
+
           if (field.kind === 'select') {
             const options = getFieldUniqueValues(target, field.key, datasets)
             return (
               <div key={field.key} className="flt-field">
                 <label className="flt-label" htmlFor={`flt-${field.key}`}>
-                  {field.label}
+                  {fieldLabel}
                 </label>
                 <select
                   id={`flt-${field.key}`}
@@ -105,7 +111,7 @@ export default function FilterPanel() {
                   value={selectValues[field.key] ?? ''}
                   onChange={(e) => setSelectValue(field.key, e.target.value)}
                 >
-                  <option value="">All</option>
+                  <option value="">{t('filter.all')}</option>
                   {options.map((opt) => (
                     <option key={opt} value={opt}>
                       {opt}
@@ -118,17 +124,20 @@ export default function FilterPanel() {
 
           if (field.kind === 'range') {
             const current = rangeValues[field.key] ?? { min: '', max: '' }
+            const translatedUnit = field.unit
+              ? t(`filter.units.${field.unit}`, { defaultValue: field.unit })
+              : ''
             return (
               <div key={field.key} className="flt-field">
                 <label className="flt-label">
-                  {field.label}
-                  {field.unit ? ` (${field.unit})` : ''}
+                  {fieldLabel}
+                  {translatedUnit ? ` (${translatedUnit})` : ''}
                 </label>
                 <div className="flt-range-row">
                   <input
                     type="number"
                     className="flt-control"
-                    placeholder="Min"
+                    placeholder={t('filter.min')}
                     value={current.min}
                     onChange={(e) =>
                       setRangeValue(field.key, 'min', e.target.value)
@@ -137,7 +146,7 @@ export default function FilterPanel() {
                   <input
                     type="number"
                     className="flt-control"
-                    placeholder="Max"
+                    placeholder={t('filter.max')}
                     value={current.max}
                     onChange={(e) =>
                       setRangeValue(field.key, 'max', e.target.value)
@@ -153,9 +162,9 @@ export default function FilterPanel() {
 
         <div className="flt-divider" />
 
-        {/* Direct Map Area Draw (no modal, no colors) */}
+        {/* Direct Map Area Draw */}
         <div className="flt-field">
-          <label className="flt-label">Area</label>
+          <label className="flt-label">{t('filter.area')}</label>
 
           <div className="flt-area-tools">
             <button
@@ -164,10 +173,10 @@ export default function FilterPanel() {
                 filterDrawMode === 'circle' ? 'is-active' : ''
               }`}
               onClick={() => toggleDrawMode('circle')}
-              title="Click center then radius on map"
+              title={t('filter.circleHint')}
             >
               <Circle size={13} />
-              <span>Circle</span>
+              <span>{t('filter.circle')}</span>
             </button>
             <button
               type="button"
@@ -175,10 +184,10 @@ export default function FilterPanel() {
                 filterDrawMode === 'rectangle' ? 'is-active' : ''
               }`}
               onClick={() => toggleDrawMode('rectangle')}
-              title="Click two corners on map"
+              title={t('filter.rectHint')}
             >
               <Square size={13} />
-              <span>Rect</span>
+              <span>{t('filter.rect')}</span>
             </button>
             <button
               type="button"
@@ -186,10 +195,10 @@ export default function FilterPanel() {
                 filterDrawMode === 'polygon' ? 'is-active' : ''
               }`}
               onClick={() => toggleDrawMode('polygon')}
-              title="Click points, double-click to finish"
+              title={t('filter.polygonHint')}
             >
               <Pentagon size={13} />
-              <span>Polygon</span>
+              <span>{t('filter.polygon')}</span>
             </button>
           </div>
 
@@ -201,13 +210,17 @@ export default function FilterPanel() {
                   type="button"
                   className="flt-shape-clear"
                   onClick={clearFilterShape}
-                  title="Remove area"
+                  title={t('filter.removeArea')}
                 >
                   <X size={13} />
                 </button>
               </div>
 
-              <div className="flt-mode-switch" role="group" aria-label="Area mode">
+              <div
+                className="flt-mode-switch"
+                role="group"
+                aria-label={t('filter.areaMode')}
+              >
                 <button
                   type="button"
                   className={`flt-mode-btn is-within ${
@@ -215,7 +228,7 @@ export default function FilterPanel() {
                   }`}
                   onClick={() => setShapeOperator('within')}
                 >
-                  Inside
+                  {t('filter.inside')}
                 </button>
                 <button
                   type="button"
@@ -224,7 +237,7 @@ export default function FilterPanel() {
                   }`}
                   onClick={() => setShapeOperator('outside')}
                 >
-                  Exclude
+                  {t('filter.exclude')}
                 </button>
               </div>
             </>
@@ -236,7 +249,9 @@ export default function FilterPanel() {
       <div className="flt-footer">
         {isFilterActive && activeResult && (
           <div className="flt-result-line">
-            <span>{activeResult.totalMatched} matched</span>
+            <span>
+              {t('filter.matched', { count: activeResult.totalMatched })}
+            </span>
           </div>
         )}
 
@@ -246,13 +261,13 @@ export default function FilterPanel() {
             className="flt-apply-btn"
             disabled={isExecuting}
           >
-            {isExecuting ? 'Filtering...' : 'Apply Filter'}
+            {isExecuting ? t('filter.filtering') : t('filter.applyFilter')}
           </button>
           <button
             type="button"
             className="flt-reset-btn"
             onClick={resetAll}
-            title="Reset filter"
+            title={t('filter.resetFilter')}
           >
             <RotateCcw size={14} />
           </button>

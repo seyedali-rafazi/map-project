@@ -3,6 +3,7 @@ import * as maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import { X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import {
   FLAT_SKY_SPEC,
   GLOBE_SKY_SPEC,
@@ -77,6 +78,7 @@ export default function Map({
   layersState,
   setLayersState,
 }: MapProps) {
+  const { t } = useTranslation()
   const mapContainer = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<maplibregl.Map | null>(null)
   const isFirstThemeRef = useRef(true)
@@ -544,25 +546,25 @@ export default function Map({
     () => [
       {
         id: 'export-geojson',
-        label: 'Export GeoJSON',
+        label: t('map.exportGeoJson'),
         variant: 'contained',
         onClick: ({ tool, feature }: { tool: string; feature?: unknown }) => {
           if (!feature) return
           downloadGeoJSON(feature, `${tool}-${Date.now()}.geojson`)
-          toast.success('Exported GeoJSON file')
+          toast.success(t('map.exportedGeoJson'))
         },
       },
       {
         id: 'copy-coords',
-        label: 'Copy Coords',
+        label: t('map.copyCoords'),
         variant: 'outlined',
         onClick: ({ coordinates }: { coordinates?: unknown }) => {
           copyToClipboard(JSON.stringify(coordinates))
-          toast.success('Coordinates copied to clipboard')
+          toast.success(t('map.coordsCopied'))
         },
       },
     ],
-    []
+    [t]
   )
 
   const toolsSurfaceColor =
@@ -580,12 +582,12 @@ export default function Map({
       {isFilterActive && activeResult && (
         <div className="map-filter-banner">
           <span className="map-filter-banner-dot" />
-          <span>{activeResult.totalMatched} matched</span>
+          <span>{t('filter.matched', { count: activeResult.totalMatched })}</span>
           <button
             type="button"
             className="map-filter-banner-close"
             onClick={clearFilter}
-            title="Clear filter"
+            title={t('filter.clearFilter')}
           >
             <X size={13} />
           </button>

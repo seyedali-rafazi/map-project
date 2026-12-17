@@ -1,5 +1,6 @@
 import { useState, useEffect, type FormEvent } from 'react'
 import { X, MapPin, Check, Copy } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 export interface NewPlacePayload {
   id: number
@@ -22,6 +23,7 @@ export default function PlaceModal({
   initialCoords,
   onAddPlace,
 }: PlaceModalProps) {
+  const { t } = useTranslation()
   const [name, setName] = useState('')
   const [category, setCategory] = useState('city')
   const [lng, setLng] = useState('')
@@ -67,7 +69,7 @@ export default function PlaceModal({
         <div className="modal-header">
           <div className="modal-title-row">
             <MapPin size={20} className="modal-icon" />
-            <h2>Add New Location</h2>
+            <h2>{t('placeModal.addNewLocation')}</h2>
           </div>
           <button type="button" className="modal-close-btn" onClick={onClose}>
             <X size={18} />
@@ -76,10 +78,10 @@ export default function PlaceModal({
 
         <form onSubmit={handleSubmit} className="modal-form">
           <div className="form-group">
-            <label>Place Name</label>
+            <label>{t('placeModal.placeName')}</label>
             <input
               type="text"
-              placeholder="e.g. Isfahan, Shiraz, Istanbul..."
+              placeholder={t('placeModal.placeNamePlaceholder')}
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
@@ -89,23 +91,23 @@ export default function PlaceModal({
           </div>
 
           <div className="form-group">
-            <label>Category</label>
+            <label>{t('placeModal.category')}</label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               className="form-select"
             >
-              <option value="city">City</option>
-              <option value="capital">Capital</option>
-              <option value="landmark">Landmark / POI</option>
-              <option value="port">Port / Harbor</option>
-              <option value="airport">Airport</option>
+              <option value="city">{t('placeModal.categories.city')}</option>
+              <option value="capital">{t('placeModal.categories.capital')}</option>
+              <option value="landmark">{t('placeModal.categories.landmark')}</option>
+              <option value="port">{t('placeModal.categories.port')}</option>
+              <option value="airport">{t('placeModal.categories.airport')}</option>
             </select>
           </div>
 
           <div className="form-row">
             <div className="form-group">
-              <label>Longitude (°E)</label>
+              <label>{t('placeModal.longitude')}</label>
               <input
                 type="number"
                 step="any"
@@ -116,7 +118,7 @@ export default function PlaceModal({
               />
             </div>
             <div className="form-group">
-              <label>Latitude (°N)</label>
+              <label>{t('placeModal.latitude')}</label>
               <input
                 type="number"
                 step="any"
@@ -130,25 +132,29 @@ export default function PlaceModal({
 
           <div className="sql-preview-box">
             <div className="sql-header">
-              <span>PostGIS SQL Equivalent</span>
+              <span>{t('placeModal.sqlEquivalent')}</span>
               <button
                 type="button"
                 className="copy-sql-btn"
                 onClick={handleCopySql}
               >
                 {copied ? <Check size={12} /> : <Copy size={12} />}
-                <span>{copied ? 'Copied' : 'Copy SQL'}</span>
+                <span>
+                  {copied ? t('placeModal.copied') : t('placeModal.copySql')}
+                </span>
               </button>
             </div>
-            <pre className="sql-code">{sqlQuery}</pre>
+            <pre className="sql-code" dir="ltr">
+              {sqlQuery}
+            </pre>
           </div>
 
           <div className="modal-actions">
             <button type="button" className="btn-cancel" onClick={onClose}>
-              Cancel
+              {t('placeModal.cancel')}
             </button>
             <button type="submit" className="btn-submit">
-              Add Place to Map
+              {t('placeModal.addPlace')}
             </button>
           </div>
         </form>

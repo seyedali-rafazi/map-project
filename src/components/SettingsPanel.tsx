@@ -6,15 +6,18 @@ import {
   RadioTower,
   ChevronUp,
   ChevronDown,
+  Languages,
 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { setLayerIconSize, toggleLayerLabels } from '../store/settingsSlice'
+import { isRtlLanguage, setAppLanguage, type AppLanguage } from '../i18n'
 import type { LayerCategory } from '../types/entities'
 
 interface AccordionConfig {
   category: LayerCategory
-  title: string
-  toggleLabel: string
+  titleKey: string
+  toggleLabelKey: string
   minSize: number
   maxSize: number
   icon: ReactNode
@@ -23,32 +26,32 @@ interface AccordionConfig {
 const LAYER_ACCORDIONS: AccordionConfig[] = [
   {
     category: 'aircrafts',
-    title: 'Airplane Settings',
-    toggleLabel: 'Show altitude labels',
+    titleKey: 'settings.layers.aircrafts.title',
+    toggleLabelKey: 'settings.layers.aircrafts.toggleLabel',
     minSize: 16,
     maxSize: 56,
     icon: <Plane size={17} />,
   },
   {
     category: 'airports',
-    title: 'Airport Settings',
-    toggleLabel: 'Show IATA labels',
+    titleKey: 'settings.layers.airports.title',
+    toggleLabelKey: 'settings.layers.airports.toggleLabel',
     minSize: 16,
     maxSize: 48,
     icon: <Building2 size={17} />,
   },
   {
     category: 'ships',
-    title: 'Ship Settings',
-    toggleLabel: 'Show vessel labels',
+    titleKey: 'settings.layers.ships.title',
+    toggleLabelKey: 'settings.layers.ships.toggleLabel',
     minSize: 14,
     maxSize: 48,
     icon: <Ship size={17} />,
   },
   {
     category: 'maritimeTowers',
-    title: 'Tower Settings',
-    toggleLabel: 'Show station labels',
+    titleKey: 'settings.layers.maritimeTowers.title',
+    toggleLabelKey: 'settings.layers.maritimeTowers.toggleLabel',
     minSize: 14,
     maxSize: 48,
     icon: <RadioTower size={17} />,
@@ -56,8 +59,11 @@ const LAYER_ACCORDIONS: AccordionConfig[] = [
 ]
 
 export default function SettingsPanel() {
+  const { t, i18n } = useTranslation()
   const dispatch = useAppDispatch()
   const layerSettings = useAppSelector((state) => state.settings.layers)
+  const isRtl = isRtlLanguage(i18n.language)
+  const activeLang: AppLanguage = isRtl ? 'fa' : 'en'
 
   const [expandedMap, setExpandedMap] = useState<Record<LayerCategory, boolean>>({
     aircrafts: true,
@@ -73,9 +79,44 @@ export default function SettingsPanel() {
     }))
   }
 
+  const sliderDirection = isRtl ? 'to left' : 'to right'
+
   return (
     <div className="drawer-body ase-settings-scroll">
       <div className="ase-settings-stack">
+        {/* Language Switcher Card */}
+        <div className="ase-accordion-card ase-lang-card">
+          <div className="ase-lang-header">
+            <span className="ase-accordion-title-group">
+              <span className="ase-accordion-icon">
+                <Languages size={17} />
+              </span>
+              <span className="ase-accordion-title">
+                {t('settings.language.title')}
+              </span>
+            </span>
+          </div>
+          <div className="ase-lang-options" role="group" aria-label={t('settings.language.title')}>
+            <button
+              type="button"
+              className={`ase-lang-option ${activeLang === 'en' ? 'is-active' : ''}`}
+              onClick={() => void setAppLanguage('en')}
+              aria-pressed={activeLang === 'en'}
+            >
+              {t('settings.language.en')}
+            </button>
+            <button
+              type="button"
+              className={`ase-lang-option ${activeLang === 'fa' ? 'is-active' : ''}`}
+              onClick={() => void setAppLanguage('fa')}
+              aria-pressed={activeLang === 'fa'}
+            >
+              {t('settings.language.fa')}
+            </button>
+          </div>
+        </div>
+
+        {/* Layer Display Accordions */}
         {LAYER_ACCORDIONS.map((item) => {
           const isOpen = expandedMap[item.category]
           const current = layerSettings[item.category]
@@ -93,7 +134,7 @@ export default function SettingsPanel() {
               >
                 <span className="ase-accordion-title-group">
                   <span className="ase-accordion-icon">{item.icon}</span>
-                  <span className="ase-accordion-title">{item.title}</span>
+                  <span className="ase-accordion-title">{t(item.titleKey)}</span>
                 </span>
                 <span className="ase-accordion-chevron">
                   {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -104,7 +145,7 @@ export default function SettingsPanel() {
                 <div className="ase-accordion-body">
                   <div className="ase-slider-group">
                     <div className="ase-slider-label">
-                      Icon size: {current.iconSize}px
+                      {t('settings.iconSize', { size: current.iconSize })}
                     </div>
                     <input
                       type="range"
@@ -122,7 +163,7 @@ export default function SettingsPanel() {
                       }
                       className="ase-range-slider"
                       style={{
-                        background: `linear-gradient(to right, #1976d2 0%, #1976d2 ${progress}%, rgba(25, 118, 210, 0.28) ${progress}%, rgba(25, 118, 210, 0.28) 100%)`,
+                        background: `linear-gradient(${sliderDirection}, #38a1f3 0%, #38a1f3 ${progress}%, rgba(56, 161, 243, 0.28) ${progress}%, rgba(56, 161, 243, 0.28) 100%)`,
                       }}
                     />
                   </div>
@@ -137,7 +178,9 @@ export default function SettingsPanel() {
                     >
                       <span className="ase-pill-switch-thumb" />
                     </button>
-                    <span className="ase-toggle-label">{item.toggleLabel}</span>
+                    <span className="ase-toggle-label">
+                      {t(item.toggleLabelKey)}
+                    </span>
                   </label>
                 </div>
               )}

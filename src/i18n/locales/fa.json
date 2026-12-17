@@ -1,0 +1,196 @@
+{
+  "sidebar": {
+    "ariaLabel": "ناوبری نوار کناری",
+    "primaryRailAriaLabel": "نوار ابزار اصلی",
+    "sections": {
+      "pages": "صفحات",
+      "map": "نقشه",
+      "account": "حساب"
+    },
+    "items": {
+      "home": "خانه",
+      "layers": "لایه‌ها",
+      "filter": "فیلتر",
+      "globe": "کره",
+      "setting": "تنظیمات",
+      "switchLanguage": "English"
+    },
+    "tooltips": {
+      "home": "خانه (بستن پنل)",
+      "layers": "مدیریت لایه‌های نقشه",
+      "filter": "فیلتر پیشرفته",
+      "globeTo2d": "تغییر به نقشه تخت دوبعدی",
+      "globeTo3d": "تغییر به حالت کره سه‌بعدی",
+      "setting": "تنظیمات",
+      "switchLanguage": "Switch language to English"
+    },
+    "badges": {
+      "globe3d": "3D"
+    },
+    "closePanel": "بستن پنل"
+  },
+  "layers": {
+    "categories": {
+      "aircrafts": "هواپیماها",
+      "aircraftsShort": "هواپیما",
+      "airports": "فرودگاه‌ها",
+      "airportsShort": "فرودگاه",
+      "ships": "کشتی‌ها",
+      "shipsShort": "کشتی",
+      "maritimeTowers": "برج‌های دریایی",
+      "maritimeTowersShort": "برج‌ها"
+    },
+    "showCategory": "نمایش {{category}}",
+    "showAll": "نمایش همه موارد",
+    "hideAll": "مخفی کردن همه موارد",
+    "toggleLabels": "نمایش/مخفی کردن برچسب‌های نقشه",
+    "searchPlaceholder": "جستجوی {{category}}...",
+    "noItemsFound": "موردی در {{category}} یافت نشد",
+    "showItem": "نمایش مورد",
+    "hideItem": "مخفی کردن مورد",
+    "selected": "انتخاب‌شده",
+    "alt": "ارتفاع",
+    "runways": "باند",
+    "range": "برد"
+  },
+  "filter": {
+    "type": "نوع",
+    "keyword": "کلیدواژه",
+    "keywordPlaceholder": "نام، شناسه پرواز، کد...",
+    "all": "همه",
+    "min": "حداقل",
+    "max": "حداکثر",
+    "area": "محدوده",
+    "areaMode": "حالت محدوده",
+    "circle": "دایره",
+    "rect": "مستطیل",
+    "polygon": "چندضلعی",
+    "circleHint": "ابتدا مرکز و سپس شعاع را روی نقشه کلیک کنید",
+    "rectHint": "دو گوشه را روی نقشه کلیک کنید",
+    "polygonHint": "نقاط را کلیک کنید و برای پایان دابل‌کلیک کنید",
+    "removeArea": "حذف محدوده",
+    "inside": "داخل محدوده",
+    "exclude": "خارج محدوده",
+    "matched": "{{count}} مورد یافت شد",
+    "filtering": "در حال فیلتر...",
+    "applyFilter": "اعمال فیلتر",
+    "resetFilter": "بازنشانی فیلتر",
+    "clearFilter": "پاک کردن فیلتر",
+    "targets": {
+      "all": "همه انواع",
+      "aircrafts": "هواپیماها",
+      "airports": "فرودگاه‌ها",
+      "ships": "کشتی‌ها",
+      "maritimeTowers": "برج‌های دریایی"
+    },
+    "fields": {
+      "status": "وضعیت",
+      "category": "دسته‌بندی",
+      "airline": "ایرلاین",
+      "aircraftType": "مدل هواپیما",
+      "origin": "مبدأ",
+      "destination": "مقصد",
+      "altitudeFt": "ارتفاع",
+      "speedKnots": "سرعت",
+      "type": "نوع فرودگاه",
+      "country": "کشور",
+      "city": "شهر",
+      "runways": "تعداد باند",
+      "vesselType": "نوع شناور",
+      "flag": "پرچم",
+      "seaRegion": "منطقه دریایی",
+      "towerType": "نوع برج",
+      "waterBody": "پهنه آبی",
+      "radarRangeNm": "برد رادار"
+    },
+    "units": {
+      "ft": "فوت",
+      "kts": "نات",
+      "kn": "نات",
+      "NM": "مایل دریایی"
+    }
+  },
+  "settings": {
+    "iconSize": "اندازه آیکون: {{size}}px",
+    "language": {
+      "title": "زبان رابط کاربری",
+      "en": "English",
+      "fa": "فارسی"
+    },
+    "layers": {
+      "aircrafts": {
+        "title": "تنظیمات هواپیما",
+        "toggleLabel": "نمایش برچسب ارتفاع"
+      },
+      "airports": {
+        "title": "تنظیمات فرودگاه",
+        "toggleLabel": "نمایش برچسب IATA"
+      },
+      "ships": {
+        "title": "تنظیمات کشتی",
+        "toggleLabel": "نمایش برچسب شناور"
+      },
+      "maritimeTowers": {
+        "title": "تنظیمات برج دریایی",
+        "toggleLabel": "نمایش برچسب ایستگاه"
+      }
+    }
+  },
+  "popup": {
+    "closePopup": "بستن پنجره",
+    "alt": "ارتفاع",
+    "speed": "سرعت",
+    "hdg": "سمت",
+    "registration": "ثبت هواپیما",
+    "origin": "مبدأ",
+    "destination": "مقصد",
+    "squawkStatus": "اسکواک / وضعیت",
+    "position": "موقعیت",
+    "iataIcao": "IATA / ICAO",
+    "category": "دسته‌بندی",
+    "elevation": "ارتفاع از دریا",
+    "runways": "باندها",
+    "max": "حداکثر",
+    "status": "وضعیت",
+    "flag": "پرچم",
+    "course": "مسیر",
+    "draft": "آبخور",
+    "mmsiImo": "MMSI / IMO",
+    "voyage": "سفر دریایی",
+    "sizeDwt": "ابعاد / ظرفیت",
+    "region": "منطقه",
+    "radar": "رادار",
+    "ais": "AIS",
+    "height": "ارتفاع برج",
+    "stationCode": "کد ایستگاه",
+    "waterway": "آبراه",
+    "vhfBand": "کانال VHF",
+    "operator": "اپراتور"
+  },
+  "map": {
+    "exportGeoJson": "خروجی GeoJSON",
+    "exportedGeoJson": "فایل GeoJSON ذخیره شد",
+    "copyCoords": "کپی مختصات",
+    "coordsCopied": "مختصات در کلیپ‌بورد کپی شد"
+  },
+  "placeModal": {
+    "addNewLocation": "افزودن مکان جدید",
+    "placeName": "نام مکان",
+    "placeNamePlaceholder": "مثلاً اصفهان، شیراز، تهران...",
+    "category": "دسته‌بندی",
+    "categories": {
+      "city": "شهر",
+      "capital": "پایتخت",
+      "landmark": "مکان دیدنی",
+      "port": "بندر",
+      "airport": "فرودگاه"
+    },
+    "longitude": "طول جغرافیایی (°E)",
+    "latitude": "عرض جغرافیایی (°N)",
+    "sqlEquivalent": "معادل SQL در PostGIS",
+    "copied": "کپی شد",
+    "copySql": "کپی SQL",
+    "cancel": "انصراف",
+    "addPlace": "افزودن به نقشه"
+  }
+}

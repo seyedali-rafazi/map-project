@@ -12,6 +12,7 @@ import {
   Anchor,
   Radar,
 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useMapLayers } from '../context/MapLayersContext'
 import {
   SHIP_CATEGORY_PALETTE,
@@ -38,6 +39,7 @@ function InfoRow({ label, value }: { label: string; value: string | number }) {
 }
 
 export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
+  const { t } = useTranslation()
   const { selectedEntity, selectEntity, getSelectedEntityData } = useMapLayers()
   const activeData = getSelectedEntityData()
   const skipCloseRef = useRef(false)
@@ -129,7 +131,7 @@ export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
                   type="button"
                   className="ase-popup-close"
                   onClick={handleClose}
-                  aria-label="Close popup"
+                  aria-label={t('popup.closePopup')}
                 >
                   <X size={15} />
                 </button>
@@ -146,32 +148,40 @@ export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
                 <div className="ase-popup-metrics">
                   <div className="ase-metric-box">
                     <Mountain size={13} className="ase-accent-blue" />
-                    <span className="ase-metric-label">Alt</span>
+                    <span className="ase-metric-label">{t('popup.alt')}</span>
                     <span className="ase-metric-val">
-                      {ac.altitudeFt.toLocaleString()} ft
+                      {ac.altitudeFt.toLocaleString()} {t('filter.units.ft')}
                     </span>
                   </div>
                   <div className="ase-metric-box">
                     <Gauge size={13} className="ase-accent-blue" />
-                    <span className="ase-metric-label">Speed</span>
-                    <span className="ase-metric-val">{ac.speedKnots} kts</span>
+                    <span className="ase-metric-label">{t('popup.speed')}</span>
+                    <span className="ase-metric-val">
+                      {ac.speedKnots} {t('filter.units.kts')}
+                    </span>
                   </div>
                   <div className="ase-metric-box">
                     <Compass size={13} className="ase-accent-blue" />
-                    <span className="ase-metric-label">Hdg</span>
+                    <span className="ase-metric-label">{t('popup.hdg')}</span>
                     <span className="ase-metric-val">{ac.heading}°</span>
                   </div>
                 </div>
                 <div className="ase-popup-divider" />
-                <InfoRow label="Registration" value={ac.registration} />
-                <InfoRow label="Origin" value={`${ac.origin} · ${ac.originName}`} />
+                <InfoRow label={t('popup.registration')} value={ac.registration} />
                 <InfoRow
-                  label="Destination"
+                  label={t('popup.origin')}
+                  value={`${ac.origin} · ${ac.originName}`}
+                />
+                <InfoRow
+                  label={t('popup.destination')}
                   value={`${ac.destination} · ${ac.destinationName}`}
                 />
-                <InfoRow label="Squawk / Status" value={`${ac.squawk} · ${ac.status}`} />
                 <InfoRow
-                  label="Position"
+                  label={t('popup.squawkStatus')}
+                  value={`${ac.squawk} · ${ac.status}`}
+                />
+                <InfoRow
+                  label={t('popup.position')}
                   value={`${ac.lat.toFixed(3)}°, ${ac.lon.toFixed(3)}°`}
                 />
               </div>
@@ -200,24 +210,25 @@ export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
                   type="button"
                   className="ase-popup-close-inline"
                   onClick={handleClose}
+                  aria-label={t('popup.closePopup')}
                 >
                   <X size={15} />
                 </button>
               </div>
               <div className="ase-popup-body">
-                <InfoRow label="IATA / ICAO" value={`${ap.iata} / ${ap.icao}`} />
-                <InfoRow label="Category" value={ap.type} />
+                <InfoRow label={t('popup.iataIcao')} value={`${ap.iata} / ${ap.icao}`} />
+                <InfoRow label={t('popup.category')} value={ap.type} />
                 <InfoRow
-                  label="Elevation"
-                  value={`${ap.elevationFt.toLocaleString()} ft`}
+                  label={t('popup.elevation')}
+                  value={`${ap.elevationFt.toLocaleString()} ${t('filter.units.ft')}`}
                 />
                 <InfoRow
-                  label="Runways"
-                  value={`${ap.runways} (Max ${ap.longestRunwayM} m)`}
+                  label={t('popup.runways')}
+                  value={`${ap.runways} (${t('popup.max')} ${ap.longestRunwayM} m)`}
                 />
-                <InfoRow label="Status" value={ap.status} />
+                <InfoRow label={t('popup.status')} value={ap.status} />
                 <InfoRow
-                  label="Position"
+                  label={t('popup.position')}
                   value={`${ap.lat.toFixed(3)}°, ${ap.lon.toFixed(3)}°`}
                 />
               </div>
@@ -240,13 +251,14 @@ export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
                     <span className="ase-popup-title">{shp.name}</span>
                   </div>
                   <span className="ase-popup-subtitle">
-                    {shp.vesselType} · Flag: {shp.flag}
+                    {shp.vesselType} · {t('popup.flag')}: {shp.flag}
                   </span>
                 </div>
                 <button
                   type="button"
                   className="ase-popup-close-inline"
                   onClick={handleClose}
+                  aria-label={t('popup.closePopup')}
                 >
                   <X size={15} />
                 </button>
@@ -255,32 +267,34 @@ export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
                 <div className="ase-popup-metrics">
                   <div className="ase-metric-box">
                     <Gauge size={13} style={{ color: shipPalette.fill }} />
-                    <span className="ase-metric-label">Speed</span>
-                    <span className="ase-metric-val">{shp.speedKnots} kn</span>
+                    <span className="ase-metric-label">{t('popup.speed')}</span>
+                    <span className="ase-metric-val">
+                      {shp.speedKnots} {t('filter.units.kn')}
+                    </span>
                   </div>
                   <div className="ase-metric-box">
                     <Compass size={13} style={{ color: shipPalette.fill }} />
-                    <span className="ase-metric-label">Course</span>
+                    <span className="ase-metric-label">{t('popup.course')}</span>
                     <span className="ase-metric-val">{shp.heading}°</span>
                   </div>
                   <div className="ase-metric-box">
                     <Anchor size={13} style={{ color: shipPalette.fill }} />
-                    <span className="ase-metric-label">Draft</span>
+                    <span className="ase-metric-label">{t('popup.draft')}</span>
                     <span className="ase-metric-val">{shp.draftM} m</span>
                   </div>
                 </div>
                 <div className="ase-popup-divider" />
-                <InfoRow label="MMSI / IMO" value={`${shp.mmsi} / ${shp.imo}`} />
+                <InfoRow label={t('popup.mmsiImo')} value={`${shp.mmsi} / ${shp.imo}`} />
                 <InfoRow
-                  label="Voyage"
+                  label={t('popup.voyage')}
                   value={`${shp.originPort} → ${shp.destinationPort}`}
                 />
                 <InfoRow
-                  label="Size / DWT"
+                  label={t('popup.sizeDwt')}
                   value={`${shp.lengthM}m · ${shp.deadweightT.toLocaleString()} t`}
                 />
-                <InfoRow label="Region" value={shp.seaRegion} />
-                <InfoRow label="Status" value={shp.status} />
+                <InfoRow label={t('popup.region')} value={shp.seaRegion} />
+                <InfoRow label={t('popup.status')} value={shp.status} />
               </div>
             </>
           )
@@ -310,6 +324,7 @@ export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
                   type="button"
                   className="ase-popup-close-inline"
                   onClick={handleClose}
+                  aria-label={t('popup.closePopup')}
                 >
                   <X size={15} />
                 </button>
@@ -318,26 +333,33 @@ export default function MapItemPopup({ map }: { map: MapLibreMap | null }) {
                 <div className="ase-popup-metrics">
                   <div className="ase-metric-box">
                     <Radar size={13} style={{ color: '#a78bfa' }} />
-                    <span className="ase-metric-label">Radar</span>
-                    <span className="ase-metric-val">{twr.radarRangeNm} NM</span>
+                    <span className="ase-metric-label">{t('popup.radar')}</span>
+                    <span className="ase-metric-val">
+                      {twr.radarRangeNm} {t('filter.units.NM')}
+                    </span>
                   </div>
                   <div className="ase-metric-box">
                     <RadioTower size={13} style={{ color: '#a78bfa' }} />
-                    <span className="ase-metric-label">AIS</span>
-                    <span className="ase-metric-val">{twr.aisRangeNm} NM</span>
+                    <span className="ase-metric-label">{t('popup.ais')}</span>
+                    <span className="ase-metric-val">
+                      {twr.aisRangeNm} {t('filter.units.NM')}
+                    </span>
                   </div>
                   <div className="ase-metric-box">
                     <Mountain size={13} style={{ color: '#a78bfa' }} />
-                    <span className="ase-metric-label">Height</span>
+                    <span className="ase-metric-label">{t('popup.height')}</span>
                     <span className="ase-metric-val">{twr.heightM} m</span>
                   </div>
                 </div>
                 <div className="ase-popup-divider" />
-                <InfoRow label="Station Code" value={twr.code} />
-                <InfoRow label="Waterway" value={`${twr.waterBody} · ${twr.country}`} />
-                <InfoRow label="VHF / Band" value={`${twr.vhfChannel}`} />
-                <InfoRow label="Operator" value={twr.operator} />
-                <InfoRow label="Status" value={twr.status} />
+                <InfoRow label={t('popup.stationCode')} value={twr.code} />
+                <InfoRow
+                  label={t('popup.waterway')}
+                  value={`${twr.waterBody} · ${twr.country}`}
+                />
+                <InfoRow label={t('popup.vhfBand')} value={`${twr.vhfChannel}`} />
+                <InfoRow label={t('popup.operator')} value={twr.operator} />
+                <InfoRow label={t('popup.status')} value={twr.status} />
               </div>
             </>
           )

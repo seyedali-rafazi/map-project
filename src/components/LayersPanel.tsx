@@ -9,6 +9,7 @@ import {
   EyeOff,
   Tag,
 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useMapLayers } from '../context/MapLayersContext'
 import {
   SHIP_CATEGORY_PALETTE,
@@ -25,29 +26,29 @@ import type {
 
 const CATEGORY_CONFIG: Record<
   LayerCategory,
-  { label: string; shortLabel: string; icon: ReactNode; color: string }
+  { labelKey: string; shortLabelKey: string; icon: ReactNode; color: string }
 > = {
   aircrafts: {
-    label: 'Aircrafts',
-    shortLabel: 'Aircrafts',
+    labelKey: 'layers.categories.aircrafts',
+    shortLabelKey: 'layers.categories.aircraftsShort',
     icon: <Plane size={15} />,
     color: '#f2fa0a',
   },
   airports: {
-    label: 'Airports',
-    shortLabel: 'Airports',
+    labelKey: 'layers.categories.airports',
+    shortLabelKey: 'layers.categories.airportsShort',
     icon: <Building2 size={15} />,
     color: '#60a5fa',
   },
   ships: {
-    label: 'Ships',
-    shortLabel: 'Ships',
+    labelKey: 'layers.categories.ships',
+    shortLabelKey: 'layers.categories.shipsShort',
     icon: <Ship size={15} />,
     color: '#34d399',
   },
   maritimeTowers: {
-    label: 'Maritime Towers',
-    shortLabel: 'Towers',
+    labelKey: 'layers.categories.maritimeTowers',
+    shortLabelKey: 'layers.categories.maritimeTowersShort',
     icon: <RadioTower size={15} />,
     color: '#a78bfa',
   },
@@ -103,6 +104,7 @@ function matchesSearch(
 }
 
 export default function LayersPanel() {
+  const { t, i18n } = useTranslation()
   const {
     activeCategory,
     setActiveCategory,
@@ -158,9 +160,15 @@ export default function LayersPanel() {
     ? getEntityData(selectedEntity.category, selectedEntity.id)
     : null
 
+  const activeCategoryLabel = t(CATEGORY_CONFIG[activeCategory].labelKey)
+  const searchCategoryText =
+    i18n.language === 'en'
+      ? activeCategoryLabel.toLowerCase()
+      : activeCategoryLabel
+
   return (
     <div className="drawer-body">
-      {/* Segmented 4-category selector modeled after asemanha-main LayersPanel */}
+      {/* Segmented 4-category selector */}
       <div
         className="drawer-segmented-tabs"
         style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}
@@ -171,7 +179,7 @@ export default function LayersPanel() {
             type="button"
             className={`drawer-seg-tab ${activeCategory === cat ? 'is-active' : ''}`}
             onClick={() => setActiveCategory(cat)}
-            title={CATEGORY_CONFIG[cat].label}
+            title={t(CATEGORY_CONFIG[cat].labelKey)}
           >
             <span
               style={{
@@ -184,7 +192,7 @@ export default function LayersPanel() {
             >
               {CATEGORY_CONFIG[cat].icon}
             </span>
-            <span>{CATEGORY_CONFIG[cat].shortLabel}</span>
+            <span>{t(CATEGORY_CONFIG[cat].shortLabelKey)}</span>
           </button>
         ))}
       </div>
@@ -202,7 +210,7 @@ export default function LayersPanel() {
             <span className="drawer-switch-thumb" />
           </button>
           <span className="drawer-switch-text">
-            Show {CATEGORY_CONFIG[activeCategory].label}
+            {t('layers.showCategory', { category: activeCategoryLabel })}
           </span>
         </label>
         <span className="drawer-count-badge">
@@ -210,12 +218,12 @@ export default function LayersPanel() {
         </span>
       </div>
 
-      {/* Quick Actions: Show All / Hide All / Labels / Radar Coverage */}
+      {/* Quick Actions: Show All / Hide All / Labels */}
       <div className="drawer-circle-actions">
         <button
           type="button"
           className="circle-action-btn"
-          title="Show all items"
+          title={t('layers.showAll')}
           onClick={() => setCategoryItemsVisibility(activeCategory, true)}
         >
           <Eye size={15} />
@@ -223,7 +231,7 @@ export default function LayersPanel() {
         <button
           type="button"
           className="circle-action-btn"
-          title="Hide all items"
+          title={t('layers.hideAll')}
           onClick={() => setCategoryItemsVisibility(activeCategory, false)}
         >
           <EyeOff size={15} />
@@ -231,7 +239,7 @@ export default function LayersPanel() {
         <button
           type="button"
           className={`circle-action-btn ${categoryLabels[activeCategory] ? 'is-highlighted' : ''}`}
-          title="Toggle map labels"
+          title={t('layers.toggleLabels')}
           onClick={() => toggleCategoryLabels(activeCategory)}
         >
           <Tag size={14} />
@@ -244,7 +252,9 @@ export default function LayersPanel() {
         <input
           type="text"
           className="drawer-search-input"
-          placeholder={`Search ${CATEGORY_CONFIG[activeCategory].label.toLowerCase()}...`}
+          placeholder={t('layers.searchPlaceholder', {
+            category: searchCategoryText,
+          })}
           value={searchQuery[activeCategory]}
           onChange={(e) => setSearchQuery(activeCategory, e.target.value)}
         />
@@ -254,7 +264,7 @@ export default function LayersPanel() {
       <div className="drawer-list">
         {items.length === 0 ? (
           <div className="empty-state">
-            No {CATEGORY_CONFIG[activeCategory].label.toLowerCase()} found
+            {t('layers.noItemsFound', { category: searchCategoryText })}
           </div>
         ) : (
           items.map((item) => {
@@ -302,7 +312,7 @@ export default function LayersPanel() {
                     e.stopPropagation()
                     toggleItemVisibility(activeCategory, item.id)
                   }}
-                  title={visible ? 'Hide item' : 'Show item'}
+                  title={visible ? t('layers.hideItem') : t('layers.showItem')}
                 >
                   {visible ? <Eye size={16} /> : <EyeOff size={16} />}
                 </button>
@@ -312,7 +322,7 @@ export default function LayersPanel() {
         )}
       </div>
 
-      {/* Pinned SELECTED Card (from asemanha-main LayersPanel) */}
+      {/* Pinned SELECTED Card */}
       {selectedData && selectedEntity && (
         <div className="ase-selected-card">
           <div className="ase-selected-header">
@@ -322,7 +332,7 @@ export default function LayersPanel() {
             >
               {CATEGORY_CONFIG[selectedEntity.category].icon}
             </span>
-            <span className="ase-selected-label">SELECTED</span>
+            <span className="ase-selected-label">{t('layers.selected')}</span>
             <span className="ase-selected-id-chip">{selectedEntity.id}</span>
           </div>
 
@@ -336,7 +346,9 @@ export default function LayersPanel() {
                   {ac.originName} → {ac.destinationName}
                 </div>
                 <div className="ase-selected-meta">
-                  Alt: {ac.altitudeFt.toLocaleString()} ft · {ac.speedKnots} kts
+                  {t('layers.alt')}: {ac.altitudeFt.toLocaleString()}{' '}
+                  {t('filter.units.ft')} · {ac.speedKnots}{' '}
+                  {t('filter.units.kts')}
                 </div>
               </>
             )
@@ -351,7 +363,7 @@ export default function LayersPanel() {
                   {ap.iata} / {ap.icao}
                 </div>
                 <div className="ase-selected-meta" style={{ marginTop: 4 }}>
-                  {ap.city} · {ap.runways} runways
+                  {ap.city} · {ap.runways} {t('layers.runways')}
                 </div>
               </>
             )
@@ -366,7 +378,8 @@ export default function LayersPanel() {
                   {shp.vesselType} · MMSI {shp.mmsi}
                 </div>
                 <div className="ase-selected-meta" style={{ marginTop: 4 }}>
-                  {shp.originPort} → {shp.destinationPort} · {shp.speedKnots} kn
+                  {shp.originPort} → {shp.destinationPort} · {shp.speedKnots}{' '}
+                  {t('filter.units.kn')}
                 </div>
               </>
             )
@@ -381,7 +394,8 @@ export default function LayersPanel() {
                   {twr.code} · {twr.towerType}
                 </div>
                 <div className="ase-selected-meta" style={{ marginTop: 4 }}>
-                  Range: {twr.radarRangeNm} NM · {twr.status}
+                  {t('layers.range')}: {twr.radarRangeNm} {t('filter.units.NM')}{' '}
+                  · {twr.status}
                 </div>
               </>
             )
