@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { buildRectRing } from '../../core/mapUtils'
 import { useMapTool } from '../context/MapToolContext'
 import { RectangleIcon } from '../ui/Icons'
@@ -11,6 +12,7 @@ export function DrawRectangleControl({
   config,
   extraActions: propExtraActions,
 }: DrawControlProps) {
+  const { t } = useTranslation()
   const { extraActions: contextExtraActions } = useMapTool()
   const mergedActions =
     propExtraActions || config?.extraActions || contextExtraActions
@@ -46,8 +48,8 @@ export function DrawRectangleControl({
         onClick={() => setIsRectMode(!isRectMode)}
         title={
           isRectMode
-            ? 'Click corner 1, then click corner 2 to draw rectangle'
-            : 'Draw Custom Rectangle'
+            ? t('mapTools.rectangle.activeTooltip')
+            : t('mapTools.rectangle.idleTooltip')
         }
       >
         <RectangleIcon size={18} />
@@ -56,7 +58,11 @@ export function DrawRectangleControl({
       <Modal
         open={open}
         onClose={handleCloseModal}
-        title={isExisting ? 'Edit Rectangle' : 'New Rectangle'}
+        title={
+          isExisting
+            ? t('mapTools.rectangle.editTitle')
+            : t('mapTools.rectangle.newTitle')
+        }
         footer={
           <DrawModalFooter
             isExisting={isExisting}
@@ -67,19 +73,21 @@ export function DrawRectangleControl({
         }
       >
         <div className="mlt-form-group">
-          <label className="mlt-form-label">Name / Label</label>
+          <label className="mlt-form-label">
+            {t('mapTools.common.nameLabel')}
+          </label>
           <input
             type="text"
             className="mlt-input"
             value={rectData.name}
             onChange={(e) => handlePropertyChange({ name: e.target.value })}
-            placeholder="e.g. Bounding Box"
+            placeholder={t('mapTools.rectangle.placeholder')}
           />
         </div>
 
         {rectData.areaSqKm !== undefined && (
           <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#2563eb' }}>
-            Area: {rectData.areaSqKm} km²
+            {t('mapTools.rectangle.area', { area: rectData.areaSqKm })}
           </div>
         )}
 
@@ -92,7 +100,9 @@ export function DrawRectangleControl({
           }}
         >
           <div className="mlt-form-group">
-            <label className="mlt-form-label">Fill Color</label>
+            <label className="mlt-form-label">
+              {t('mapTools.common.fillColor')}
+            </label>
             <input
               type="color"
               className="mlt-color-picker"
@@ -104,7 +114,9 @@ export function DrawRectangleControl({
           </div>
 
           <div className="mlt-form-group">
-            <label className="mlt-form-label">Outline Color</label>
+            <label className="mlt-form-label">
+              {t('mapTools.common.outlineColor')}
+            </label>
             <input
               type="color"
               className="mlt-color-picker"
@@ -118,7 +130,7 @@ export function DrawRectangleControl({
 
         <div className="mlt-form-group">
           <label className="mlt-form-label">
-            Fill Opacity ({rectData.fillOpacity}%)
+            {t('mapTools.common.fillOpacity', { value: rectData.fillOpacity })}
           </label>
           <input
             type="range"
@@ -141,7 +153,7 @@ export function DrawRectangleControl({
               areaSqKm: rectData.areaSqKm,
             },
           })}
-          copySuccessMessage="Copied Rectangle GeoJSON"
+          copySuccessMessage={t('mapTools.rectangle.copiedToast')}
           actions={mergedActions}
           context={{
             tool: 'rectangle',

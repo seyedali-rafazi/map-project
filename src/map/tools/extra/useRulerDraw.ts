@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Feature, Point } from 'geojson'
 import type { MapMouseEvent } from 'maplibre-gl'
+import i18n from '../../../i18n'
 import { toast } from '../../../shared/components/ui/Toast'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import {
@@ -198,7 +199,7 @@ export function useRulerDraw() {
         metrics: { distanceKm: roundedDist },
       })
 
-      toast.success(`Measurement finished: ${roundedDist} km`)
+      toast.success(i18n.t('mapTools.ruler.finishedToast', { distance: roundedDist }))
     }
 
     cursorPointRef.current = null
@@ -267,7 +268,7 @@ export function useRulerDraw() {
     setHasEnoughPoints(false)
     updateMapData()
     setOpen(false)
-    toast.info('Cleared ruler measurement')
+    toast.info(i18n.t('mapTools.ruler.clearedToast'))
   }
 
   return {

@@ -17,6 +17,7 @@ import { CoordinateDisplay } from './navigation/CoordinateDisplay'
 import { MapFlatViewEnforcer } from './navigation/MapFlatViewEnforcer'
 import { MapNavigator } from './navigation/MapNavigator'
 import { MapResizeHandler } from './navigation/MapResizeHandler'
+import { MapScaleBar } from './navigation/MapScaleBar'
 import { MapViewControl } from './navigation/MapViewControl'
 import type { MapToolsProps } from './types/mapTools.types'
 import { MapAccordion } from './ui/MapAccordion'
@@ -47,7 +48,10 @@ function MapToolsBase({
   showExtraTools = true,
   showNavigator = true,
   showCoordinates = true,
+  showScaleBar = true,
   showFullscreen = true,
+  onOpenShortcuts,
+  printOpenSignal,
   enforceFlatView = true,
   autoResize = true,
   homeCenter,
@@ -177,6 +181,7 @@ function MapToolsBase({
                       extraActions={extraActions}
                       accordionBackground={effectiveAccordionBg}
                       style={accordionStyle}
+                      printOpenSignal={printOpenSignal}
                       {...(basemapPosition === 'tools'
                         ? {
                             showBasemapSwitcher,
@@ -194,12 +199,19 @@ function MapToolsBase({
                 </div>
               </MapControlBox>
 
-              {showCoordinates && (
+              {(showCoordinates || showScaleBar) && (
                 <MapControlBox position={coordinatePosition}>
-                  <CoordinateDisplay
-                    backgroundColor={effectiveCoordinateBg}
-                    style={coordinateStyle}
-                  />
+                  <div className="mlt-bottom-hud-stack">
+                    {showScaleBar && (
+                      <MapScaleBar backgroundColor={effectiveCoordinateBg} />
+                    )}
+                    {showCoordinates && (
+                      <CoordinateDisplay
+                        backgroundColor={effectiveCoordinateBg}
+                        style={coordinateStyle}
+                      />
+                    )}
+                  </div>
                 </MapControlBox>
               )}
 
@@ -208,6 +220,7 @@ function MapToolsBase({
                   <MapViewControl
                     backgroundColor={effectiveFullscreenBg}
                     style={fullscreenStyle}
+                    onOpenShortcuts={onOpenShortcuts}
                   />
                 </MapControlBox>
               )}

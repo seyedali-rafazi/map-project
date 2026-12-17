@@ -1,7 +1,9 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { getNextCoordinateFormat } from '../../../map/utils/coordinateFormats'
 import type { LayerCategory } from '../../../shared/types/entities'
 import type {
   AppLanguage,
+  CoordinateFormat,
   MapProjectionMode,
   OsmLayersState,
   SettingsState,
@@ -14,6 +16,11 @@ const initialState: SettingsState = {
   mapBrightness: 100,
   showDayNightLine: false,
   mapProjection: 'mercator',
+  coordinateFormat: 'DD',
+  showScaleBar: true,
+  showGraticule: false,
+  enableClustering: true,
+  viewportLoading: true,
   osmLayers: {
     earth: true,
     water: true,
@@ -74,6 +81,38 @@ const settingsSlice = createSlice({
       state.mapProjection =
         state.mapProjection === 'globe' ? 'mercator' : 'globe'
     },
+    setCoordinateFormat(state, action: PayloadAction<CoordinateFormat>) {
+      state.coordinateFormat = action.payload
+    },
+    cycleCoordinateFormat(state) {
+      state.coordinateFormat = getNextCoordinateFormat(
+        state.coordinateFormat ?? 'DD'
+      )
+    },
+    setShowScaleBar(state, action: PayloadAction<boolean>) {
+      state.showScaleBar = action.payload
+    },
+    toggleScaleBar(state) {
+      state.showScaleBar = !state.showScaleBar
+    },
+    setShowGraticule(state, action: PayloadAction<boolean>) {
+      state.showGraticule = action.payload
+    },
+    toggleGraticule(state) {
+      state.showGraticule = !state.showGraticule
+    },
+    setEnableClustering(state, action: PayloadAction<boolean>) {
+      state.enableClustering = action.payload
+    },
+    toggleClustering(state) {
+      state.enableClustering = !state.enableClustering
+    },
+    setViewportLoading(state, action: PayloadAction<boolean>) {
+      state.viewportLoading = action.payload
+    },
+    toggleViewportLoading(state) {
+      state.viewportLoading = !state.viewportLoading
+    },
     setOsmLayers(state, action: PayloadAction<OsmLayersState>) {
       state.osmLayers = action.payload
     },
@@ -107,6 +146,16 @@ export const {
   toggleDayNightLine,
   setMapProjection,
   toggleMapProjection,
+  setCoordinateFormat,
+  cycleCoordinateFormat,
+  setShowScaleBar,
+  toggleScaleBar,
+  setShowGraticule,
+  toggleGraticule,
+  setEnableClustering,
+  toggleClustering,
+  setViewportLoading,
+  toggleViewportLoading,
   setOsmLayers,
   setLayerIconSize,
   setLayerLabels,

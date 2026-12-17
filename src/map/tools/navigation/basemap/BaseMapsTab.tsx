@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { BasemapLayerOption } from '../../../overlays/basemapConfig'
 import { MAX_BRIGHTNESS, MIN_BRIGHTNESS } from '../../../overlays/brightnessLayer'
 import { CheckIcon, LayersIcon } from '../../ui/Icons'
@@ -34,6 +35,7 @@ export function BaseMapsTab({
   onBrightnessChange,
   onToggleDayNight,
 }: BaseMapsTabProps) {
+  const { t } = useTranslation()
   const brightnessProgress =
     ((activeBrightness - MIN_BRIGHTNESS) / (MAX_BRIGHTNESS - MIN_BRIGHTNESS)) *
     100
@@ -176,15 +178,15 @@ export function BaseMapsTab({
                   color: 'var(--mlt-text)',
                 }}
               >
-                Brightness
+                {t('mapTools.basemap.brightness')}
               </span>
               <button
                 type="button"
                 onClick={() => onBrightnessChange(MAX_BRIGHTNESS)}
                 title={
                   activeBrightness < MAX_BRIGHTNESS
-                    ? 'Click to reset brightness to 100%'
-                    : 'Map brightness'
+                    ? t('mapTools.basemap.resetBrightness')
+                    : t('mapTools.basemap.mapBrightness')
                 }
                 style={{
                   border: 'none',
@@ -215,8 +217,8 @@ export function BaseMapsTab({
                     Math.max(MIN_BRIGHTNESS, activeBrightness - 15)
                   )
                 }
-                title="Darker map"
-                aria-label="Decrease map brightness"
+                title={t('mapTools.basemap.darkerMap')}
+                aria-label={t('mapTools.basemap.decreaseBrightness')}
               >
                 <DimSunIcon size={18} />
               </button>
@@ -229,7 +231,7 @@ export function BaseMapsTab({
                 value={activeBrightness}
                 onChange={(e) => onBrightnessChange(Number(e.target.value))}
                 className="mlt-brightness-slider"
-                aria-label="Map brightness"
+                aria-label={t('mapTools.basemap.mapBrightness')}
                 style={{
                   background: `linear-gradient(to right, #f5b400 0%, #f5b400 ${brightnessProgress}%, ${
                     isDark ? 'rgba(255, 255, 255, 0.22)' : '#9ca3af'
@@ -243,8 +245,8 @@ export function BaseMapsTab({
                 type="button"
                 className="mlt-brightness-icon-btn"
                 onClick={() => onBrightnessChange(MAX_BRIGHTNESS)}
-                title="Full brightness (100%)"
-                aria-label="Reset map brightness to full"
+                title={t('mapTools.basemap.fullBrightness')}
+                aria-label={t('mapTools.basemap.resetFullBrightness')}
               >
                 <BrightSunIcon size={18} />
               </button>
@@ -266,7 +268,7 @@ export function BaseMapsTab({
                 color: 'var(--mlt-text-muted)',
               }}
             >
-              DAY/NIGHT LINE
+              {t('mapTools.basemap.dayNightHeading')}
             </span>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -277,15 +279,17 @@ export function BaseMapsTab({
                 aria-pressed={activeDayNight}
                 title={
                   activeDayNight
-                    ? 'Turn off Day/Night line'
-                    : 'Turn on Day/Night line'
+                    ? t('mapTools.basemap.dayNightOn')
+                    : t('mapTools.basemap.dayNightOff')
                 }
               >
                 <span className="mlt-daynight-preview">
                   <DayNightPreviewSvg enabled={activeDayNight} />
                 </span>
                 <span className="mlt-daynight-status">
-                  {activeDayNight ? 'On' : 'Off'}
+                  {activeDayNight
+                    ? t('mapTools.common.on')
+                    : t('mapTools.common.off')}
                 </span>
               </button>
 
@@ -304,7 +308,7 @@ export function BaseMapsTab({
                     color: 'var(--mlt-text-secondary)',
                   }}
                 >
-                  See where it is day and night on the map at a glance
+                  {t('mapTools.basemap.dayNightDesc')}
                 </span>
                 {activeDayNight && (
                   <span
@@ -326,7 +330,7 @@ export function BaseMapsTab({
                         flexShrink: 0,
                       }}
                     />
-                    Live UTC terminator
+                    {t('mapTools.basemap.liveUtc')}
                   </span>
                 )}
               </div>

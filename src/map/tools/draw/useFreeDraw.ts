@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Feature, LineString } from 'geojson'
 import type { MapMouseEvent } from 'maplibre-gl'
+import i18n from '../../../i18n'
 import { toast } from '../../../shared/components/ui/Toast'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import {
@@ -197,7 +198,7 @@ export function useFreeDraw() {
           properties: { ...newFeature.properties },
           metrics: { distanceKm: distRounded },
         })
-        toast.success(`Freehand stroke added (${distRounded} km)`)
+        toast.success(i18n.t('mapTools.freedraw.addedToast', { distance: distRounded }))
       }
       currentCoordsRef.current = []
     }
@@ -228,7 +229,7 @@ export function useFreeDraw() {
     drawnLayers
       .filter((l) => l.tool === 'freedraw')
       .forEach((l) => removeDrawnLayer(l.id))
-    toast.info('Cleared freehand drawings')
+    toast.info(i18n.t('mapTools.freedraw.clearedToast'))
   }
 
   return {

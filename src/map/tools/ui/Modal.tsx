@@ -1,5 +1,6 @@
 import { useEffect, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { useTranslation } from 'react-i18next'
 import { isDarkColor } from '../../../shared/utils/color'
 import { useMapTool } from '../context/MapToolContext'
 import { CloseIcon } from './Icons'
@@ -27,6 +28,7 @@ export function Modal({
   style,
   className = '',
 }: ModalProps) {
+  const { t } = useTranslation()
   const { modalBackground, modalStyle, themeColor } = useMapTool()
   const effectiveBg = backgroundColor ?? modalBackground ?? themeColor
   const isDark = isDarkColor(effectiveBg)
@@ -67,7 +69,7 @@ export function Modal({
             className="mlt-icon-btn"
             style={{ width: 28, height: 28 }}
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label={t('mapTools.common.closeModal')}
           >
             <CloseIcon size={16} />
           </button>

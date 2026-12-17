@@ -13,6 +13,7 @@ import { isMapStyleReady, setGeoJsonSource } from '../core/mapUtils'
 import { ensureAircraftAtlasSprites } from './aircraft/aircraftSpriteLoader'
 import { ensureAirportIcon } from './airport/airportIcons'
 import {
+  CLUSTER_CONFIG,
   ENTITY_SOURCE_IDS,
   INTERACTIVE_ENTITY_LAYER_IDS,
   buildAircraftTagField,
@@ -22,6 +23,7 @@ import {
   buildShipTagField,
   buildTowerTagField,
   ensureEntityMapLayers,
+  getEntityLayerIdsForCategory,
 } from './entityLayerDefinitions'
 import {
   ensureLabelBadges,
@@ -31,7 +33,7 @@ import {
 import { ensureTowerIcons } from './maritime/towerIcons'
 import { ensureShipIcons, resolveShipVisual } from './ship/shipIcons'
 
-export { INTERACTIVE_ENTITY_LAYER_IDS }
+export { ENTITY_SOURCE_IDS, INTERACTIVE_ENTITY_LAYER_IDS }
 
 export interface SyncEntityLayersInput {
   aircrafts: AircraftEntity[]
@@ -43,6 +45,7 @@ export interface SyncEntityLayersInput {
   layerSettings: Record<LayerCategory, LayerDisplaySettings>
   isItemVisible: (category: LayerCategory, id: string) => boolean
   theme: ThemeId
+  enableClustering: boolean
 }
 
 function formatAltitudeCompact(altitudeFt: number): string {
@@ -82,6 +85,21 @@ export function getCategoryFromLayerId(layerId?: string): LayerCategory | null {
 }
 
 const syncQueueMap = new WeakMap<MapLibreMap, Promise<void>>()
+const lastClusterModeMap = new WeakMap<MapLibreMap, boolean>()
+
+function resetEntitySourcesAndLayers(map: MapLibreMap): void {
+  for (const cat of ALL_LAYER_CATEGORIES) {
+    for (const layerId of getEntityLayerIdsForCategory(cat)) {
+      if (map.getLayer(layerId)) {
+        map.removeLayer(layerId)
+      }
+    }
+    const sourceId = ENTITY_SOURCE_IDS[cat]
+    if (map.getSource(sourceId)) {
+      map.removeSource(sourceId)
+    }
+  }
+}
 
 export function syncEntitiesOnMap(
   map: MapLibreMap,
@@ -115,6 +133,13 @@ async function runSyncEntitiesOnMap(
 
   if (!isMapStyleReady(map)) return
 
+  // Recreate GeoJSON sources if clustering mode changed (MapLibre cluster flag is immutable per source)
+  const prevClusterMode = lastClusterModeMap.get(map)
+  if (prevClusterMode !== undefined && prevClusterMode !== input.enableClustering) {
+    resetEntitySourcesAndLayers(map)
+  }
+  lastClusterModeMap.set(map, input.enableClustering)
+
   const visibleAircrafts = input.categoryEnabled.aircrafts
     ? input.aircrafts.filter((a) => input.isItemVisible('aircrafts', a.id))
     : []
@@ -130,17 +155,28 @@ async function runSyncEntitiesOnMap(
       )
     : []
 
+  const getSourceOptions = (cat: LayerCategory) =>
+    input.enableClustering
+      ? {
+          cluster: true,
+          clusterMaxZoom: CLUSTER_CONFIG[cat].maxZoom,
+          clusterRadius: CLUSTER_CONFIG[cat].radius,
+        }
+      : undefined
+
   setGeoJsonSource(
     map,
     ENTITY_SOURCE_IDS.aircrafts,
     toPointCollection(visibleAircrafts, (a) => ({
       altBadge: formatAltitudeCompact(a.altitudeFt),
-    }))
+    })),
+    getSourceOptions('aircrafts')
   )
   setGeoJsonSource(
     map,
     ENTITY_SOURCE_IDS.airports,
-    toPointCollection(visibleAirports)
+    toPointCollection(visibleAirports),
+    getSourceOptions('airports')
   )
   setGeoJsonSource(
     map,
@@ -158,12 +194,14 @@ async function runSyncEntitiesOnMap(
         iconScale: visual.iconScale,
         speedBadge,
       }
-    })
+    }),
+    getSourceOptions('ships')
   )
   setGeoJsonSource(
     map,
     ENTITY_SOURCE_IDS.maritimeTowers,
-    toPointCollection(visibleTowers)
+    toPointCollection(visibleTowers),
+    getSourceOptions('maritimeTowers')
   )
 
   const theme = input.theme
@@ -189,9 +227,13 @@ async function runSyncEntitiesOnMap(
       enabled && (settings?.showLabels ?? input.categoryLabels[cat])
     const iconLayer = `ase-${cat}-icon`
     const labelLayer = `ase-${cat}-label`
+    const clusterLayer = `ase-${cat}-clusters`
+    const clusterCountLayer = `ase-${cat}-cluster-count`
 
     setVisibility(iconLayer, enabled)
     setVisibility(labelLayer, showLabels)
+    setVisibility(clusterLayer, enabled && input.enableClustering)
+    setVisibility(clusterCountLayer, enabled && input.enableClustering)
 
     if (map.getLayer(iconLayer) && settings?.iconSize) {
       map.setLayoutProperty(

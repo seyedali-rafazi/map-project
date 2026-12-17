@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Feature, Polygon } from 'geojson'
 import type { MapMouseEvent } from 'maplibre-gl'
+import i18n from '../../../i18n'
 import { toast } from '../../../shared/components/ui/Toast'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import {
@@ -205,7 +206,7 @@ export function useDrawRectangle() {
       const point = roundCoord(e.lngLat.lng, e.lngLat.lat)
       if (!startPointRef.current) {
         startPointRef.current = point
-        toast.info('Move cursor and click opposite corner to finish rectangle')
+        toast.info(i18n.t('mapTools.rectangle.secondCornerHint'))
         return
       }
 
@@ -260,7 +261,7 @@ export function useDrawRectangle() {
           properties: { ...newRect },
           metrics: { areaSqKm: newRect.areaSqKm },
         })
-        toast.success(`Rectangle created (${newRect.areaSqKm} km²)`)
+        toast.success(i18n.t('mapTools.rectangle.createdToast', { area: newRect.areaSqKm }))
       } else {
         setRectData(newRect)
         setOpen(true)
@@ -354,7 +355,7 @@ export function useDrawRectangle() {
     })
 
     setOpen(false)
-    toast.success('Rectangle saved')
+    toast.success(i18n.t('mapTools.rectangle.savedToast'))
   }
 
   const handleDelete = () => {
@@ -362,7 +363,7 @@ export function useDrawRectangle() {
     updateSourceData(null)
     onDrawDelete?.({ id: rectData.id, tool: 'rectangle' })
     setOpen(false)
-    toast.info('Rectangle deleted')
+    toast.info(i18n.t('mapTools.rectangle.deletedToast'))
   }
 
   const isExisting = rectDataRef.current.some((r) => r.id === rectData.id)

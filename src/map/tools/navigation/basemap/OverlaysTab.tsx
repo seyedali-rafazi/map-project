@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { MapOverlayDefinition } from '../../../layers/weather/weatherOverlays'
 
 export interface OverlaysTabProps {
@@ -17,6 +18,7 @@ export function OverlaysTab({
   onToggleOverlay,
   onOpacityChange,
 }: OverlaysTabProps) {
+  const { t } = useTranslation()
   return (
     <div
       style={{
@@ -161,7 +163,7 @@ export function OverlaysTab({
                       minWidth: 42,
                     }}
                   >
-                    Opacity:
+                    {t('mapTools.common.opacityLabel')}
                   </span>
                   <input
                     type="range"

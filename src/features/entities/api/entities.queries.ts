@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react'
 import {
+  keepPreviousData,
   useQuery,
   useQueryClient,
   type UseQueryResult,
@@ -49,6 +50,7 @@ export function useAircraftsQuery(
     staleTime: ENTITY_STALE_TIME_MS.aircrafts,
     enabled: options?.enabled ?? true,
     refetchInterval: options?.refetchInterval ?? false,
+    placeholderData: keepPreviousData,
   })
 }
 
@@ -62,6 +64,7 @@ export function useAirportsQuery(
     staleTime: ENTITY_STALE_TIME_MS.airports,
     enabled: options?.enabled ?? true,
     refetchInterval: options?.refetchInterval ?? false,
+    placeholderData: keepPreviousData,
   })
 }
 
@@ -75,6 +78,7 @@ export function useShipsQuery(
     staleTime: ENTITY_STALE_TIME_MS.ships,
     enabled: options?.enabled ?? true,
     refetchInterval: options?.refetchInterval ?? false,
+    placeholderData: keepPreviousData,
   })
 }
 
@@ -88,6 +92,7 @@ export function useMaritimeTowersQuery(
     staleTime: ENTITY_STALE_TIME_MS.maritimeTowers,
     enabled: options?.enabled ?? true,
     refetchInterval: options?.refetchInterval ?? false,
+    placeholderData: keepPreviousData,
   })
 }
 
@@ -111,21 +116,25 @@ export function useEntityDetailQuery(
     staleTime: category ? ENTITY_STALE_TIME_MS[category] : 30_000,
     placeholderData: () => {
       if (!category || !id) return undefined
-      const cachedList = queryClient.getQueryData<MapEntity[]>(
-        entityQueryKeys.list(category)
-      )
-      return cachedList?.find((item) => item.id === id)
+      const cachedQueries = queryClient.getQueriesData<MapEntity[]>({
+        queryKey: entityQueryKeys.list(category),
+      })
+      for (const [, cachedList] of cachedQueries) {
+        const match = cachedList?.find((item) => item.id === id)
+        if (match) return match
+      }
+      return undefined
     },
   })
 }
 
-export function useAllMapEntities() {
+export function useAllMapEntities(params?: EntityListParams) {
   const queryClient = useQueryClient()
 
-  const aircraftsQuery = useAircraftsQuery()
-  const airportsQuery = useAirportsQuery()
-  const shipsQuery = useShipsQuery()
-  const towersQuery = useMaritimeTowersQuery()
+  const aircraftsQuery = useAircraftsQuery(params)
+  const airportsQuery = useAirportsQuery(params)
+  const shipsQuery = useShipsQuery(params)
+  const towersQuery = useMaritimeTowersQuery(params)
 
   const aircrafts = aircraftsQuery.data ?? EMPTY_AIRCRAFTS
   const airports = airportsQuery.data ?? EMPTY_AIRPORTS

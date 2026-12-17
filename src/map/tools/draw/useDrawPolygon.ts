@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Feature, Point, Polygon } from 'geojson'
 import type { MapMouseEvent } from 'maplibre-gl'
+import i18n from '../../../i18n'
 import { toast } from '../../../shared/components/ui/Toast'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import {
@@ -270,7 +271,7 @@ export function useDrawPolygon() {
             pointCount: newPoly.vertices.length,
           },
         })
-        toast.success(`Polygon created (${newPoly.areaSqKm} km²)`)
+        toast.success(i18n.t('mapTools.polygon.createdToast', { area: newPoly.areaSqKm }))
       } else {
         setPolyData(newPoly)
         setOpen(true)
@@ -430,7 +431,7 @@ export function useDrawPolygon() {
     })
 
     setOpen(false)
-    toast.success('Polygon saved')
+    toast.success(i18n.t('mapTools.polygon.savedToast'))
   }
 
   const handleDelete = () => {
@@ -438,7 +439,7 @@ export function useDrawPolygon() {
     updateSourceData(null)
     onDrawDelete?.({ id: polyData.id, tool: 'polygon' })
     setOpen(false)
-    toast.info('Polygon deleted')
+    toast.info(i18n.t('mapTools.polygon.deletedToast'))
   }
 
   const isExisting = polyDataRef.current.some((p) => p.id === polyData.id)

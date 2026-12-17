@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import type { LayerCategory } from '../../../shared/types/entities'
-import type { EntitiesUiState } from './entitiesUi.types'
+import type { BboxTuple, EntitiesUiState } from './entitiesUi.types'
 
 const initialState: EntitiesUiState = {
   activeCategory: 'aircrafts',
@@ -31,6 +31,7 @@ const initialState: EntitiesUiState = {
   selectedEntity: null,
   focusRequest: null,
   focusNonce: 0,
+  viewportBbox: null,
 }
 
 const entitiesUiSlice = createSlice({
@@ -94,6 +95,9 @@ const entitiesUiSlice = createSlice({
       state.focusNonce += 1
       state.focusRequest = { category, id, nonce: state.focusNonce }
     },
+    setViewportBbox(state, action: PayloadAction<BboxTuple | null>) {
+      state.viewportBbox = action.payload
+    },
   },
 })
 
@@ -106,6 +110,7 @@ export const {
   selectEntity,
   clearSelectedEntity,
   focusEntity,
+  setViewportBbox,
 } = entitiesUiSlice.actions
 
 export default entitiesUiSlice.reducer

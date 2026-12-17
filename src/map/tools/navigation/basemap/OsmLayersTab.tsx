@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { OsmLayerItem } from '../../types/mapTools.types'
 import { EyeIcon, EyeOffIcon } from '../../ui/Icons'
 
@@ -21,6 +22,7 @@ export function OsmLayersTab({
   onToggleLayer,
   onSetAllLayers,
 }: OsmLayersTabProps) {
+  const { t } = useTranslation()
   const [query, setQuery] = useState('')
 
   const filteredItems = useMemo(() => {
@@ -39,7 +41,7 @@ export function OsmLayersTab({
         <input
           type="text"
           className="mlt-input"
-          placeholder="Search OSM layers..."
+          placeholder={t('mapTools.basemap.searchOsm')}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           style={{ flex: 1, padding: '5px 9px', fontSize: '0.78rem' }}
@@ -50,7 +52,9 @@ export function OsmLayersTab({
           onClick={() => onSetAllLayers(!allVisible)}
           style={{ fontSize: '0.72rem', padding: '5px 8px', whiteSpace: 'nowrap' }}
         >
-          {allVisible ? 'Hide All' : 'Show All'}
+          {allVisible
+            ? t('mapTools.common.hideAll')
+            : t('mapTools.common.showAll')}
         </button>
       </div>
 
@@ -72,7 +76,7 @@ export function OsmLayersTab({
               padding: '12px 0',
             }}
           >
-            No layers matching &ldquo;{query}&rdquo;
+            {t('mapTools.basemap.noMatchingLayers', { query })}
           </div>
         ) : (
           filteredItems.map((item) => {

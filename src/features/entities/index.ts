@@ -25,6 +25,7 @@ export {
   selectEntity,
   clearSelectedEntity,
   focusEntity,
+  setViewportBbox,
 } from './store/entitiesUiSlice'
 export {
   selectActiveCategory,
@@ -32,6 +33,7 @@ export {
   selectItemVisibility,
   selectSelectedEntity,
   selectFocusRequest,
+  selectViewportBbox,
   selectActiveCategoryCount,
   selectIsEntityVisibleFn,
 } from './store/entitiesUiSelectors'

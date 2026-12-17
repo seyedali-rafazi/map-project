@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react'
 import type { MapMouseEvent } from 'maplibre-gl'
+import i18n from '../../../i18n'
 import { toast } from '../../../shared/components/ui/Toast'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import { isMapStyleReady } from '../../core/mapUtils'
@@ -149,7 +150,7 @@ export function DrawLayersProvider({
       e.preventDefault()
       const itemToDelete = drawnLayersRef.current.find((l) => l.id === clickedId)
       removeDrawnLayer(clickedId)
-      toast.success(`Erased ${itemToDelete?.name || 'drawn layer'}`)
+      toast.success(i18n.t('mapTools.drawManager.erasedLayer', { name: itemToDelete?.name || i18n.t('mapTools.drawManager.defaultLayerName') }))
     }
 
     map.on('click', handleEraserClick)
@@ -195,7 +196,7 @@ export function DrawLayersProvider({
     drawnLayersRef.current = []
     setDrawnLayers([])
     syncMapFeatures([])
-    toast.info('All drawn layers cleared')
+    toast.info(i18n.t('mapTools.drawManager.clearedAll'))
   }, [syncMapFeatures])
 
   const reorderDrawnLayers = useCallback(
@@ -265,11 +266,9 @@ export function DrawLayersProvider({
       const next = !prev
       if (next) {
         setActiveTool(null)
-        toast.info(
-          'Interactive Eraser Mode active: click any drawn shape to erase it'
-        )
+        toast.info(i18n.t('mapTools.drawManager.eraserActivated'))
       } else {
-        toast.info('Eraser Mode deactivated')
+        toast.info(i18n.t('mapTools.drawManager.eraserDeactivated'))
       }
       return next
     })

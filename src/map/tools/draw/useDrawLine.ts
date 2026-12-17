@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Feature, LineString } from 'geojson'
 import type { MapMouseEvent } from 'maplibre-gl'
+import i18n from '../../../i18n'
 import { toast } from '../../../shared/components/ui/Toast'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import {
@@ -176,7 +177,7 @@ export function useDrawLine() {
           properties: { ...newLine },
           metrics: { distanceKm: newLine.distanceKm },
         })
-        toast.success(`Line drawn (${newLine.distanceKm} km)`)
+        toast.success(i18n.t('mapTools.line.drawnToast', { distance: newLine.distanceKm }))
       } else {
         setLineData(newLine)
         setOpen(true)
@@ -326,7 +327,7 @@ export function useDrawLine() {
     })
 
     setOpen(false)
-    toast.success('Line saved')
+    toast.success(i18n.t('mapTools.line.savedToast'))
   }
 
   const handleDelete = () => {
@@ -334,7 +335,7 @@ export function useDrawLine() {
     updateDraftLineSource([])
     onDrawDelete?.({ id: lineData.id, tool: 'line' })
     setOpen(false)
-    toast.info('Line deleted')
+    toast.info(i18n.t('mapTools.line.deletedToast'))
   }
 
   const isExisting = linesRef.current.some((l) => l.id === lineData.id)

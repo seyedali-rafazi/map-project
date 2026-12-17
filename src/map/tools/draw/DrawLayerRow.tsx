@@ -1,4 +1,5 @@
 import type { DragEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { toast } from '../../../shared/components/ui/Toast'
 import type { DrawnLayerItem } from '../types/mapTools.types'
 import {
@@ -50,17 +51,6 @@ function getLayerColor(layer: DrawnLayerItem): string {
   )
 }
 
-function formatLayerSubtitle(layer: DrawnLayerItem): string {
-  const toolLabel = layer.tool
-    ? layer.tool.charAt(0).toUpperCase() + layer.tool.slice(1)
-    : 'Layer'
-  const parts = [toolLabel]
-  if (layer.metrics?.areaSqKm) parts.push(`${layer.metrics.areaSqKm} km²`)
-  if (layer.metrics?.radiusKm) parts.push(`r: ${layer.metrics.radiusKm} km`)
-  if (layer.metrics?.distanceKm) parts.push(`${layer.metrics.distanceKm} km`)
-  return parts.join(' · ')
-}
-
 export interface DrawLayerRowProps {
   layer: DrawnLayerItem
   actualIdx: number
@@ -100,10 +90,27 @@ export function DrawLayerRow({
   onToggleVisibility,
   onDelete,
 }: DrawLayerRowProps) {
+  const { t } = useTranslation()
   const ToolIcon = getToolIcon(layer.tool)
   const color = getLayerColor(layer)
   const isHidden = layer.visible === false
-  const subtitleText = formatLayerSubtitle(layer)
+
+  const toolLabel = layer.tool
+    ? t(`mapTools.drawManager.tools.${layer.tool}`, {
+        defaultValue: layer.tool.charAt(0).toUpperCase() + layer.tool.slice(1),
+      })
+    : t('mapTools.drawManager.tools.layer')
+  const parts = [toolLabel]
+  if (layer.metrics?.areaSqKm) {
+    parts.push(`${layer.metrics.areaSqKm} ${t('mapTools.common.km2')}`)
+  }
+  if (layer.metrics?.radiusKm) {
+    parts.push(`r: ${layer.metrics.radiusKm} ${t('mapTools.common.km')}`)
+  }
+  if (layer.metrics?.distanceKm) {
+    parts.push(`${layer.metrics.distanceKm} ${t('mapTools.common.km')}`)
+  }
+  const subtitleText = parts.join(' · ')
 
   return (
     <div
@@ -138,7 +145,7 @@ export function DrawLayerRow({
           color: 'var(--mlt-text-secondary)',
           flexShrink: 0,
         }}
-        title="Drag to reorder"
+        title={t('mapTools.drawManager.dragReorder')}
       >
         <GripIcon size={14} style={{ opacity: 0.45 }} />
       </div>
@@ -211,7 +218,7 @@ export function DrawLayerRow({
               textOverflow: 'ellipsis',
               color: isHidden ? 'var(--mlt-text-secondary)' : 'var(--mlt-text)',
             }}
-            title={`${layer.name} (Double-click to rename)`}
+            title={t('mapTools.drawManager.renameHint', { name: layer.name })}
           >
             {layer.name}
           </span>
@@ -239,7 +246,7 @@ export function DrawLayerRow({
           className="mlt-icon-btn"
           style={{ width: 24, height: 24 }}
           onClick={() => onZoom(layer.id)}
-          title="Zoom to layer"
+          title={t('mapTools.drawManager.zoomToLayer')}
         >
           <GpsIcon size={13} />
         </button>
@@ -249,7 +256,11 @@ export function DrawLayerRow({
           className="mlt-icon-btn"
           style={{ width: 24, height: 24 }}
           onClick={() => onToggleVisibility(layer.id)}
-          title={isHidden ? 'Show layer' : 'Hide layer'}
+          title={
+            isHidden
+              ? t('mapTools.drawManager.showLayer')
+              : t('mapTools.drawManager.hideLayer')
+          }
         >
           {isHidden ? (
             <EyeOffIcon size={14} color="var(--mlt-text-secondary)" />
@@ -264,9 +275,11 @@ export function DrawLayerRow({
           style={{ width: 24, height: 24 }}
           onClick={() => {
             onDelete(layer.id)
-            toast.info(`Deleted ${layer.name}`)
+            toast.info(
+              t('mapTools.drawManager.deletedLayer', { name: layer.name })
+            )
           }}
-          title="Delete layer"
+          title={t('mapTools.drawManager.deleteLayer')}
         >
           <TrashIcon size={13} color="var(--mlt-danger, #ff3b30)" />
         </button>

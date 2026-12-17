@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useMapTool } from '../context/MapToolContext'
 import { CheckIcon, LineIcon } from '../ui/Icons'
 import { Modal } from '../ui/Modal'
@@ -10,6 +11,7 @@ export function DrawLineControl({
   config,
   extraActions: propExtraActions,
 }: DrawControlProps) {
+  const { t } = useTranslation()
   const { extraActions: contextExtraActions } = useMapTool()
   const mergedActions =
     propExtraActions || config?.extraActions || contextExtraActions
@@ -47,8 +49,8 @@ export function DrawLineControl({
         onClick={() => setIsDrawingLine(!isDrawingLine)}
         title={
           isDrawingLine
-            ? 'Click points to draw line. Double click or click checkmark to finish'
-            : 'Draw Custom Polyline'
+            ? t('mapTools.line.activeTooltip')
+            : t('mapTools.line.idleTooltip')
         }
       >
         <LineIcon size={18} />
@@ -59,7 +61,7 @@ export function DrawLineControl({
           type="button"
           className="mlt-icon-btn"
           onClick={handleFinishDrawing}
-          title="Finish Drawing Line"
+          title={t('mapTools.line.finishTooltip')}
           style={{
             width: 32,
             height: 32,
@@ -75,7 +77,11 @@ export function DrawLineControl({
       <Modal
         open={open}
         onClose={handleCloseModal}
-        title={isExisting ? 'Edit Line' : 'New Line'}
+        title={
+          isExisting
+            ? t('mapTools.line.editTitle')
+            : t('mapTools.line.newTitle')
+        }
         footer={
           <DrawModalFooter
             isExisting={isExisting}
@@ -86,19 +92,21 @@ export function DrawLineControl({
         }
       >
         <div className="mlt-form-group">
-          <label className="mlt-form-label">Name / Label</label>
+          <label className="mlt-form-label">
+            {t('mapTools.common.nameLabel')}
+          </label>
           <input
             type="text"
             className="mlt-input"
             value={lineData.name}
             onChange={(e) => handlePropertyChange({ name: e.target.value })}
-            placeholder="e.g. Route Alpha"
+            placeholder={t('mapTools.line.placeholder')}
           />
         </div>
 
         {lineData.distanceKm !== undefined && (
           <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#2563eb' }}>
-            Total Length: {lineData.distanceKm} km
+            {t('mapTools.line.totalLength', { distance: lineData.distanceKm })}
           </div>
         )}
 
@@ -111,7 +119,9 @@ export function DrawLineControl({
           }}
         >
           <div className="mlt-form-group">
-            <label className="mlt-form-label">Line Color</label>
+            <label className="mlt-form-label">
+              {t('mapTools.line.lineColor')}
+            </label>
             <input
               type="color"
               className="mlt-color-picker"
@@ -124,7 +134,7 @@ export function DrawLineControl({
 
           <div className="mlt-form-group">
             <label className="mlt-form-label">
-              Width ({lineData.lineWidth}px)
+              {t('mapTools.line.widthLabel', { width: lineData.lineWidth })}
             </label>
             <input
               type="range"
@@ -141,7 +151,7 @@ export function DrawLineControl({
 
         <div className="mlt-form-group">
           <label className="mlt-form-label">
-            Opacity ({lineData.opacity}%)
+            {t('mapTools.common.opacity', { value: lineData.opacity })}
           </label>
           <input
             type="range"
@@ -164,7 +174,7 @@ export function DrawLineControl({
               distanceKm: lineData.distanceKm,
             },
           })}
-          copySuccessMessage="Copied Line GeoJSON"
+          copySuccessMessage={t('mapTools.line.copiedToast')}
           actions={mergedActions}
           context={{
             tool: 'line',

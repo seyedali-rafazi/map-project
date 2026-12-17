@@ -5,6 +5,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react'
+import { useTranslation } from 'react-i18next'
 import { toast } from '../../../../shared/components/ui/Toast'
 import { isDarkColor } from '../../../../shared/utils/color'
 import { useMapInstance } from '../../../core/MapInstanceContext'
@@ -101,8 +102,8 @@ export function BasemapSwitcher({
   embedded = false,
   margin,
   icon,
-  tooltip = 'Basemap & Overlays',
-  title = 'Basemap & Overlays',
+  tooltip,
+  title,
   size,
   width,
   popoverPlacement = 'auto',
@@ -112,8 +113,23 @@ export function BasemapSwitcher({
   className = '',
   id,
 }: BasemapSwitcherProps) {
+  const { t } = useTranslation()
   const { isInAccordion } = useAccordionContext()
   const map = useMapInstance()
+
+  const resolvedTooltip = tooltip ?? t('mapTools.basemap.title')
+  const resolvedTitle = title ?? t('mapTools.basemap.title')
+
+  const localizedOsmItems = useMemo<OsmLayerItem[]>(
+    () =>
+      osmLayerItems === DEFAULT_OSM_LAYER_ITEMS
+        ? osmLayerItems.map((item) => ({
+            ...item,
+            name: t(`basemaps.osmLayers.${item.key}`, { defaultValue: item.name }),
+          }))
+        : osmLayerItems,
+    [osmLayerItems, t]
+  )
 
   const isEmbeddedInNav = inNavigator || embedded
   const isStandalone = !isEmbeddedInNav && (Boolean(position) || !isInAccordion)
@@ -238,13 +254,15 @@ export function BasemapSwitcher({
         map.setStyle(selected.style)
       } catch (err) {
         console.error('Failed to set map style:', err)
-        toast.error(`Failed to switch to ${selected.name}`)
+        toast.error(t('mapTools.basemap.failedSwitch', { name: selected.name }))
         return
       }
     }
 
     onLayerChange?.(selected)
-    toast.success(`Switched basemap: ${selected.name}`)
+    toast.success(
+      t('mapTools.basemap.switchedBasemap', { name: selected.name })
+    )
   }
 
   const handleToggleOverlay = (ov: MapOverlayDefinition) => {
@@ -256,10 +274,10 @@ export function BasemapSwitcher({
     activeOverlayIdsRef.current = nextIds
     if (isCurrentlyActive) {
       removeOverlay(ov.id)
-      toast.info(`Disabled overlay: ${ov.name}`)
+      toast.info(t('mapTools.basemap.disabledOverlay', { name: ov.name }))
     } else {
       applyOverlay(ov, overlayOpacities[ov.id] ?? 1)
-      toast.success(`Enabled overlay: ${ov.name}`)
+      toast.success(t('mapTools.basemap.enabledOverlay', { name: ov.name }))
     }
 
     if (controlledOverlayIds === undefined) {
@@ -292,8 +310,8 @@ export function BasemapSwitcher({
     }
     syncDayNight(next)
     onDayNightChange?.(next)
-    if (next) toast.success('Day/Night line enabled')
-    else toast.info('Day/Night line disabled')
+    if (next) toast.success(t('mapTools.basemap.dayNightEnabled'))
+    else toast.info(t('mapTools.basemap.dayNightDisabled'))
   }
 
   const open = Boolean(anchorEl)
@@ -335,8 +353,8 @@ export function BasemapSwitcher({
       onClick={(e: MouseEvent<HTMLButtonElement>) =>
         setAnchorEl(anchorEl ? null : e.currentTarget)
       }
-      title={tooltip}
-      aria-label={tooltip}
+      title={resolvedTooltip}
+      aria-label={resolvedTooltip}
     >
       {icon ?? <LayersIcon size={isInAccordion ? 18 : 16} />}
       {activeFeatureCount > 0 && (
@@ -397,14 +415,16 @@ export function BasemapSwitcher({
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <LayersIcon size={16} style={{ color: '#2563eb' }} />
-            <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>{title}</span>
+            <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>
+              {resolvedTitle}
+            </span>
           </div>
           <button
             type="button"
             className="mlt-icon-btn"
             style={{ width: 24, height: 24, padding: 0 }}
             onClick={() => setAnchorEl(null)}
-            title="Close"
+            title={t('mapTools.common.close')}
           >
             <CloseIcon size={14} />
           </button>
@@ -427,7 +447,9 @@ export function BasemapSwitcher({
               onClick={() => setActiveTab('layers')}
               style={tabButtonStyle('layers')}
             >
-              Base Maps ({effectiveLayers.length})
+              {t('mapTools.basemap.baseMapsTab', {
+                count: effectiveLayers.length,
+              })}
             </button>
             {effectiveOverlays.length > 0 && (
               <button
@@ -435,7 +457,10 @@ export function BasemapSwitcher({
                 onClick={() => setActiveTab('overlays')}
                 style={tabButtonStyle('overlays')}
               >
-                Overlays ({activeOverlayIds.length}/{effectiveOverlays.length})
+                {t('mapTools.basemap.overlaysTab', {
+                  active: activeOverlayIds.length,
+                  total: effectiveOverlays.length,
+                })}
               </button>
             )}
             {hasOsmLayers && (
@@ -444,7 +469,10 @@ export function BasemapSwitcher({
                 onClick={() => setActiveTab('osm-layers')}
                 style={tabButtonStyle('osm-layers')}
               >
-                OSM Layers ({visibleOsmCount}/{osmLayerItems.length})
+                {t('mapTools.basemap.osmLayersTab', {
+                  visible: visibleOsmCount,
+                  total: localizedOsmItems.length,
+                })}
               </button>
             )}
           </div>
@@ -480,7 +508,7 @@ export function BasemapSwitcher({
 
         {activeTab === 'osm-layers' && hasOsmLayers && (
           <OsmLayersTab
-            items={osmLayerItems}
+            items={localizedOsmItems}
             layersState={effectiveOsmLayers}
             allVisible={allOsmVisible}
             isDark={isDark}

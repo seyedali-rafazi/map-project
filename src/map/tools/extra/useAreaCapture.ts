@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { MapMouseEvent, Point } from 'maplibre-gl'
+import i18n from '../../../i18n'
 import { toast } from '../../../shared/components/ui/Toast'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import { useExclusiveTool, useMapTool } from '../context/MapToolContext'
@@ -110,7 +111,7 @@ export function useAreaCapture() {
           properties: { ...rect },
         })
 
-        toast.success('Area snapshot captured')
+        toast.success(i18n.t('mapTools.capture.capturedToast'))
       }
     }
 
@@ -178,7 +179,7 @@ export function useAreaCapture() {
     a.click()
     document.body.removeChild(a)
     setModalOpen(false)
-    toast.success('Image downloaded')
+    toast.success(i18n.t('mapTools.capture.downloadedToast'))
   }
 
   return {

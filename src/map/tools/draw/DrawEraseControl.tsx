@@ -1,8 +1,10 @@
+import { useTranslation } from 'react-i18next'
 import { useDrawLayers } from '../context/DrawLayersContext'
 import type { ToolItemConfig } from '../types/mapTools.types'
 import { EraserIcon } from '../ui/Icons'
 
 export function DrawEraseControl(_props?: { config?: ToolItemConfig }) {
+  const { t } = useTranslation()
   const { drawnLayers, isEraserMode, toggleEraserMode } = useDrawLayers()
 
   return (
@@ -12,8 +14,8 @@ export function DrawEraseControl(_props?: { config?: ToolItemConfig }) {
       onClick={toggleEraserMode}
       title={
         isEraserMode
-          ? 'Eraser Tool Active (Click any shape to delete it)'
-          : `Erase Shapes (${drawnLayers.length} drawn)`
+          ? t('mapTools.eraser.active')
+          : t('mapTools.eraser.idle', { count: drawnLayers.length })
       }
       style={
         isEraserMode

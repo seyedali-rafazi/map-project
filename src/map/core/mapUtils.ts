@@ -16,19 +16,36 @@ export function isMapStyleReady(map: MapLibreMap | null | undefined): boolean {
   }
 }
 
+export interface GeoJsonSourceOptions {
+  cluster?: boolean
+  clusterMaxZoom?: number
+  clusterRadius?: number
+}
+
 /**
  * Upserts a GeoJSON source on a MapLibre map instance.
  */
 export function setGeoJsonSource(
   map: MapLibreMap,
   sourceId: string,
-  data: FeatureCollection
+  data: FeatureCollection,
+  options?: GeoJsonSourceOptions
 ): void {
   const existing = map.getSource(sourceId) as GeoJSONSource | undefined
   if (existing && typeof existing.setData === 'function') {
     existing.setData(data)
   } else if (!existing) {
-    map.addSource(sourceId, { type: 'geojson', data })
+    map.addSource(sourceId, {
+      type: 'geojson',
+      data,
+      ...(options?.cluster
+        ? {
+            cluster: true,
+            clusterMaxZoom: options.clusterMaxZoom ?? 6,
+            clusterRadius: options.clusterRadius ?? 46,
+          }
+        : {}),
+    })
   }
 }
 

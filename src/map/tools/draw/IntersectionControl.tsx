@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { toast } from '../../../shared/components/ui/Toast'
 import { copyToClipboard } from '../../../shared/utils/export'
 import { useAccordionContext } from '../context/AccordionContext'
@@ -19,6 +20,7 @@ export function IntersectionControl({
   config,
   extraActions: propExtraActions,
 }: DrawControlProps) {
+  const { t } = useTranslation()
   const { extraActions: contextExtraActions } = useMapTool()
   const { backgroundColor } = useAccordionContext()
   const mergedActions =
@@ -61,8 +63,8 @@ export function IntersectionControl({
         }}
         title={
           isIntersectMode
-            ? 'Line Intersection Active (click to turn off)'
-            : 'Line Intersection Detector'
+            ? t('mapTools.intersection.activeTooltip')
+            : t('mapTools.intersection.idleTooltip')
         }
       >
         <SplitIcon size={18} />
@@ -73,7 +75,7 @@ export function IntersectionControl({
           type="button"
           className="mlt-icon-btn"
           onClick={handleFinishDrawing}
-          title="Finish Drawing Polyline"
+          title={t('mapTools.intersection.finishTooltip')}
           style={{
             width: 32,
             height: 32,
@@ -103,7 +105,7 @@ export function IntersectionControl({
             }}
           >
             <span style={{ fontWeight: 700, fontSize: '0.88rem' }}>
-              Intersection Detector
+              {t('mapTools.intersection.title')}
             </span>
             <div
               style={{
@@ -113,7 +115,11 @@ export function IntersectionControl({
                 backgroundColor: isIntersectMode ? '#10b981' : '#86868b',
                 boxShadow: isIntersectMode ? '0 0 6px #10b981' : 'none',
               }}
-              title={isIntersectMode ? 'Active' : 'Inactive'}
+              title={
+                isIntersectMode
+                  ? t('mapTools.common.active')
+                  : t('mapTools.common.inactive')
+              }
             />
           </div>
 
@@ -125,8 +131,8 @@ export function IntersectionControl({
             }}
           >
             {!hasEnoughPoints
-              ? 'Click on map to place points. Move mouse for live preview.'
-              : 'Polyline ready. Double-click or click Finish Line.'}
+              ? t('mapTools.intersection.hintStart')
+              : t('mapTools.intersection.hintReady')}
           </div>
 
           {hasEnoughPoints && (
@@ -137,7 +143,7 @@ export function IntersectionControl({
                 onClick={handleFinishDrawing}
                 style={{ flex: 1, fontSize: '0.75rem', padding: '5px 8px' }}
               >
-                <CheckIcon size={13} /> Finish Line
+                <CheckIcon size={13} /> {t('mapTools.intersection.finishLine')}
               </button>
               <button
                 type="button"
@@ -145,7 +151,7 @@ export function IntersectionControl({
                 onClick={handleCancelLine}
                 style={{ fontSize: '0.75rem', padding: '5px 8px' }}
               >
-                Cancel
+                {t('mapTools.common.cancel')}
               </button>
             </div>
           )}
@@ -162,10 +168,10 @@ export function IntersectionControl({
             }}
           >
             <span>
-              Lines: <strong>{totalLines}</strong>
+              {t('mapTools.intersection.lines')} <strong>{totalLines}</strong>
             </span>
             <span>
-              Crossings:{' '}
+              {t('mapTools.intersection.crossings')}{' '}
               <strong
                 style={{
                   color:
@@ -213,7 +219,7 @@ export function IntersectionControl({
                         backgroundColor: '#ff3b30',
                       }}
                     />
-                    <span style={{ fontFamily: 'monospace' }}>
+                    <span style={{ fontFamily: 'monospace' }} dir="ltr">
                       [{pt[0].toFixed(4)}, {pt[1].toFixed(4)}]
                     </span>
                   </div>
@@ -223,7 +229,7 @@ export function IntersectionControl({
                       className="mlt-btn mlt-btn-secondary"
                       onClick={() => zoomToPoint(pt)}
                       style={{ padding: '2px 5px', fontSize: '0.68rem' }}
-                      title="Zoom"
+                      title={t('mapTools.common.zoom')}
                     >
                       <NavigationIcon size={10} />
                     </button>
@@ -232,10 +238,14 @@ export function IntersectionControl({
                       className="mlt-btn mlt-btn-outlined"
                       onClick={() => {
                         void copyToClipboard(JSON.stringify(pt))
-                        toast.success(`Copied Point ${i + 1}`)
+                        toast.success(
+                          t('mapTools.intersection.copiedPoint', {
+                            index: i + 1,
+                          })
+                        )
                       }}
                       style={{ padding: '2px 5px', fontSize: '0.68rem' }}
-                      title="Copy"
+                      title={t('mapTools.common.copy')}
                     >
                       <CopyIcon size={10} />
                     </button>
@@ -253,7 +263,7 @@ export function IntersectionControl({
                 onClick={clearAll}
                 style={{ fontSize: '0.75rem', padding: '5px 8px' }}
               >
-                <TrashIcon size={12} /> Clear
+                <TrashIcon size={12} /> {t('mapTools.common.clear')}
               </button>
             )}
             {intersections.length > 0 && (
@@ -262,11 +272,11 @@ export function IntersectionControl({
                 className="mlt-btn mlt-btn-outlined"
                 onClick={() => {
                   void copyToClipboard(JSON.stringify(intersections))
-                  toast.success('Copied all intersection coordinates')
+                  toast.success(t('mapTools.intersection.copiedAll'))
                 }}
                 style={{ fontSize: '0.75rem', padding: '5px 8px', flex: 1 }}
               >
-                <CopyIcon size={12} /> Copy All
+                <CopyIcon size={12} /> {t('mapTools.intersection.copyAll')}
               </button>
             )}
           </div>

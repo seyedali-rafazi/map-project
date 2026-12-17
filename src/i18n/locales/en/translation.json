@@ -44,6 +44,8 @@
     "showAll": "Show all items",
     "hideAll": "Hide all items",
     "toggleLabels": "Toggle map labels",
+    "toggleViewport": "Toggle viewport-only loading (bbox)",
+    "viewportBadge": "Viewport",
     "refresh": "Refresh data",
     "searchPlaceholder": "Search {{category}}...",
     "loadingItems": "Loading {{category}}...",
@@ -122,6 +124,14 @@
       "en": "English",
       "fa": "فارسی"
     },
+    "mapDisplay": {
+      "title": "Map Display & Performance",
+      "coordinateFormat": "Coordinate Format",
+      "scaleBar": "Show Scale Bar",
+      "graticule": "Show Graticule Grid",
+      "clustering": "Point Clustering (Low Zoom)",
+      "viewportLoading": "Viewport Loading (BBox)"
+    },
     "layers": {
       "aircrafts": {
         "title": "Airplane Settings",
@@ -177,5 +187,464 @@
     "exportedGeoJson": "Exported GeoJSON file",
     "copyCoords": "Copy Coords",
     "coordsCopied": "Coordinates copied to clipboard"
+  },
+  "basemaps": {
+    "osm": {
+      "name": "OSM Classic",
+      "description": "Offline OpenStreetMap classic cartography"
+    },
+    "dark": {
+      "name": "Modern Dark",
+      "description": "High-contrast dark vector theme"
+    },
+    "blueprint": {
+      "name": "Cyber Blueprint",
+      "description": "Futuristic grid & neon vectors"
+    },
+    "osmLayers": {
+      "earth": "Earth / Landmass",
+      "water": "Water Bodies & Oceans",
+      "landuse": "Parks & Green Landuse",
+      "roads": "Roads & Highways",
+      "borders": "Country Borders",
+      "labels": "Text Labels"
+    }
+  },
+  "overlays": {
+    "weatherCurrent": {
+      "name": "Current weather",
+      "description": "Map server precipitation radar contours (PostGIS / Martin)",
+      "legend": {
+        "drizzle": "Drizzle",
+        "light": "Light",
+        "mod": "Mod",
+        "heavy": "Heavy",
+        "storm": "Storm"
+      }
+    },
+    "weatherCloud": {
+      "name": "Cloud",
+      "description": "Map server satellite cloud cover decks (PostGIS / Martin)",
+      "legend": {
+        "cirrus": "Cirrus",
+        "broken": "Broken",
+        "overcast": "Overcast"
+      }
+    },
+    "weatherWinds": {
+      "name": "Winds",
+      "description": "Map server wind vectors & Windy-style animated arrows"
+    },
+    "weatherIcing": {
+      "name": "Hi-res icing",
+      "description": "Map server aviation icing severity contours (PostGIS / Martin)",
+      "legend": {
+        "light": "Light",
+        "moderate": "Moderate",
+        "severe": "Severe"
+      }
+    },
+    "weatherTurbulence": {
+      "name": "Hi-res turbulence",
+      "description": "Map server CAT & mountain-wave turbulence (PostGIS / Martin)",
+      "legend": {
+        "light": "Light",
+        "moderate": "Moderate",
+        "severe": "Severe"
+      }
+    },
+    "postgisCountries": {
+      "name": "PostGIS Country Polygons",
+      "description": "Local PostgreSQL countries vector layer"
+    }
+  },
+  "mapTools": {
+    "common": {
+      "close": "Close",
+      "cancel": "Cancel",
+      "save": "Save",
+      "delete": "Delete",
+      "clear": "Clear",
+      "done": "Done",
+      "copy": "Copy",
+      "zoom": "Zoom",
+      "export": "Export",
+      "clearAll": "Clear All",
+      "showAll": "Show All",
+      "hideAll": "Hide All",
+      "collapse": "Collapse",
+      "closeModal": "Close modal",
+      "quickActions": "Quick Actions:",
+      "copyGeoJson": "Copy GeoJSON",
+      "nameLabel": "Name / Label",
+      "fillColor": "Fill Color",
+      "outlineColor": "Outline Color",
+      "fillOpacity": "Fill Opacity ({{value}}%)",
+      "opacity": "Opacity ({{value}}%)",
+      "opacityLabel": "Opacity:",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "active": "Active",
+      "inactive": "Inactive",
+      "on": "On",
+      "off": "Off",
+      "km": "km",
+      "km2": "km²",
+      "m2": "m²"
+    },
+    "accordions": {
+      "draw": "DRAW",
+      "tool": "TOOL",
+      "toolsTooltip": "{{name}} Tools"
+    },
+    "navigator": {
+      "flyHome": "Fly to Home View (H)",
+      "resetNorth": "Reset North / Bearing (N)",
+      "zoomIn": "Zoom In (+)",
+      "zoomOut": "Zoom Out (-)",
+      "locateMe": "Locate Me (GPS)",
+      "boxZoom": "Box Zoom (Shift + Drag)",
+      "boxZoomActive": "Shift + Drag enabled",
+      "returnedHome": "Returned to home view",
+      "geoNotSupported": "Geolocation is not supported by your browser",
+      "locatedPosition": "Located your position",
+      "geoError": "Geolocation error: {{message}}",
+      "boxZoomHint": "Shift + drag on map to box-zoom"
+    },
+    "viewControl": {
+      "enterFullscreen": "Enter Fullscreen (F)",
+      "exitFullscreen": "Exit Fullscreen (F)",
+      "fullscreenError": "Error enabling fullscreen: {{message}}",
+      "exitFullscreenError": "Error exiting fullscreen: {{message}}",
+      "keyboardShortcuts": "Keyboard Shortcuts (?)"
+    },
+    "coordinates": {
+      "lat": "Lat",
+      "lon": "Lon",
+      "zoomShort": "Z",
+      "tooltip": "Cursor Coordinates & Zoom",
+      "formatTooltip": "Coordinate format: {{format}} (click to switch)",
+      "pickHint": "Click anywhere on the map to copy coordinates",
+      "copiedToast": "Copied coordinates: {{text}}",
+      "pickActive": "Click on map to copy coordinates (or click to cancel)",
+      "copiedTitle": "Copied to clipboard!",
+      "pickTitle": "Click to pick and copy coordinates from map",
+      "pickAria": "Copy coordinates from map",
+      "formatSwitched": "Coordinate format: {{format}}"
+    },
+    "scaleBar": {
+      "tooltip": "Map scale (click to switch units)",
+      "metric": "Metric",
+      "imperial": "Imperial",
+      "nautical": "Nautical",
+      "units": {
+        "m": "m",
+        "km": "km",
+        "ft": "ft",
+        "mi": "mi",
+        "nm": "NM"
+      }
+    },
+    "graticule": {
+      "title": "Graticule Coordinate Grid (G)",
+      "enabled": "Graticule grid enabled",
+      "disabled": "Graticule grid disabled"
+    },
+    "basemap": {
+      "title": "Basemaps & Overlays",
+      "baseMapsTab": "Base Maps ({{count}})",
+      "overlaysTab": "Overlays ({{active}}/{{total}})",
+      "osmLayersTab": "OSM Layers ({{visible}}/{{total}})",
+      "switchedBasemap": "Switched basemap: {{name}}",
+      "failedSwitch": "Failed to switch to {{name}}",
+      "enabledOverlay": "Enabled overlay: {{name}}",
+      "disabledOverlay": "Disabled overlay: {{name}}",
+      "brightness": "Brightness",
+      "resetBrightness": "Click to reset brightness to 100%",
+      "mapBrightness": "Map brightness",
+      "darkerMap": "Darker map",
+      "decreaseBrightness": "Decrease map brightness",
+      "fullBrightness": "Full brightness (100%)",
+      "resetFullBrightness": "Reset map brightness to full",
+      "dayNightHeading": "DAY/NIGHT LINE",
+      "dayNightOn": "Turn off Day/Night line",
+      "dayNightOff": "Turn on Day/Night line",
+      "dayNightDesc": "See where it is day and night on the map at a glance",
+      "liveUtc": "Live UTC terminator",
+      "dayNightEnabled": "Day/Night line enabled",
+      "dayNightDisabled": "Day/Night line disabled",
+      "searchOsm": "Search OSM layers...",
+      "noMatchingLayers": "No layers matching \"{{query}}\""
+    },
+    "drawManager": {
+      "tooltip": "Drawn Layers Manager ({{count}})",
+      "title": "Drawn Layers",
+      "hideAllTitle": "Hide all layers",
+      "showAllTitle": "Show all layers",
+      "emptyTitle": "No Drawn Layers",
+      "emptyDesc": "Draw markers, lines, rectangles, circles, or polygons. They will appear here to manage, reorder, export, and toggle visibility.",
+      "visibleCount": "{{visible}}/{{total}} visible",
+      "exportTooltip": "Download all drawn shapes as GeoJSON",
+      "exportedToast": "Exported {{count}} feature(s) as GeoJSON",
+      "dragReorder": "Drag to reorder",
+      "renameHint": "{{name}} (Double-click to rename)",
+      "zoomToLayer": "Zoom to layer",
+      "showLayer": "Show layer",
+      "hideLayer": "Hide layer",
+      "deleteLayer": "Delete layer",
+      "deletedLayer": "Deleted {{name}}",
+      "erasedLayer": "Erased {{name}}",
+      "defaultLayerName": "drawn layer",
+      "clearedAll": "All drawn layers cleared",
+      "eraserActivated": "Eraser Mode active — click any drawn shape on the map to delete it",
+      "eraserDeactivated": "Eraser Mode deactivated",
+      "tools": {
+        "marker": "Marker",
+        "line": "Line",
+        "polygon": "Polygon",
+        "circle": "Circle",
+        "rectangle": "Rectangle",
+        "freedraw": "Freehand",
+        "intersection": "Intersection",
+        "layer": "Layer"
+      }
+    },
+    "eraser": {
+      "active": "Eraser Tool Active (Click any shape to delete it)",
+      "idle": "Erase Shapes ({{count}} drawn)"
+    },
+    "marker": {
+      "activeTooltip": "Click on map to drop marker",
+      "idleTooltip": "Draw / Place Marker",
+      "editTitle": "Edit Marker",
+      "newTitle": "New Marker",
+      "placeholder": "e.g. Landmark Pin",
+      "pinColor": "Pin Color",
+      "symbolColor": "Symbol Color",
+      "symbolIcon": "Symbol Icon",
+      "icons": {
+        "star": "Star",
+        "circle": "Circle",
+        "square": "Square",
+        "pin": "Simple Pin"
+      },
+      "sizeLabel": "Size ({{size}}px)",
+      "copiedToast": "Copied GeoJSON to clipboard",
+      "addedToast": "Marker added",
+      "savedToast": "Marker saved",
+      "removedToast": "Marker removed"
+    },
+    "line": {
+      "activeTooltip": "Click points to draw line. Double click or click checkmark to finish",
+      "idleTooltip": "Draw Custom Polyline",
+      "finishTooltip": "Finish Drawing Line",
+      "editTitle": "Edit Line",
+      "newTitle": "New Line",
+      "placeholder": "e.g. Route Alpha",
+      "totalLength": "Total Length: {{distance}} km",
+      "lineColor": "Line Color",
+      "widthLabel": "Width ({{width}}px)",
+      "copiedToast": "Copied Line GeoJSON",
+      "drawnToast": "Line drawn ({{distance}} km)",
+      "savedToast": "Line saved",
+      "deletedToast": "Line deleted"
+    },
+    "polygon": {
+      "activeTooltip": "Click points to outline polygon. Double click or checkmark to close",
+      "idleTooltip": "Draw Custom Polygon",
+      "finishTooltip": "Complete Polygon",
+      "editTitle": "Edit Polygon",
+      "newTitle": "New Polygon",
+      "placeholder": "e.g. Zone A",
+      "calculatedArea": "Calculated Area: {{areaKm}} km² ({{areaM}} m²)",
+      "copiedToast": "Copied Polygon GeoJSON",
+      "createdToast": "Polygon created ({{area}} km²)",
+      "savedToast": "Polygon saved",
+      "deletedToast": "Polygon deleted"
+    },
+    "rectangle": {
+      "activeTooltip": "Click corner 1, then click corner 2 to draw rectangle",
+      "idleTooltip": "Draw Custom Rectangle",
+      "editTitle": "Edit Rectangle",
+      "newTitle": "New Rectangle",
+      "placeholder": "e.g. Bounding Box",
+      "area": "Area: {{area}} km²",
+      "copiedToast": "Copied Rectangle GeoJSON",
+      "secondCornerHint": "Move cursor and click opposite corner to finish rectangle",
+      "createdToast": "Rectangle created ({{area}} km²)",
+      "savedToast": "Rectangle saved",
+      "deletedToast": "Rectangle deleted"
+    },
+    "circle": {
+      "activeTooltip": "Click center, then move mouse and click to set radius",
+      "idleTooltip": "Draw Custom Circle",
+      "editTitle": "Edit Circle",
+      "newTitle": "New Circle",
+      "placeholder": "e.g. Coverage Zone",
+      "radiusArea": "Radius: {{radius}} km | Area: {{area}} km²",
+      "radiusLabel": "Radius ({{radius}} km)",
+      "copiedToast": "Copied Circle GeoJSON",
+      "radiusHint": "Move cursor and click to set circle radius",
+      "createdToast": "Circle created (radius {{radius}} km)",
+      "savedToast": "Circle saved",
+      "deletedToast": "Circle deleted"
+    },
+    "freedraw": {
+      "activeTooltip": "Freehand Pen active (click to turn off)",
+      "idleTooltip": "Freehand Pen Draw",
+      "brushSettings": "Brush Settings",
+      "strokePreview": "Stroke Preview",
+      "customColor": "Custom Color",
+      "strokeWidth": "Stroke Width",
+      "addedToast": "Freehand stroke added ({{distance}} km)",
+      "clearedToast": "Cleared freehand drawings"
+    },
+    "intersection": {
+      "activeTooltip": "Line Intersection Active (click to turn off)",
+      "idleTooltip": "Line Intersection Detector",
+      "finishTooltip": "Finish Drawing Polyline",
+      "title": "Intersection Detector",
+      "hintStart": "Click on map to place points. Move mouse for live preview.",
+      "hintReady": "Polyline ready. Double-click or click Finish Line.",
+      "finishLine": "Finish Line",
+      "lines": "Lines:",
+      "crossings": "Crossings:",
+      "copiedPoint": "Copied Point {{index}}",
+      "copiedAll": "Copied all intersection coordinates",
+      "copyAll": "Copy All",
+      "foundToast": "Detected {{count}} intersection(s)",
+      "noCrossingToast": "Line added (no crossings found)",
+      "cancelledToast": "Cancelled current line drawing",
+      "clearedToast": "Cleared intersection lines",
+      "zoomedToast": "Zoomed to [{{lng}}, {{lat}}]"
+    },
+    "goto": {
+      "tooltip": "Go to Coordinates",
+      "title": "Fly to Coordinates",
+      "latPlaceholder": "e.g. 35.6892",
+      "lngPlaceholder": "e.g. 51.3890",
+      "zoomLevel": "Zoom Level",
+      "submit": "Go to Location",
+      "invalidLat": "Please enter a valid Latitude (-90 to 90)",
+      "invalidLng": "Please enter a valid Longitude (-180 to 180)",
+      "navigating": "Navigating to [{{lat}}, {{lng}}]"
+    },
+    "ruler": {
+      "activeTooltip": "Click points to measure distance. Double click or checkmark to finish",
+      "idleTooltip": "Distance Ruler",
+      "finishTooltip": "Finish Measurement",
+      "title": "Distance Measurement",
+      "pointsMeasured": "Points measured: {{count}}",
+      "copyDistance": "Copy Distance",
+      "copiedDistance": "Distance copied to clipboard",
+      "finishedToast": "Measurement finished: {{distance}} km",
+      "clearedToast": "Cleared ruler measurement"
+    },
+    "capture": {
+      "activeTooltip": "Click and drag to select area to capture",
+      "idleTooltip": "Capture Map Area (Screenshot)",
+      "title": "Area Snapshot Preview",
+      "downloadPng": "Download PNG",
+      "altPreview": "Captured Map Area",
+      "fileName": "File Name",
+      "capturedToast": "Area snapshot captured",
+      "downloadedToast": "Image downloaded"
+    },
+    "imageOverlay": {
+      "tooltip": "Image Overlay Manager",
+      "title": "Image Overlays",
+      "add": "+ Add",
+      "empty": "No overlay images placed yet.",
+      "adjust": "Adjust: {{name}}",
+      "scale": "Scale ({{scale}}x)",
+      "rotation": "Rotation ({{deg}}°)",
+      "deleteOverlay": "Delete Overlay",
+      "modalTitle": "Add Image Overlay",
+      "placeOnMap": "Place on Map",
+      "overlayName": "Overlay Name",
+      "overlayNamePlaceholder": "e.g. Master Plan Blueprint",
+      "uploadLocal": "Upload Local Image (Offline)",
+      "orUrl": "Or Image URL / Data URI",
+      "urlPlaceholder": "https://example.com/map-overlay.png",
+      "missingUrl": "Please provide an image URL or upload a local file",
+      "placedToast": "Image overlay placed on map center (drag to move)",
+      "removedToast": "Image overlay removed",
+      "defaultName": "Overlay {{index}}"
+    },
+    "layerVisibility": {
+      "tooltip": "Layer Visibility",
+      "title": "Layer Visibility",
+      "items": {
+        "marker": "Markers",
+        "line": "Lines",
+        "polygon": "Polygons",
+        "circle": "Circles",
+        "rectangle": "Rectangles",
+        "freedraw": "Freehand Drawings",
+        "intersection": "Intersections",
+        "ruler": "Ruler Measurements",
+        "overlay": "Image Overlays"
+      }
+    }
+  },
+  "print": {
+    "tooltip": "Print / Export PDF Map Report (P)",
+    "modalTitle": "Map Report & PDF Export",
+    "defaultReportTitle": "MapStack Tactical Map Report",
+    "reportTitle": "Report Title",
+    "subtitle": "Subtitle / Notes",
+    "subtitlePlaceholder": "Optional operational summary or remarks...",
+    "paperSize": "Paper Size",
+    "orientation": "Orientation",
+    "landscape": "Landscape",
+    "portrait": "Portrait",
+    "includeLegend": "Include Legend",
+    "includeCompass": "Include Compass Rose",
+    "includeScaleBar": "Include Scale Bar",
+    "includeMetadata": "Include Coordinates & Metadata",
+    "printPdf": "Print / Save PDF",
+    "downloadPng": "Download Report PNG",
+    "previewAlt": "Map Report Preview",
+    "legendTitle": "Map Legend",
+    "north": "N",
+    "east": "E",
+    "south": "S",
+    "west": "W",
+    "centerLabel": "Center",
+    "zoomLabel": "Zoom",
+    "projectionLabel": "Projection",
+    "themeLabel": "Basemap",
+    "generatedAt": "Generated",
+    "itemsCount": "{{count}} items",
+    "exportedPdfToast": "Opening print dialog for PDF export",
+    "exportedPngToast": "Map report PNG downloaded",
+    "exportErrorToast": "Failed to capture map for report"
+  },
+  "shortcuts": {
+    "title": "Keyboard Shortcuts",
+    "subtitle": "Quick map navigation and workspace controls",
+    "groups": {
+      "navigation": "Navigation & View",
+      "display": "Map Details & Overlays",
+      "panels": "Workspace Panels"
+    },
+    "items": {
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "home": "Fly to home view",
+      "resetNorth": "Reset North / Bearing",
+      "fullscreen": "Toggle fullscreen",
+      "graticule": "Toggle graticule coordinate grid",
+      "coordFormat": "Cycle coordinate format (DD / DMS / UTM / MGRS)",
+      "theme": "Cycle basemap theme",
+      "projection": "Toggle 2D Mercator / 3D Globe",
+      "dayNight": "Toggle Day/Night terminator line",
+      "print": "Open Print / PDF Map Report",
+      "layersPanel": "Toggle Layers panel",
+      "filterPanel": "Toggle Filter panel",
+      "settingsPanel": "Toggle Settings panel",
+      "escape": "Close active tool, popup, or panel",
+      "help": "Show / hide keyboard shortcuts"
+    }
   }
 }

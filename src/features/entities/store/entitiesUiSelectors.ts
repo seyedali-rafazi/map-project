@@ -17,6 +17,8 @@ export const selectSelectedEntity = (state: RootState) =>
   state.entitiesUi.selectedEntity
 export const selectFocusRequest = (state: RootState) =>
   state.entitiesUi.focusRequest
+export const selectViewportBbox = (state: RootState) =>
+  state.entitiesUi.viewportBbox
 
 export const selectActiveCategoryCount = createSelector(
   [selectCategoryEnabled],

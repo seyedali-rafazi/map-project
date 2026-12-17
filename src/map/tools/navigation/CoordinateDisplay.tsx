@@ -7,15 +7,23 @@ import {
   type MouseEvent,
 } from 'react'
 import type { MapMouseEvent } from 'maplibre-gl'
+import { useTranslation } from 'react-i18next'
+import { useAppDispatch, useAppSelector } from '../../../app/store/hooks'
+import {
+  cycleCoordinateFormat,
+  selectCoordinateFormat,
+} from '../../../features/settings'
 import { toast } from '../../../shared/components/ui/Toast'
 import { isDarkColor } from '../../../shared/utils/color'
 import { copyToClipboard } from '../../../shared/utils/export'
 import { useMapInstance } from '../../core/MapInstanceContext'
+import {
+  formatCoordinateForDisplay,
+  getNextCoordinateFormat,
+} from '../../utils/coordinateFormats'
 import { CheckIcon, CopyIcon } from '../ui/Icons'
 
 interface CursorCoords {
-  lng: string
-  lat: string
   rawLng: number
   rawLat: number
 }
@@ -26,7 +34,13 @@ export interface CoordinateDisplayProps {
   backgroundColor?: string
   style?: CSSProperties
   className?: string
-  onCopy?: (info: CursorCoords & { text: string }) => void
+  onCopy?: (info: {
+    lat: string
+    lng: string
+    rawLat: number
+    rawLng: number
+    text: string
+  }) => void
 }
 
 export function CoordinateDisplay({
@@ -37,6 +51,9 @@ export function CoordinateDisplay({
   className = '',
   onCopy,
 }: CoordinateDisplayProps) {
+  const { t } = useTranslation()
+  const dispatch = useAppDispatch()
+  const format = useAppSelector(selectCoordinateFormat)
   const map = useMapInstance()
   const containerRef = useRef<HTMLDivElement | null>(null)
 
@@ -60,17 +77,16 @@ export function CoordinateDisplay({
         return
       }
       const { lng, lat } = e.lngLat
-      setCoords({
-        lng: lng.toFixed(precision),
-        lat: lat.toFixed(precision),
-        rawLng: lng,
-        rawLat: lat,
-      })
+      setCoords({ rawLng: lng, rawLat: lat })
     }
 
     const handleMouseOut = (e: MapMouseEvent) => {
       const related = e?.originalEvent?.relatedTarget as Node | null
-      if (containerRef.current && related && containerRef.current.contains(related)) {
+      if (
+        containerRef.current &&
+        related &&
+        containerRef.current.contains(related)
+      ) {
         return
       }
       setCoords(null)
@@ -89,18 +105,19 @@ export function CoordinateDisplay({
       map.off('mouseout', handleMouseOut)
       map.off('zoom', handleZoom)
     }
-  }, [map, precision])
+  }, [map])
 
   const handleMapClick = useCallback(
     (e: MapMouseEvent) => {
       const { lng, lat } = e.lngLat
-      const text = `${lat.toFixed(precision)}, ${lng.toFixed(precision)}`
+      const formatted = formatCoordinateForDisplay(lat, lng, format, precision)
+      const text = formatted.copyText
 
       toast.dismiss('coord-pick-toast')
 
       void copyToClipboard(text).then(() => {
         setCopied(true)
-        toast.success(`Copied coordinates: ${text}`)
+        toast.success(t('mapTools.coordinates.copiedToast', { text }))
         onCopy?.({
           lat: lat.toFixed(precision),
           lng: lng.toFixed(precision),
@@ -114,7 +131,7 @@ export function CoordinateDisplay({
       setIsPicking(false)
       e.target?.getCanvas && (e.target.getCanvas().style.cursor = '')
     },
-    [precision, onCopy]
+    [precision, format, onCopy, t]
   )
 
   useEffect(() => {
@@ -154,7 +171,7 @@ export function CoordinateDisplay({
     e.preventDefault()
 
     if (!isPicking) {
-      toast.info('Click anywhere on the map to copy coordinates', {
+      toast.info(t('mapTools.coordinates.pickHint'), {
         id: 'coord-pick-toast',
       })
       setIsPicking(true)
@@ -164,49 +181,109 @@ export function CoordinateDisplay({
     }
   }
 
-  const displayLat = coords ? coords.lat : '-'
-  const displayLng = coords ? coords.lng : '-'
+  const handleCycleFormat = (e: MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation()
+    const next = getNextCoordinateFormat(format)
+    dispatch(cycleCoordinateFormat())
+    toast.info(t('mapTools.coordinates.formatSwitched', { format: next }), {
+      id: 'coord-fmt-toast',
+    })
+  }
+
+  const formatted = coords
+    ? formatCoordinateForDisplay(coords.rawLat, coords.rawLng, format, precision)
+    : null
+  const isTwoPart = format === 'DD' || format === 'DMS'
   const isDark = isDarkColor(backgroundColor ?? '#313334')
 
   return (
     <div
       ref={containerRef}
+      dir="ltr"
       className={`mlt-coordinate-display ${isDark ? 'mlt-dark' : 'mlt-light'} ${className}`.trim()}
       style={{
         ...(backgroundColor ? { background: backgroundColor } : {}),
         ...style,
       }}
       onMouseLeave={() => setCoords(null)}
-      title="Cursor Coordinates: Lat, Lon & Zoom"
+      title={t('mapTools.coordinates.tooltip')}
     >
-      <span className="mlt-coord-label">Lat</span>
-      <span className="mlt-coord-value">{displayLat}</span>
+      <button
+        type="button"
+        className="mlt-coord-format-btn"
+        onClick={handleCycleFormat}
+        title={t('mapTools.coordinates.formatTooltip', { format })}
+      >
+        {format}
+      </button>
 
-      {showCopyButton && (
-        <button
-          type="button"
-          className={`mlt-coord-copy-btn ${isPicking ? 'mlt-coord-picking' : ''} ${copied ? 'mlt-coord-copied' : ''}`}
-          onClick={handleTogglePick}
-          title={
-            isPicking
-              ? 'Click on map to copy coordinates (or click to cancel)'
-              : copied
-                ? 'Copied to clipboard!'
-                : 'Click to pick and copy coordinates from map'
-          }
-          aria-label="Copy coordinates from map"
-        >
-          {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-        </button>
+      <span className="mlt-coord-sep" />
+
+      {isTwoPart ? (
+        <>
+          <span className="mlt-coord-label">
+            {t('mapTools.coordinates.lat')}
+          </span>
+          <span className="mlt-coord-value">
+            {formatted ? formatted.primary : '-'}
+          </span>
+
+          {showCopyButton && (
+            <button
+              type="button"
+              className={`mlt-coord-copy-btn ${isPicking ? 'mlt-coord-picking' : ''} ${copied ? 'mlt-coord-copied' : ''}`}
+              onClick={handleTogglePick}
+              title={
+                isPicking
+                  ? t('mapTools.coordinates.pickActive')
+                  : copied
+                    ? t('mapTools.coordinates.copiedTitle')
+                    : t('mapTools.coordinates.pickTitle')
+              }
+              aria-label={t('mapTools.coordinates.pickAria')}
+            >
+              {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
+            </button>
+          )}
+
+          <span className="mlt-coord-value">
+            {formatted?.secondary ?? '-'}
+          </span>
+          <span className="mlt-coord-label">
+            {t('mapTools.coordinates.lon')}
+          </span>
+        </>
+      ) : (
+        <>
+          <span className="mlt-coord-value mlt-coord-value-wide">
+            {formatted ? formatted.primary : '-'}
+          </span>
+          {showCopyButton && (
+            <button
+              type="button"
+              className={`mlt-coord-copy-btn ${isPicking ? 'mlt-coord-picking' : ''} ${copied ? 'mlt-coord-copied' : ''}`}
+              onClick={handleTogglePick}
+              title={
+                isPicking
+                  ? t('mapTools.coordinates.pickActive')
+                  : copied
+                    ? t('mapTools.coordinates.copiedTitle')
+                    : t('mapTools.coordinates.pickTitle')
+              }
+              aria-label={t('mapTools.coordinates.pickAria')}
+            >
+              {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
+            </button>
+          )}
+        </>
       )}
-
-      <span className="mlt-coord-value">{displayLng}</span>
-      <span className="mlt-coord-label">Lon</span>
 
       {zoom !== null && (
         <>
           <span className="mlt-coord-sep" />
-          <span className="mlt-coord-label">Z</span>
+          <span className="mlt-coord-label">
+            {t('mapTools.coordinates.zoomShort')}
+          </span>
           <span className="mlt-coord-zoom">{zoom}</span>
         </>
       )}

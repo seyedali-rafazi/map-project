@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import type { StyleSpecification } from 'maplibre-gl'
+import type { TFunction } from 'i18next'
+import i18n from '../../i18n'
 import { createMapStyle } from '../core/mapStyle'
 import type { MapProjectionMode, ThemeId } from '../core/mapTypes'
 import {
@@ -20,29 +22,30 @@ export interface BasemapLayerOption {
 
 export function buildBasemapLayers(
   serverUrl: string,
-  projection: MapProjectionMode
+  projection: MapProjectionMode,
+  t: TFunction = i18n.t.bind(i18n)
 ): BasemapLayerOption[] {
   return [
     {
       id: 'osm',
-      name: 'OSM Classic',
-      description: 'Offline OpenStreetMap classic cartography',
+      name: t('basemaps.osm.name'),
+      description: t('basemaps.osm.description'),
       previewBg:
         'linear-gradient(135deg, #a5bfdd 0%, #f2efe9 60%, #cdebb0 100%)',
       style: createMapStyle({ themeKey: 'osm', serverUrl, projection }),
     },
     {
       id: 'dark',
-      name: 'Modern Dark',
-      description: 'High-contrast dark vector theme',
+      name: t('basemaps.dark.name'),
+      description: t('basemaps.dark.description'),
       previewBg:
         'linear-gradient(135deg, #080c14 0%, #141d2e 70%, #38bdf8 100%)',
       style: createMapStyle({ themeKey: 'dark', serverUrl, projection }),
     },
     {
       id: 'blueprint',
-      name: 'Cyber Blueprint',
-      description: 'Futuristic grid & neon vectors',
+      name: t('basemaps.blueprint.name'),
+      description: t('basemaps.blueprint.description'),
       previewBg:
         'linear-gradient(135deg, #04101e 0%, #09213d 70%, #00f2fe 100%)',
       style: createMapStyle({ themeKey: 'blueprint', serverUrl, projection }),
@@ -50,13 +53,16 @@ export function buildBasemapLayers(
   ]
 }
 
-export function buildBasemapOverlays(serverUrl: string): MapOverlayDefinition[] {
+export function buildBasemapOverlays(
+  serverUrl: string,
+  t: TFunction = i18n.t.bind(i18n)
+): MapOverlayDefinition[] {
   return [
-    ...createMapServerWeatherOverlays(serverUrl),
+    ...createMapServerWeatherOverlays(serverUrl, t),
     {
       id: 'postgis-countries',
-      name: 'PostGIS Country Polygons',
-      description: 'Local PostgreSQL countries vector layer',
+      name: t('overlays.postgisCountries.name'),
+      description: t('overlays.postgisCountries.description'),
       opacity: 1,
       source: {
         type: 'vector',

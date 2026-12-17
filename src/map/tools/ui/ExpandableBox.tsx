@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { isDarkColor } from '../../../shared/utils/color'
 import { AccordionContextProvider } from '../context/AccordionContext'
 import { useAccordionGroupItem } from '../context/AccordionGroupContext'
@@ -27,6 +28,7 @@ export function ExpandableBox({
   style,
   className = '',
 }: ExpandableBoxProps) {
+  const { t } = useTranslation()
   const effectiveId = id ?? accordionText
   const { expanded, setExpanded } = useAccordionGroupItem(effectiveId)
   const isDark = isDarkColor(backgroundColor)
@@ -40,7 +42,9 @@ export function ExpandableBox({
     <div
       className={`mlt-expandable-box ${expanded ? 'expanded' : ''} ${isDark ? 'mlt-dark' : ''} ${className}`.trim()}
       style={containerStyle}
-      title={tooltip || `${accordionText} Tools`}
+      title={
+        tooltip || t('mapTools.accordions.toolsTooltip', { name: accordionText })
+      }
     >
       <button
         type="button"
@@ -75,7 +79,7 @@ export function ExpandableBox({
             className="mlt-icon-btn mlt-accordion-collapse-btn"
             style={{ width: 28, height: 28 }}
             onClick={() => setExpanded(false)}
-            title="Collapse"
+            title={t('mapTools.common.collapse')}
             tabIndex={expanded ? 0 : -1}
           >
             <ArrowUpIcon size={14} />

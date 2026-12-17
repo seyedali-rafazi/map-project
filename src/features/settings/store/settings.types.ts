@@ -5,10 +5,12 @@ import type {
   OsmLayersState,
   ThemeId,
 } from '../../../map/core/mapTypes'
+import type { CoordinateFormat } from '../../../map/utils/coordinateFormats'
 import type { LayerCategory } from '../../../shared/types/entities'
 
 export type {
   AppLanguage,
+  CoordinateFormat,
   LayerDisplaySettings,
   MapProjectionMode,
   OsmLayersState,
@@ -21,6 +23,11 @@ export interface SettingsState {
   mapBrightness: number
   showDayNightLine: boolean
   mapProjection: MapProjectionMode
+  coordinateFormat: CoordinateFormat
+  showScaleBar: boolean
+  showGraticule: boolean
+  enableClustering: boolean
+  viewportLoading: boolean
   osmLayers: OsmLayersState
   layers: Record<LayerCategory, LayerDisplaySettings>
 }

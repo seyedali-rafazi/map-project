@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Feature, Polygon } from 'geojson'
 import type { MapMouseEvent } from 'maplibre-gl'
+import i18n from '../../../i18n'
 import { toast } from '../../../shared/components/ui/Toast'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import {
@@ -212,7 +213,7 @@ export function useDrawCircle() {
       const point = roundCoord(e.lngLat.lng, e.lngLat.lat)
       if (!activeCenterRef.current) {
         activeCenterRef.current = point
-        toast.info('Move cursor and click to set circle radius')
+        toast.info(i18n.t('mapTools.circle.radiusHint'))
         return
       }
 
@@ -272,7 +273,7 @@ export function useDrawCircle() {
           properties: { ...newCircle },
           metrics: { radiusKm: newCircle.radiusKm, areaSqKm: newCircle.areaSqKm },
         })
-        toast.success(`Circle created (radius ${newCircle.radiusKm} km)`)
+        toast.success(i18n.t('mapTools.circle.createdToast', { radius: newCircle.radiusKm }))
       } else {
         setCircleData(newCircle)
         setOpen(true)
@@ -373,7 +374,7 @@ export function useDrawCircle() {
     })
 
     setOpen(false)
-    toast.success('Circle saved')
+    toast.success(i18n.t('mapTools.circle.savedToast'))
   }
 
   const handleDelete = () => {
@@ -381,7 +382,7 @@ export function useDrawCircle() {
     updateSourceData(null)
     onDrawDelete?.({ id: circleData.id, tool: 'circle' })
     setOpen(false)
-    toast.info('Circle deleted')
+    toast.info(i18n.t('mapTools.circle.deletedToast'))
   }
 
   const isExisting = circleDataRef.current.some((c) => c.id === circleData.id)

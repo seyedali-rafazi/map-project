@@ -1,12 +1,25 @@
 import { useCallback, useMemo } from 'react'
+import { useAppSelector } from '../../../app/store/hooks'
+import { selectViewportLoading } from '../../settings'
 import type { LayerCategory, MapEntity } from '../../../shared/types/entities'
+import type { EntityListParams } from '../api/entities.keys'
 import { useAllMapEntities } from '../api/entities.queries'
+import { selectViewportBbox } from '../store/entitiesUiSelectors'
 
 /**
  * Provides O(1) entity lookup by category and id over TanStack Query cached datasets.
+ * Automatically scopes requests by the active map viewport bbox when viewport loading is enabled.
  */
 export function useEntityLookup() {
-  const entities = useAllMapEntities()
+  const viewportLoading = useAppSelector(selectViewportLoading)
+  const viewportBbox = useAppSelector(selectViewportBbox)
+
+  const listParams = useMemo<EntityListParams | undefined>(
+    () => (viewportLoading && viewportBbox ? { bbox: viewportBbox } : undefined),
+    [viewportLoading, viewportBbox]
+  )
+
+  const entities = useAllMapEntities(listParams)
   const { aircrafts, airports, ships, maritimeTowers } = entities
 
   const aircraftsById = useMemo(
@@ -44,6 +57,7 @@ export function useEntityLookup() {
 
   return {
     ...entities,
+    isViewportScoped: Boolean(listParams?.bbox),
     getEntityData,
   }
 }

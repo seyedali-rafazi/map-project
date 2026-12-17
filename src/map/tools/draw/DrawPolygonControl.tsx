@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useMapTool } from '../context/MapToolContext'
 import { CheckIcon, PolygonIcon } from '../ui/Icons'
 import { Modal } from '../ui/Modal'
@@ -10,6 +11,7 @@ export function DrawPolygonControl({
   config,
   extraActions: propExtraActions,
 }: DrawControlProps) {
+  const { t } = useTranslation()
   const { extraActions: contextExtraActions } = useMapTool()
   const mergedActions =
     propExtraActions || config?.extraActions || contextExtraActions
@@ -49,8 +51,8 @@ export function DrawPolygonControl({
         onClick={() => setIsPolyMode(!isPolyMode)}
         title={
           isPolyMode
-            ? 'Click points to outline polygon. Double click or checkmark to close'
-            : 'Draw Custom Polygon'
+            ? t('mapTools.polygon.activeTooltip')
+            : t('mapTools.polygon.idleTooltip')
         }
       >
         <PolygonIcon size={18} />
@@ -61,7 +63,7 @@ export function DrawPolygonControl({
           type="button"
           className="mlt-icon-btn"
           onClick={handleFinishPolygon}
-          title="Complete Polygon"
+          title={t('mapTools.polygon.finishTooltip')}
           style={{
             width: 32,
             height: 32,
@@ -77,7 +79,11 @@ export function DrawPolygonControl({
       <Modal
         open={open}
         onClose={handleCloseModal}
-        title={isExisting ? 'Edit Polygon' : 'New Polygon'}
+        title={
+          isExisting
+            ? t('mapTools.polygon.editTitle')
+            : t('mapTools.polygon.newTitle')
+        }
         footer={
           <DrawModalFooter
             isExisting={isExisting}
@@ -88,20 +94,24 @@ export function DrawPolygonControl({
         }
       >
         <div className="mlt-form-group">
-          <label className="mlt-form-label">Name / Label</label>
+          <label className="mlt-form-label">
+            {t('mapTools.common.nameLabel')}
+          </label>
           <input
             type="text"
             className="mlt-input"
             value={polyData.name}
             onChange={(e) => handlePropertyChange({ name: e.target.value })}
-            placeholder="e.g. Zone A"
+            placeholder={t('mapTools.polygon.placeholder')}
           />
         </div>
 
         {polyData.areaSqKm !== undefined && (
           <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#2563eb' }}>
-            Calculated Area: {polyData.areaSqKm} km² (
-            {polyData.areaSqM?.toLocaleString()} m²)
+            {t('mapTools.polygon.calculatedArea', {
+              areaKm: polyData.areaSqKm,
+              areaM: polyData.areaSqM?.toLocaleString() ?? 0,
+            })}
           </div>
         )}
 
@@ -114,7 +124,9 @@ export function DrawPolygonControl({
           }}
         >
           <div className="mlt-form-group">
-            <label className="mlt-form-label">Fill Color</label>
+            <label className="mlt-form-label">
+              {t('mapTools.common.fillColor')}
+            </label>
             <input
               type="color"
               className="mlt-color-picker"
@@ -126,7 +138,9 @@ export function DrawPolygonControl({
           </div>
 
           <div className="mlt-form-group">
-            <label className="mlt-form-label">Outline Color</label>
+            <label className="mlt-form-label">
+              {t('mapTools.common.outlineColor')}
+            </label>
             <input
               type="color"
               className="mlt-color-picker"
@@ -140,7 +154,7 @@ export function DrawPolygonControl({
 
         <div className="mlt-form-group">
           <label className="mlt-form-label">
-            Fill Opacity ({polyData.fillOpacity}%)
+            {t('mapTools.common.fillOpacity', { value: polyData.fillOpacity })}
           </label>
           <input
             type="range"
@@ -160,7 +174,7 @@ export function DrawPolygonControl({
             geometry: polyFeature.geometry,
             properties: { name: polyData.name, areaSqKm: polyData.areaSqKm },
           })}
-          copySuccessMessage="Copied Polygon GeoJSON"
+          copySuccessMessage={t('mapTools.polygon.copiedToast')}
           actions={mergedActions}
           context={{
             tool: 'polygon',

@@ -1,10 +1,13 @@
-import { useMemo } from 'react'
-import { Search, Eye, EyeOff, Tag, RefreshCw } from 'lucide-react'
+import { useEffect, useMemo, useRef } from 'react'
+import { useVirtualizer } from '@tanstack/react-virtual'
+import { Search, Eye, EyeOff, Tag, RefreshCw, Scan } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAppDispatch, useAppSelector } from '../../../app/store/hooks'
 import {
   selectCategoryLabelsMap,
+  selectViewportLoading,
   toggleLayerLabels,
+  toggleViewportLoading,
 } from '../../settings'
 import type { LayerCategory, MapEntity } from '../../../shared/types/entities'
 import { ENTITY_CATEGORY_CONFIG } from '../constants/categoryConfig'
@@ -28,13 +31,17 @@ import { matchesEntitySearch } from '../utils/entityFormatters'
 import { EntityListRow } from './EntityListRow'
 import { SelectedEntityCard } from './SelectedEntityCard'
 
+const ESTIMATED_ROW_HEIGHT = 60
+
 export function LayersPanel() {
   const { t, i18n } = useTranslation()
   const dispatch = useAppDispatch()
+  const scrollParentRef = useRef<HTMLDivElement | null>(null)
 
   const activeCategory = useAppSelector(selectActiveCategory)
   const categoryEnabled = useAppSelector(selectCategoryEnabled)
   const categoryLabels = useAppSelector(selectCategoryLabelsMap)
+  const viewportLoading = useAppSelector(selectViewportLoading)
   const searchQuery = useAppSelector(selectEntitySearchQueryMap)
   const selectedEntity = useAppSelector(selectSelectedEntity)
   const isItemVisible = useAppSelector(selectIsEntityVisibleFn)
@@ -45,6 +52,7 @@ export function LayersPanel() {
     ships,
     maritimeTowers,
     categoryStatus,
+    isViewportScoped,
     refetchEntities,
     getEntityData,
   } = useEntityLookup()
@@ -73,6 +81,18 @@ export function LayersPanel() {
     activeQueryText,
   ])
 
+  const rowVirtualizer = useVirtualizer({
+    count: items.length,
+    getScrollElement: () => scrollParentRef.current,
+    estimateSize: () => ESTIMATED_ROW_HEIGHT,
+    overscan: 8,
+  })
+
+  // Scroll back to top when switching category tabs
+  useEffect(() => {
+    scrollParentRef.current?.scrollTo({ top: 0 })
+  }, [activeCategory])
+
   const visibleCount = useMemo(
     () =>
       items.reduce(
@@ -91,6 +111,8 @@ export function LayersPanel() {
     i18n.language === 'en'
       ? activeCategoryLabel.toLowerCase()
       : activeCategoryLabel
+
+  const virtualRows = rowVirtualizer.getVirtualItems()
 
   return (
     <div className="drawer-body">
@@ -139,9 +161,19 @@ export function LayersPanel() {
             {t('layers.showCategory', { category: activeCategoryLabel })}
           </span>
         </label>
-        <span className="drawer-count-badge">
-          {visibleCount.toLocaleString()}/{items.length.toLocaleString()}
-        </span>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+          {isViewportScoped && (
+            <span
+              className="drawer-viewport-pill"
+              title={t('layers.toggleViewport')}
+            >
+              {t('layers.viewportBadge')}
+            </span>
+          )}
+          <span className="drawer-count-badge">
+            {visibleCount.toLocaleString()}/{items.length.toLocaleString()}
+          </span>
+        </div>
       </div>
 
       {/* Quick Actions */}
@@ -183,6 +215,14 @@ export function LayersPanel() {
         </button>
         <button
           type="button"
+          className={`circle-action-btn ${viewportLoading ? 'is-highlighted' : ''}`}
+          title={t('layers.toggleViewport')}
+          onClick={() => dispatch(toggleViewportLoading())}
+        >
+          <Scan size={14} />
+        </button>
+        <button
+          type="button"
           className={`circle-action-btn ${activeStatus.isFetching ? 'is-spinning' : ''}`}
           title={t('layers.refresh')}
           disabled={activeStatus.isFetching}
@@ -213,8 +253,8 @@ export function LayersPanel() {
         />
       </div>
 
-      {/* Scrollable Entity List */}
-      <div className="drawer-list">
+      {/* Virtualized Scrollable Entity List */}
+      <div ref={scrollParentRef} className="drawer-list">
         {activeStatus.isLoading ? (
           <div className="empty-state">
             {t('layers.loadingItems', { category: searchCategoryText })}
@@ -235,22 +275,48 @@ export function LayersPanel() {
             {t('layers.noItemsFound', { category: searchCategoryText })}
           </div>
         ) : (
-          items.map((item) => (
-            <EntityListRow
-              key={item.id}
-              category={activeCategory}
-              item={item}
-              visible={isItemVisible(activeCategory, item.id)}
-              isSelected={
-                selectedEntity?.category === activeCategory &&
-                selectedEntity?.id === item.id
-              }
-              onFocus={(cat, id) => dispatch(focusEntity({ category: cat, id }))}
-              onToggleVisibility={(cat, id) =>
-                dispatch(toggleItemVisibility({ category: cat, id }))
-              }
-            />
-          ))
+          <div
+            style={{
+              height: `${rowVirtualizer.getTotalSize()}px`,
+              width: '100%',
+              position: 'relative',
+            }}
+          >
+            {virtualRows.map((virtualRow) => {
+              const item = items[virtualRow.index]
+              if (!item) return null
+              return (
+                <div
+                  key={item.id}
+                  data-index={virtualRow.index}
+                  ref={rowVirtualizer.measureElement}
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    transform: `translateY(${virtualRow.start}px)`,
+                  }}
+                >
+                  <EntityListRow
+                    category={activeCategory}
+                    item={item}
+                    visible={isItemVisible(activeCategory, item.id)}
+                    isSelected={
+                      selectedEntity?.category === activeCategory &&
+                      selectedEntity?.id === item.id
+                    }
+                    onFocus={(cat, id) =>
+                      dispatch(focusEntity({ category: cat, id }))
+                    }
+                    onToggleVisibility={(cat, id) =>
+                      dispatch(toggleItemVisibility({ category: cat, id }))
+                    }
+                  />
+                </div>
+              )
+            })}
+          </div>
         )}
       </div>
 

@@ -1,5 +1,10 @@
 import { useEffect, useRef } from 'react'
-import type { Map as MapLibreMap, MapMouseEvent } from 'maplibre-gl'
+import type {
+  GeoJSONSource,
+  Map as MapLibreMap,
+  MapMouseEvent,
+} from 'maplibre-gl'
+import type { Point } from 'geojson'
 import type {
   FocusRequest,
   LayerCategory,
@@ -7,6 +12,7 @@ import type {
 } from '../../shared/types/entities'
 import { isMapStyleReady } from '../core/mapUtils'
 import {
+  ENTITY_SOURCE_IDS,
   INTERACTIVE_ENTITY_LAYER_IDS,
   getCategoryFromLayerId,
   syncEntitiesOnMap,
@@ -77,6 +83,34 @@ export function useEntityLayersSync({
 
       const top = features[0]
       const category = getCategoryFromLayerId(top.layer?.id)
+      const clusterId = top.properties?.cluster_id as number | undefined
+
+      if (category && clusterId !== undefined && top.geometry.type === 'Point') {
+        const source = map.getSource(ENTITY_SOURCE_IDS[category]) as
+          | GeoJSONSource
+          | undefined
+        const coords = (top.geometry as Point).coordinates as [number, number]
+        if (source && typeof source.getClusterExpansionZoom === 'function') {
+          void source
+            .getClusterExpansionZoom(clusterId)
+            .then((expansionZoom) => {
+              map.easeTo({
+                center: coords,
+                zoom: Math.min(expansionZoom + 0.5, 14),
+                duration: 500,
+              })
+            })
+            .catch(() => {
+              map.easeTo({
+                center: coords,
+                zoom: Math.min(map.getZoom() + 2, 14),
+                duration: 450,
+              })
+            })
+        }
+        return
+      }
+
       const entityId = top.properties?.id as string | undefined
       if (category && entityId) {
         onSelectEntityRef.current(category, entityId)

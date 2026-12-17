@@ -169,7 +169,10 @@ export interface MapToolsProps {
   showExtraTools?: boolean
   showNavigator?: boolean
   showCoordinates?: boolean
+  showScaleBar?: boolean
   showFullscreen?: boolean
+  onOpenShortcuts?: () => void
+  printOpenSignal?: number
   enforceFlatView?: boolean
   autoResize?: boolean
   homeCenter?: [number, number]

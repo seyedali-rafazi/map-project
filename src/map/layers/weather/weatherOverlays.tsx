@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
+import type { TFunction } from 'i18next'
 import type { LayerSpecification, Map as MapLibreMap, SourceSpecification } from 'maplibre-gl'
 import { Activity, Cloud, CloudRain, Snowflake, Wind } from 'lucide-react'
+import i18n from '../../../i18n'
 import {
   WIND_ARROW_JET,
   WIND_ARROW_LIGHT,
@@ -73,13 +75,14 @@ function WeatherIconBadge({
  * Pure Map-Server weather overlay definitions served as MVT vector tiles from Martin (PostGIS).
  */
 export function createMapServerWeatherOverlays(
-  serverUrl: string
+  serverUrl: string,
+  t: TFunction = i18n.t.bind(i18n)
 ): MapOverlayDefinition[] {
   return [
     {
       id: 'weather-current',
-      name: 'Current weather',
-      description: 'Map server precipitation radar contours (PostGIS / Martin)',
+      name: t('overlays.weatherCurrent.name'),
+      description: t('overlays.weatherCurrent.description'),
       opacity: 0.85,
       icon: (
         <WeatherIconBadge bg="rgba(34, 197, 94, 0.16)" color="#22c55e">
@@ -87,11 +90,11 @@ export function createMapServerWeatherOverlays(
         </WeatherIconBadge>
       ),
       legend: [
-        { color: '#38bdf8', label: 'Drizzle' },
-        { color: '#22c55e', label: 'Light' },
-        { color: '#facc15', label: 'Mod' },
-        { color: '#f97316', label: 'Heavy' },
-        { color: '#ef4444', label: 'Storm' },
+        { color: '#38bdf8', label: t('overlays.weatherCurrent.legend.drizzle') },
+        { color: '#22c55e', label: t('overlays.weatherCurrent.legend.light') },
+        { color: '#facc15', label: t('overlays.weatherCurrent.legend.mod') },
+        { color: '#f97316', label: t('overlays.weatherCurrent.legend.heavy') },
+        { color: '#ef4444', label: t('overlays.weatherCurrent.legend.storm') },
       ],
       style: {
         sources: {
@@ -129,8 +132,8 @@ export function createMapServerWeatherOverlays(
     },
     {
       id: 'weather-cloud',
-      name: 'Cloud',
-      description: 'Map server satellite cloud cover decks (PostGIS / Martin)',
+      name: t('overlays.weatherCloud.name'),
+      description: t('overlays.weatherCloud.description'),
       opacity: 0.85,
       icon: (
         <WeatherIconBadge bg="rgba(226, 232, 240, 0.18)" color="#cbd5e1">
@@ -138,9 +141,9 @@ export function createMapServerWeatherOverlays(
         </WeatherIconBadge>
       ),
       legend: [
-        { color: 'rgba(226, 238, 250, 0.45)', label: 'Cirrus' },
-        { color: 'rgba(241, 245, 249, 0.78)', label: 'Broken' },
-        { color: '#ffffff', label: 'Overcast' },
+        { color: 'rgba(226, 238, 250, 0.45)', label: t('overlays.weatherCloud.legend.cirrus') },
+        { color: 'rgba(241, 245, 249, 0.78)', label: t('overlays.weatherCloud.legend.broken') },
+        { color: '#ffffff', label: t('overlays.weatherCloud.legend.overcast') },
       ],
       style: {
         sources: {
@@ -177,8 +180,8 @@ export function createMapServerWeatherOverlays(
     },
     {
       id: 'weather-winds',
-      name: 'Winds',
-      description: 'Map server wind vectors & Windy-style animated arrows',
+      name: t('overlays.weatherWinds.name'),
+      description: t('overlays.weatherWinds.description'),
       opacity: 0.85,
       icon: (
         <WeatherIconBadge bg="rgba(16, 185, 129, 0.16)" color="#10b981">
@@ -267,8 +270,8 @@ export function createMapServerWeatherOverlays(
     },
     {
       id: 'weather-icing',
-      name: 'Hi-res icing',
-      description: 'Map server aviation icing severity contours (PostGIS / Martin)',
+      name: t('overlays.weatherIcing.name'),
+      description: t('overlays.weatherIcing.description'),
       opacity: 0.82,
       icon: (
         <WeatherIconBadge bg="rgba(56, 189, 248, 0.16)" color="#38bdf8">
@@ -276,9 +279,9 @@ export function createMapServerWeatherOverlays(
         </WeatherIconBadge>
       ),
       legend: [
-        { color: '#38bdf8', label: 'Light' },
-        { color: '#2563eb', label: 'Moderate' },
-        { color: '#6d28d9', label: 'Severe' },
+        { color: '#38bdf8', label: t('overlays.weatherIcing.legend.light') },
+        { color: '#2563eb', label: t('overlays.weatherIcing.legend.moderate') },
+        { color: '#6d28d9', label: t('overlays.weatherIcing.legend.severe') },
       ],
       style: {
         sources: {
@@ -332,8 +335,8 @@ export function createMapServerWeatherOverlays(
     },
     {
       id: 'weather-turbulence',
-      name: 'Hi-res turbulence',
-      description: 'Map server CAT & mountain-wave turbulence (PostGIS / Martin)',
+      name: t('overlays.weatherTurbulence.name'),
+      description: t('overlays.weatherTurbulence.description'),
       opacity: 0.82,
       icon: (
         <WeatherIconBadge bg="rgba(249, 115, 22, 0.16)" color="#f97316">
@@ -341,9 +344,9 @@ export function createMapServerWeatherOverlays(
         </WeatherIconBadge>
       ),
       legend: [
-        { color: '#facc15', label: 'Light' },
-        { color: '#f97316', label: 'Moderate' },
-        { color: '#e11d48', label: 'Severe' },
+        { color: '#facc15', label: t('overlays.weatherTurbulence.legend.light') },
+        { color: '#f97316', label: t('overlays.weatherTurbulence.legend.moderate') },
+        { color: '#e11d48', label: t('overlays.weatherTurbulence.legend.severe') },
       ],
       style: {
         sources: {

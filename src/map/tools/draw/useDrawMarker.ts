@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Feature, Point } from 'geojson'
 import type { MapMouseEvent } from 'maplibre-gl'
+import i18n from '../../../i18n'
 import { toast } from '../../../shared/components/ui/Toast'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import { isMapStyleReady, setGeoJsonSource } from '../../core/mapUtils'
@@ -379,7 +380,7 @@ export function useDrawMarker() {
           coordinates: [newMarker.lon, newMarker.lat],
           properties: { ...newMarker },
         })
-        toast.success('Marker added')
+        toast.success(i18n.t('mapTools.marker.addedToast'))
         setIsDrawing(false)
       } else {
         setMarkerData(newMarker)
@@ -468,7 +469,7 @@ export function useDrawMarker() {
     })
 
     setOpen(false)
-    toast.success('Marker saved')
+    toast.success(i18n.t('mapTools.marker.savedToast'))
   }
 
   const handleDelete = () => {
@@ -479,7 +480,7 @@ export function useDrawMarker() {
     removeDrawnLayer(markerData.id)
     onDrawDelete?.({ id: markerData.id, tool: 'marker' })
     setOpen(false)
-    toast.info('Marker removed')
+    toast.info(i18n.t('mapTools.marker.removedToast'))
   }
 
   const isExisting = markersRef.current.some((m) => m.id === markerData.id)

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useMapTool } from '../context/MapToolContext'
 import type { DrawControlProps } from '../draw/DrawCircleControl'
 import { ExtraActionButtons } from '../ui/ExtraActionButtons'
@@ -9,6 +10,7 @@ export function CaptureAreaControl({
   config,
   extraActions: propExtraActions,
 }: DrawControlProps) {
+  const { t } = useTranslation()
   const { extraActions: contextExtraActions } = useMapTool()
   const mergedActions =
     propExtraActions || config?.extraActions || contextExtraActions
@@ -33,8 +35,8 @@ export function CaptureAreaControl({
         onClick={() => setIsActive(!isActive)}
         title={
           isActive
-            ? 'Click and drag to select area to capture'
-            : 'Capture Map Area (Screenshot)'
+            ? t('mapTools.capture.activeTooltip')
+            : t('mapTools.capture.idleTooltip')
         }
       >
         <CropIcon size={18} />
@@ -43,7 +45,7 @@ export function CaptureAreaControl({
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        title="Area Snapshot Preview"
+        title={t('mapTools.capture.title')}
         footer={
           <>
             <button
@@ -51,14 +53,14 @@ export function CaptureAreaControl({
               className="mlt-btn mlt-btn-secondary"
               onClick={() => setModalOpen(false)}
             >
-              Cancel
+              {t('mapTools.common.cancel')}
             </button>
             <button
               type="button"
               className="mlt-btn mlt-btn-primary"
               onClick={handleDownload}
             >
-              <DownloadIcon size={14} /> Download PNG
+              <DownloadIcon size={14} /> {t('mapTools.capture.downloadPng')}
             </button>
           </>
         }
@@ -80,14 +82,16 @@ export function CaptureAreaControl({
           >
             <img
               src={capturedImage}
-              alt="Captured Map Area"
+              alt={t('mapTools.capture.altPreview')}
               style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain' }}
             />
           </div>
         )}
 
         <div className="mlt-form-group">
-          <label className="mlt-form-label">File Name</label>
+          <label className="mlt-form-label">
+            {t('mapTools.capture.fileName')}
+          </label>
           <input
             type="text"
             className="mlt-input"
@@ -111,7 +115,7 @@ export function CaptureAreaControl({
               marginBottom: '8px',
             }}
           >
-            Quick Actions:
+            {t('mapTools.common.quickActions')}
           </div>
           <ExtraActionButtons
             actions={mergedActions}

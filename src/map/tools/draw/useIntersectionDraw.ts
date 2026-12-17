@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { MapMouseEvent } from 'maplibre-gl'
+import i18n from '../../../i18n'
 import { toast } from '../../../shared/components/ui/Toast'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import {
@@ -326,9 +327,7 @@ export function useIntersectionDraw() {
 
       const pts = calculateIntersections([...drawnLayers, newLayer])
       if (pts.length > 0) {
-        toast.success(
-          `Intersection detected: ${pts.length} crossing point(s) marked.`
-        )
+        toast.success(i18n.t('mapTools.intersection.foundToast', { count: pts.length }))
         onDrawEnd?.({
           id: lineId,
           tool: 'intersection',
@@ -342,9 +341,7 @@ export function useIntersectionDraw() {
           metrics: { pointCount: pts.length },
         })
       } else {
-        toast.info(
-          'Line added. Draw another intersecting line to calculate crossing points.'
-        )
+        toast.info(i18n.t('mapTools.intersection.noCrossingToast'))
       }
     } else {
       currentLineCoordsRef.current = []
@@ -365,7 +362,7 @@ export function useIntersectionDraw() {
     hoverCoordRef.current = null
     setHasEnoughPoints(false)
     updateDraftSources([])
-    toast.info('Cancelled current line drawing')
+    toast.info(i18n.t('mapTools.intersection.cancelledToast'))
   }
 
   useEffect(() => {
@@ -456,13 +453,13 @@ export function useIntersectionDraw() {
       )
       .forEach((l) => removeDrawnLayer(l.id))
 
-    toast.info('Cleared intersection lines')
+    toast.info(i18n.t('mapTools.intersection.clearedToast'))
   }
 
   const zoomToPoint = (pt: LngLatTuple) => {
     if (!map) return
     map.flyTo({ center: pt, zoom: 15, essential: true, duration: 1000 })
-    toast.success(`Zoomed to [${pt[0].toFixed(5)}, ${pt[1].toFixed(5)}]`)
+    toast.success(i18n.t('mapTools.intersection.zoomedToast', { lng: pt[0].toFixed(5), lat: pt[1].toFixed(5) }))
   }
 
   const totalLines = drawnLayers.filter(

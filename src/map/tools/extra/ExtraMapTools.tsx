@@ -1,4 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Grid3X3 } from 'lucide-react'
+import { useAppDispatch, useAppSelector } from '../../../app/store/hooks'
+import { selectShowGraticule, toggleGraticule } from '../../../features/settings'
+import { toast } from '../../../shared/components/ui/Toast'
 import type { OsmLayersState } from '../../core/mapTypes'
 import type { MapOverlayDefinition } from '../../layers/weather/weatherOverlays'
 import type { BasemapLayerOption } from '../../overlays/basemapConfig'
@@ -16,6 +21,7 @@ import { DrawRulerControl } from './DrawRulerControl'
 import { GoToControl } from './GoToControl'
 import { ImageOverlayControl } from './ImageOverlayControl'
 import { LayerVisibilityControl } from './LayerVisibilityControl'
+import { MapPrintControl } from './MapPrintControl'
 
 export interface ExtraMapToolsProps {
   id?: string
@@ -33,6 +39,7 @@ export interface ExtraMapToolsProps {
   osmLayersState?: OsmLayersState
   onOsmLayersChange?: (next: OsmLayersState) => void
   osmLayerItems?: OsmLayerItem[]
+  printOpenSignal?: number
   children?: ReactNode
 }
 
@@ -52,8 +59,13 @@ export function ExtraMapTools({
   osmLayersState,
   onOsmLayersChange,
   osmLayerItems,
+  printOpenSignal,
   children,
 }: ExtraMapToolsProps) {
+  const { t } = useTranslation()
+  const dispatch = useAppDispatch()
+  const showGraticule = useAppSelector(selectShowGraticule)
+
   const effectiveBg = accordionBackground ?? backgroundColor
   const hasBasemap =
     showBasemapSwitcher ||
@@ -62,10 +74,20 @@ export function ExtraMapTools({
     Boolean(basemapSwitcherProps) ||
     showOsmLayers
 
+  const handleToggleGraticule = () => {
+    const next = !showGraticule
+    dispatch(toggleGraticule())
+    if (next) {
+      toast.success(t('mapTools.graticule.enabled'))
+    } else {
+      toast.info(t('mapTools.graticule.disabled'))
+    }
+  }
+
   return (
     <ExpandableBox
       id={id}
-      accordionText="TOOL"
+      accordionText={t('mapTools.accordions.tool')}
       accordionIcon={<ToolsIcon size={18} />}
       backgroundColor={effectiveBg}
       style={style}
@@ -88,14 +110,29 @@ export function ExtraMapTools({
         />
       )}
       {config?.layerVisibility?.visible !== false && <LayerVisibilityControl />}
+
+      <div className="mlt-divider" />
+
+      <button
+        type="button"
+        className={`mlt-icon-btn ${showGraticule ? 'mlt-icon-btn-active' : ''}`}
+        onClick={handleToggleGraticule}
+        title={t('mapTools.graticule.title')}
+        aria-label={t('mapTools.graticule.title')}
+      >
+        <Grid3X3 size={18} />
+      </button>
+
+      <MapPrintControl openSignal={printOpenSignal} />
+
       {hasBasemap && (
         <>
           <div className="mlt-divider" />
           <BasemapSwitcher
             embedded
             icon={<MapIcon size={18} />}
-            tooltip="Basemaps & Overlays"
-            title="Basemaps & Overlays"
+            tooltip={t('mapTools.basemap.title')}
+            title={t('mapTools.basemap.title')}
             layer={basemapLayers}
             overlay={basemapOverlays}
             showOsmLayers={showOsmLayers}

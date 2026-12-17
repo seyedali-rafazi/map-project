@@ -15,7 +15,7 @@
   --mlt-danger-hover: #d72e24;
   --mlt-radius: 12px;
   --mlt-radius-sm: 8px;
-  --mlt-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --mlt-font: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --mlt-accordion-bg: var(--mlt-bg-glass);
   --mlt-coordinate-bg: #313334;
   --mlt-navigator-bg: var(--mlt-bg-glass);
@@ -1052,4 +1052,248 @@
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+
+/* ==========================================================
+   Bottom HUD Stack (Scale Bar + Coordinate Capsule)
+   ========================================================== */
+.mlt-bottom-hud-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.mlt-coord-format-btn {
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border-radius: 9999px;
+  font-family: var(--mlt-font);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 2px 7px;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.mlt-coord-format-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+  transform: scale(1.04);
+}
+
+.mlt-coordinate-display.mlt-light .mlt-coord-format-btn {
+  border-color: rgba(2, 132, 199, 0.35);
+  background: rgba(2, 132, 199, 0.12);
+  color: #0284c7;
+}
+
+.mlt-coord-value-wide {
+  min-width: 176px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Scale Bar Capsule */
+.mlt-scale-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--mlt-coordinate-bg, #313334);
+  color: #e2e8f0;
+  font-family: var(--mlt-font);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.mlt-scale-bar:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.mlt-scale-label {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mlt-scale-track {
+  display: inline-block;
+  height: 6px;
+  border: 1.5px solid #e2e8f0;
+  border-top: none;
+  box-sizing: border-box;
+  background: linear-gradient(
+    to right,
+    rgba(56, 189, 248, 0.55) 0 50%,
+    transparent 50% 100%
+  );
+  transition: width 0.15s ease;
+}
+
+.mlt-scale-bar.mlt-light {
+  color: #0f172a;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.mlt-scale-bar.mlt-light .mlt-scale-track {
+  border-color: #0f172a;
+}
+
+/* Print / PDF Report Modal */
+.mlt-print-preview {
+  position: relative;
+  width: 100%;
+  height: 170px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--mlt-border);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.mlt-print-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mlt-print-preview-badge {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #f87171;
+  font-size: 0.68rem;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mlt-print-preview-legend {
+  position: absolute;
+  bottom: 8px;
+  inset-inline-start: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #f8fafc;
+  font-size: 0.66rem;
+}
+
+.mlt-print-preview-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mlt-print-preview-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.mlt-print-checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.mlt-print-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  color: var(--mlt-text);
+  user-select: none;
+}
+
+.mlt-print-check input {
+  accent-color: var(--mlt-primary);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* Keyboard Shortcuts Modal */
+.mlt-shortcuts-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mlt-shortcuts-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mlt-shortcuts-group-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mlt-primary);
+}
+
+.mlt-shortcuts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mlt-shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(128, 128, 128, 0.08);
+  font-size: 0.78rem;
+}
+
+.mlt-shortcut-desc {
+  color: var(--mlt-text);
+}
+
+.mlt-shortcut-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  direction: ltr;
+}
+
+.mlt-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--mlt-border);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  color: var(--mlt-text);
 }

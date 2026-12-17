@@ -1,4 +1,5 @@
 import type { ChangeEvent, FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Modal } from '../ui/Modal'
 
 export interface ImageOverlayModalProps {
@@ -22,11 +23,13 @@ export function ImageOverlayModal({
   onSubmit,
   onClose,
 }: ImageOverlayModalProps) {
+  const { t } = useTranslation()
+
   return (
     <Modal
       open={open}
       onClose={onClose}
-      title="Add Image Overlay"
+      title={t('mapTools.imageOverlay.modalTitle')}
       footer={
         <>
           <button
@@ -34,31 +37,35 @@ export function ImageOverlayModal({
             className="mlt-btn mlt-btn-secondary"
             onClick={onClose}
           >
-            Cancel
+            {t('mapTools.common.cancel')}
           </button>
           <button
             type="button"
             className="mlt-btn mlt-btn-primary"
             onClick={onSubmit}
           >
-            Place on Map
+            {t('mapTools.imageOverlay.placeOnMap')}
           </button>
         </>
       }
     >
       <div className="mlt-form-group">
-        <label className="mlt-form-label">Overlay Name</label>
+        <label className="mlt-form-label">
+          {t('mapTools.imageOverlay.overlayName')}
+        </label>
         <input
           type="text"
           className="mlt-input"
-          placeholder="e.g. Master Plan Blueprint"
+          placeholder={t('mapTools.imageOverlay.overlayNamePlaceholder')}
           value={imgName}
           onChange={(e) => onNameChange(e.target.value)}
         />
       </div>
 
       <div className="mlt-form-group">
-        <label className="mlt-form-label">Upload Local Image (Offline)</label>
+        <label className="mlt-form-label">
+          {t('mapTools.imageOverlay.uploadLocal')}
+        </label>
         <input
           type="file"
           accept="image/*"
@@ -69,11 +76,13 @@ export function ImageOverlayModal({
       </div>
 
       <div className="mlt-form-group">
-        <label className="mlt-form-label">Or Image URL / Data URI</label>
+        <label className="mlt-form-label">
+          {t('mapTools.imageOverlay.orUrl')}
+        </label>
         <input
           type="text"
           className="mlt-input"
-          placeholder="https://example.com/map-overlay.png"
+          placeholder={t('mapTools.imageOverlay.urlPlaceholder')}
           value={imgUrl}
           onChange={(e) => onUrlChange(e.target.value)}
         />

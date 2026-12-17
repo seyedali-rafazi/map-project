@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   MapItemPopup,
+  clearSelectedEntity,
   selectCategoryEnabled,
   selectEntity,
   selectFocusRequest,
@@ -18,17 +19,27 @@ import {
   useActiveFilter,
 } from '../../features/filter'
 import {
+  cycleCoordinateFormat,
   selectCategoryLabelsMap,
+  selectCoordinateFormat,
+  selectEnableClustering,
   selectLayerDisplaySettings,
   selectMapBrightness,
   selectMapProjection,
   selectMapTheme,
   selectOsmLayers,
   selectShowDayNightLine,
+  selectShowGraticule,
+  selectShowScaleBar,
+  selectViewportLoading,
   setMapBrightness,
+  setMapProjection,
   setMapTheme,
   setOsmLayers,
   setShowDayNightLine,
+  toggleDayNightLine,
+  toggleGraticule,
+  toggleMapProjection,
   type ThemeId,
 } from '../../features/settings'
 import { GlobeStarfield } from '../../map/components/GlobeStarfield'
@@ -36,14 +47,23 @@ import { MapInstanceProvider } from '../../map/core/MapInstanceContext'
 import { getIdealGlobeZoom } from '../../map/core/mapUtils'
 import { useEntityLayersSync } from '../../map/hooks/useEntityLayersSync'
 import { useFilterShapeDraw } from '../../map/hooks/useFilterShapeDraw'
+import { useGraticuleLayer } from '../../map/hooks/useGraticuleLayer'
 import { useMapInstanceLifecycle } from '../../map/hooks/useMapInstanceLifecycle'
+import { useMapKeyboardShortcuts } from '../../map/hooks/useMapKeyboardShortcuts'
 import { useMapProjection } from '../../map/hooks/useMapProjection'
+import {
+  parseInitialMapUrlParams,
+  useMapUrlSync,
+} from '../../map/hooks/useMapUrlSync'
+import { useMapViewportBbox } from '../../map/hooks/useMapViewportBbox'
 import { useOsmLayersVisibility } from '../../map/hooks/useOsmLayersVisibility'
 import {
   buildBasemapLayers,
   buildBasemapOverlays,
 } from '../../map/overlays/basemapConfig'
 import { MapTools, type DrawEventPayload, type ExtraAction } from '../../map/tools'
+import { KeyboardShortcutsModal } from '../../map/tools/navigation/KeyboardShortcutsModal'
+import { getNextCoordinateFormat } from '../../map/utils/coordinateFormats'
 import { toast } from '../../shared/components/ui/Toast'
 import type { LayerCategory } from '../../shared/types/entities'
 import { copyToClipboard, downloadGeoJSON } from '../../shared/utils/export'
@@ -57,17 +77,34 @@ function isThemeId(value: string): value is ThemeId {
   return value === 'osm' || value === 'dark' || value === 'blueprint'
 }
 
-export function MapViewport() {
-  const { t } = useTranslation()
+export interface MapViewportProps {
+  onTogglePanel?: (panel: 'layers' | 'filter' | 'settings') => void
+  onClosePanel?: () => void
+}
+
+export function MapViewport({
+  onTogglePanel,
+  onClosePanel,
+}: MapViewportProps = {}) {
+  const { t, i18n } = useTranslation()
   const dispatch = useAppDispatch()
   const mapContainerRef = useRef<HTMLDivElement | null>(null)
   const [activeTool, setActiveTool] = useState<string | null>(null)
+  const [shortcutsOpen, setShortcutsOpen] = useState(false)
+  const [printOpenSignal, setPrintOpenSignal] = useState(0)
+
+  const initialUrlState = useMemo(() => parseInitialMapUrlParams(), [])
 
   // Settings (Redux)
   const theme = useAppSelector(selectMapTheme)
   const brightness = useAppSelector(selectMapBrightness)
   const dayNightEnabled = useAppSelector(selectShowDayNightLine)
   const projection = useAppSelector(selectMapProjection)
+  const coordinateFormat = useAppSelector(selectCoordinateFormat)
+  const showScaleBar = useAppSelector(selectShowScaleBar)
+  const showGraticule = useAppSelector(selectShowGraticule)
+  const enableClustering = useAppSelector(selectEnableClustering)
+  const viewportLoading = useAppSelector(selectViewportLoading)
   const osmLayers = useAppSelector(selectOsmLayers)
   const layerSettings = useAppSelector(selectLayerDisplaySettings)
   const categoryLabels = useAppSelector(selectCategoryLabelsMap)
@@ -108,17 +145,90 @@ export function MapViewport() {
     [dispatch, filterDrawMode]
   )
 
-  // MapLibre instance lifecycle, projection & OSM vector layer toggles
+  // MapLibre instance lifecycle, projection, URL sync, viewport bbox, graticule & OSM toggles
   const mapInstance = useMapInstanceLifecycle({
     containerRef: mapContainerRef,
-    theme,
-    projection,
+    theme: initialUrlState.theme ?? theme,
+    projection: initialUrlState.projection ?? projection,
     serverUrl: MARTIN_SERVER_URL,
-    initialCenter: DEFAULT_HOME_CENTER,
-    initialZoom: DEFAULT_FLAT_ZOOM,
+    initialCenter: initialUrlState.center ?? DEFAULT_HOME_CENTER,
+    initialZoom: initialUrlState.zoom ?? DEFAULT_FLAT_ZOOM,
   })
   useMapProjection(mapInstance, mapContainerRef, projection)
   useOsmLayersVisibility(mapInstance, osmLayers, theme)
+  useMapViewportBbox(mapInstance, viewportLoading)
+  useGraticuleLayer(mapInstance, showGraticule, theme)
+
+  useMapUrlSync({
+    map: mapInstance,
+    theme,
+    projection,
+    onApplyUrlTheme: (urlTheme) => dispatch(setMapTheme(urlTheme)),
+    onApplyUrlProjection: (urlProj) => dispatch(setMapProjection(urlProj)),
+  })
+
+  const isGlobeMode = projection === 'globe'
+  const effectiveHomeZoom = isGlobeMode
+    ? getIdealGlobeZoom(mapContainerRef.current)
+    : DEFAULT_FLAT_ZOOM
+
+  const handleShortcutToggleGraticule = useCallback(() => {
+    const next = !showGraticule
+    dispatch(toggleGraticule())
+    toast.info(
+      next
+        ? t('mapTools.graticule.enabled')
+        : t('mapTools.graticule.disabled')
+    )
+  }, [dispatch, showGraticule, t])
+
+  const handleShortcutCycleCoordFormat = useCallback(() => {
+    const next = getNextCoordinateFormat(coordinateFormat)
+    dispatch(cycleCoordinateFormat())
+    toast.info(t('mapTools.coordinates.formatSwitched', { format: next }), {
+      id: 'coord-fmt-toast',
+    })
+  }, [dispatch, coordinateFormat, t])
+
+  const handleShortcutToggleDayNight = useCallback(() => {
+    const next = !dayNightEnabled
+    dispatch(toggleDayNightLine())
+    if (next) toast.success(t('mapTools.basemap.dayNightEnabled'))
+    else toast.info(t('mapTools.basemap.dayNightDisabled'))
+  }, [dispatch, dayNightEnabled, t])
+
+  const handleShortcutEscape = useCallback(() => {
+    if (shortcutsOpen) {
+      setShortcutsOpen(false)
+      return
+    }
+    if (activeTool) {
+      setActiveTool(null)
+      return
+    }
+    if (filterDrawMode) {
+      dispatch(setFilterDrawMode(null))
+      return
+    }
+    dispatch(clearSelectedEntity())
+    onClosePanel?.()
+  }, [shortcutsOpen, activeTool, filterDrawMode, dispatch, onClosePanel])
+
+  useMapKeyboardShortcuts({
+    map: mapInstance,
+    homeCenter: DEFAULT_HOME_CENTER,
+    homeZoom: effectiveHomeZoom,
+    theme,
+    onThemeChange: (next) => dispatch(setMapTheme(next)),
+    onToggleProjection: () => dispatch(toggleMapProjection()),
+    onToggleGraticule: handleShortcutToggleGraticule,
+    onCycleCoordFormat: handleShortcutCycleCoordFormat,
+    onToggleDayNight: handleShortcutToggleDayNight,
+    onOpenPrint: () => setPrintOpenSignal((n) => n + 1),
+    onTogglePanel,
+    onEscape: handleShortcutEscape,
+    onToggleHelp: () => setShortcutsOpen((prev) => !prev),
+  })
 
   // Compose entity visibility with active query filter
   const effectiveCategoryEnabled = useMemo<Record<LayerCategory, boolean>>(
@@ -159,6 +269,7 @@ export function MapViewport() {
       layerSettings,
       isItemVisible: effectiveIsItemVisible,
       theme,
+      enableClustering,
     }),
     [
       aircrafts,
@@ -170,6 +281,7 @@ export function MapViewport() {
       layerSettings,
       effectiveIsItemVisible,
       theme,
+      enableClustering,
     ]
   )
 
@@ -201,13 +313,15 @@ export function MapViewport() {
   })
 
   const basemapLayers = useMemo(
-    () => buildBasemapLayers(MARTIN_SERVER_URL, projection),
-    [projection]
+    () => buildBasemapLayers(MARTIN_SERVER_URL, projection, t),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [projection, t, i18n.language]
   )
 
   const basemapOverlays = useMemo(
-    () => buildBasemapOverlays(MARTIN_SERVER_URL),
-    []
+    () => buildBasemapOverlays(MARTIN_SERVER_URL, t),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [t, i18n.language]
   )
 
   const extraActions = useMemo<ExtraAction[]>(
@@ -251,8 +365,6 @@ export function MapViewport() {
       ? 'rgba(6, 26, 48, 0.92)'
       : 'rgba(40, 42, 46, 0.92)'
 
-  const isGlobeMode = projection === 'globe'
-
   return (
     <div className={`map-wrapper ${isGlobeMode ? 'is-globe-mode' : ''}`}>
       <GlobeStarfield visible={isGlobeMode} />
@@ -276,11 +388,10 @@ export function MapViewport() {
             extraActions={extraActions}
             enforceFlatView={!isGlobeMode}
             homeCenter={DEFAULT_HOME_CENTER}
-            homeZoom={
-              isGlobeMode
-                ? getIdealGlobeZoom(mapContainerRef.current)
-                : DEFAULT_FLAT_ZOOM
-            }
+            homeZoom={effectiveHomeZoom}
+            showScaleBar={showScaleBar}
+            printOpenSignal={printOpenSignal}
+            onOpenShortcuts={() => setShortcutsOpen(true)}
             showBasemapSwitcher={true}
             basemapPosition="navigator"
             basemapLayers={basemapLayers}
@@ -304,7 +415,12 @@ export function MapViewport() {
             color={toolsSurfaceColor}
             coordinateBackground={toolsSurfaceColor}
             onDrawEnd={handleDrawEnd}
-          />
+          >
+            <KeyboardShortcutsModal
+              open={shortcutsOpen}
+              onClose={() => setShortcutsOpen(false)}
+            />
+          </MapTools>
         )}
       </MapInstanceProvider>
     </div>

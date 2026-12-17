@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { ExtraAction, ToolsConfigMap } from '../types/mapTools.types'
 import { ExpandableBox } from '../ui/ExpandableBox'
 import { DrawIcon } from '../ui/Icons'
@@ -31,10 +32,11 @@ export function MapDrawTools({
   style,
   className,
 }: MapDrawToolsProps) {
+  const { t } = useTranslation()
   return (
     <ExpandableBox
       id={id}
-      accordionText="DRAW"
+      accordionText={t('mapTools.accordions.draw')}
       accordionIcon={<DrawIcon size={18} />}
       backgroundColor={accordionBackground ?? backgroundColor}
       style={style}

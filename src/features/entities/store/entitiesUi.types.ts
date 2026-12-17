@@ -6,6 +6,8 @@ import type {
 
 export type ItemVisibilityMap = Record<LayerCategory, Record<string, boolean>>
 
+export type BboxTuple = [number, number, number, number]
+
 export interface EntitiesUiState {
   activeCategory: LayerCategory
   categoryEnabled: Record<LayerCategory, boolean>
@@ -15,4 +17,5 @@ export interface EntitiesUiState {
   selectedEntity: SelectedEntity | null
   focusRequest: FocusRequest | null
   focusNonce: number
+  viewportBbox: BboxTuple | null
 }

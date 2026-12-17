@@ -1,5 +1,6 @@
 import { useState, type MouseEvent } from 'react'
 import type { LucideIcon } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useLayerVisibility } from '../context/LayerVisibilityContext'
 import type { VisibilityToolKey } from '../types/mapTools.types'
 import {
@@ -19,20 +20,20 @@ import { Popover } from '../ui/Popover'
 
 interface VisibilityLayerItem {
   id: VisibilityToolKey
-  label: string
+  labelKey: string
   icon: LucideIcon
 }
 
 const LAYER_ITEMS: VisibilityLayerItem[] = [
-  { id: 'marker', label: 'Markers', icon: PinIcon },
-  { id: 'line', label: 'Lines', icon: LineIcon },
-  { id: 'polygon', label: 'Polygons', icon: PolygonIcon },
-  { id: 'circle', label: 'Circles', icon: CircleIcon },
-  { id: 'rectangle', label: 'Rectangles', icon: RectangleIcon },
-  { id: 'freedraw', label: 'Freehand Drawings', icon: FreehandIcon },
-  { id: 'intersection', label: 'Intersections', icon: SplitIcon },
-  { id: 'ruler', label: 'Ruler Measurements', icon: RulerIcon },
-  { id: 'overlay', label: 'Image Overlays', icon: ImageIcon },
+  { id: 'marker', labelKey: 'mapTools.layerVisibility.items.marker', icon: PinIcon },
+  { id: 'line', labelKey: 'mapTools.layerVisibility.items.line', icon: LineIcon },
+  { id: 'polygon', labelKey: 'mapTools.layerVisibility.items.polygon', icon: PolygonIcon },
+  { id: 'circle', labelKey: 'mapTools.layerVisibility.items.circle', icon: CircleIcon },
+  { id: 'rectangle', labelKey: 'mapTools.layerVisibility.items.rectangle', icon: RectangleIcon },
+  { id: 'freedraw', labelKey: 'mapTools.layerVisibility.items.freedraw', icon: FreehandIcon },
+  { id: 'intersection', labelKey: 'mapTools.layerVisibility.items.intersection', icon: SplitIcon },
+  { id: 'ruler', labelKey: 'mapTools.layerVisibility.items.ruler', icon: RulerIcon },
+  { id: 'overlay', labelKey: 'mapTools.layerVisibility.items.overlay', icon: ImageIcon },
 ]
 
 export interface LayerVisibilityControlProps {
@@ -42,6 +43,7 @@ export interface LayerVisibilityControlProps {
 export function LayerVisibilityControl({
   buttonSize = 36,
 }: LayerVisibilityControlProps) {
+  const { t } = useTranslation()
   const { visibility, toggleToolVisibility, setAllVisibility } =
     useLayerVisibility()
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
@@ -60,7 +62,7 @@ export function LayerVisibilityControl({
         className={`mlt-icon-btn ${open ? 'mlt-icon-btn-active' : ''}`}
         style={{ width: buttonSize, height: buttonSize }}
         onClick={handleClick}
-        title="Layer Visibility"
+        title={t('mapTools.layerVisibility.tooltip')}
       >
         {allVisible ? <EyeIcon size={18} /> : <EyeOffIcon size={18} />}
       </button>
@@ -80,7 +82,7 @@ export function LayerVisibilityControl({
             }}
           >
             <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>
-              Layer Visibility
+              {t('mapTools.layerVisibility.title')}
             </span>
             <button
               type="button"
@@ -88,7 +90,9 @@ export function LayerVisibilityControl({
               onClick={() => setAllVisibility(!allVisible)}
               style={{ fontSize: '0.7rem', padding: '2px 6px' }}
             >
-              {allVisible ? 'Hide All' : 'Show All'}
+              {allVisible
+                ? t('mapTools.common.hideAll')
+                : t('mapTools.common.showAll')}
             </button>
           </div>
 
@@ -129,7 +133,7 @@ export function LayerVisibilityControl({
                           : 'var(--mlt-text-muted)',
                       }}
                     >
-                      {item.label}
+                      {t(item.labelKey)}
                     </span>
                   </div>
                   <input

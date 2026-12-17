@@ -1,4 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { toast } from '../../../shared/components/ui/Toast'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import { useLayerVisibility } from '../context/LayerVisibilityContext'
@@ -25,6 +26,7 @@ export interface ImageOverlayControlProps {
 }
 
 export function ImageOverlayControl(_props: ImageOverlayControlProps) {
+  const { t } = useTranslation()
   const map = useMapInstance()
   const { isToolVisible } = useLayerVisibility()
 
@@ -56,7 +58,7 @@ export function ImageOverlayControl(_props: ImageOverlayControlProps) {
   const handleAddImage = (e: FormEvent) => {
     e.preventDefault()
     if (!imgUrl.trim()) {
-      toast.error('Please provide an image URL or upload a local file')
+      toast.error(t('mapTools.imageOverlay.missingUrl'))
       return
     }
 
@@ -64,7 +66,9 @@ export function ImageOverlayControl(_props: ImageOverlayControlProps) {
 
     const newOverlay: ImageOverlayItem = {
       id: `img-${Date.now()}`,
-      name: imgName.trim() || `Overlay ${images.length + 1}`,
+      name:
+        imgName.trim() ||
+        t('mapTools.imageOverlay.defaultName', { index: images.length + 1 }),
       src: imgUrl.trim(),
       lng: center.lng,
       lat: center.lat,
@@ -78,7 +82,7 @@ export function ImageOverlayControl(_props: ImageOverlayControlProps) {
     setModalOpen(false)
     setImgUrl('')
     setImgName('')
-    toast.success('Image overlay placed on map center (drag to move)')
+    toast.success(t('mapTools.imageOverlay.placedToast'))
   }
 
   const updateActiveImage = (
@@ -97,7 +101,7 @@ export function ImageOverlayControl(_props: ImageOverlayControlProps) {
     if (!activeImageId) return
     setImages((prev) => prev.filter((img) => img.id !== activeImageId))
     setActiveImageId(null)
-    toast.info('Image overlay removed')
+    toast.info(t('mapTools.imageOverlay.removedToast'))
   }
 
   return (
@@ -106,7 +110,7 @@ export function ImageOverlayControl(_props: ImageOverlayControlProps) {
         type="button"
         className={`mlt-icon-btn ${menuAnchor ? 'mlt-icon-btn-active' : ''}`}
         onClick={(e) => setMenuAnchor(menuAnchor ? null : e.currentTarget)}
-        title="Image Overlay Manager"
+        title={t('mapTools.imageOverlay.tooltip')}
       >
         <ImageIcon size={18} />
       </button>
@@ -126,7 +130,7 @@ export function ImageOverlayControl(_props: ImageOverlayControlProps) {
             }}
           >
             <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>
-              Image Overlays
+              {t('mapTools.imageOverlay.title')}
             </span>
             <button
               type="button"
@@ -137,13 +141,13 @@ export function ImageOverlayControl(_props: ImageOverlayControlProps) {
               }}
               style={{ fontSize: '0.75rem', padding: '3px 8px' }}
             >
-              + Add
+              {t('mapTools.imageOverlay.add')}
             </button>
           </div>
 
           {images.length === 0 ? (
             <div style={{ fontSize: '0.8rem', color: 'var(--mlt-text-muted)' }}>
-              No overlay images placed yet.
+              {t('mapTools.imageOverlay.empty')}
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -192,12 +196,14 @@ export function ImageOverlayControl(_props: ImageOverlayControlProps) {
                   marginBottom: '6px',
                 }}
               >
-                Adjust: {activeImage.name}
+                {t('mapTools.imageOverlay.adjust', { name: activeImage.name })}
               </div>
 
               <div className="mlt-form-group">
                 <label className="mlt-form-label">
-                  Scale ({activeImage.scale.toFixed(1)}x)
+                  {t('mapTools.imageOverlay.scale', {
+                    scale: activeImage.scale.toFixed(1),
+                  })}
                 </label>
                 <input
                   type="range"
@@ -214,7 +220,9 @@ export function ImageOverlayControl(_props: ImageOverlayControlProps) {
 
               <div className="mlt-form-group">
                 <label className="mlt-form-label">
-                  Rotation ({activeImage.rotation}°)
+                  {t('mapTools.imageOverlay.rotation', {
+                    deg: activeImage.rotation,
+                  })}
                 </label>
                 <input
                   type="range"
@@ -230,7 +238,9 @@ export function ImageOverlayControl(_props: ImageOverlayControlProps) {
 
               <div className="mlt-form-group">
                 <label className="mlt-form-label">
-                  Opacity ({(activeImage.opacity * 100).toFixed(0)}%)
+                  {t('mapTools.common.opacity', {
+                    value: (activeImage.opacity * 100).toFixed(0),
+                  })}
                 </label>
                 <input
                   type="range"
@@ -256,7 +266,8 @@ export function ImageOverlayControl(_props: ImageOverlayControlProps) {
                   fontSize: '0.75rem',
                 }}
               >
-                <TrashIcon size={13} /> Delete Overlay
+                <TrashIcon size={13} />{' '}
+                {t('mapTools.imageOverlay.deleteOverlay')}
               </button>
             </div>
           )}

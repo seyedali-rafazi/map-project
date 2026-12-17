@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useMapTool } from '../context/MapToolContext'
 import { ExtraActionButtons } from '../ui/ExtraActionButtons'
 import { FreehandIcon, TrashIcon } from '../ui/Icons'
@@ -18,6 +19,7 @@ export function FreeDrawControl({
   config,
   extraActions: propExtraActions,
 }: DrawControlProps) {
+  const { t } = useTranslation()
   const { extraActions: contextExtraActions } = useMapTool()
   const mergedActions =
     propExtraActions || config?.extraActions || contextExtraActions
@@ -52,8 +54,8 @@ export function FreeDrawControl({
         }}
         title={
           isDrawingMode
-            ? 'Freehand Pen active (click to turn off)'
-            : 'Freehand Pen Draw'
+            ? t('mapTools.freedraw.activeTooltip')
+            : t('mapTools.freedraw.idleTooltip')
         }
       >
         <FreehandIcon size={18} />
@@ -74,7 +76,7 @@ export function FreeDrawControl({
             }}
           >
             <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>
-              Brush Settings
+              {t('mapTools.freedraw.brushSettings')}
             </span>
             <div
               style={{
@@ -85,7 +87,7 @@ export function FreeDrawControl({
                 border: '2px solid rgba(0,0,0,0.15)',
                 boxShadow: `0 0 8px ${lineColor}66`,
               }}
-              title="Stroke Preview"
+              title={t('mapTools.freedraw.strokePreview')}
             />
           </div>
 
@@ -116,7 +118,9 @@ export function FreeDrawControl({
           </div>
 
           <div className="mlt-form-group">
-            <label className="mlt-form-label">Custom Color</label>
+            <label className="mlt-form-label">
+              {t('mapTools.freedraw.customColor')}
+            </label>
             <input
               type="color"
               className="mlt-color-picker"
@@ -127,7 +131,9 @@ export function FreeDrawControl({
 
           <div className="mlt-form-group">
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <label className="mlt-form-label">Stroke Width</label>
+              <label className="mlt-form-label">
+                {t('mapTools.freedraw.strokeWidth')}
+              </label>
               <span style={{ fontSize: '0.75rem', fontWeight: 600 }}>
                 {lineWidth}px
               </span>
@@ -149,7 +155,7 @@ export function FreeDrawControl({
               onClick={clearAllFreeDraw}
               style={{ fontSize: '0.75rem', padding: '5px 8px', flex: 1 }}
             >
-              <TrashIcon size={13} /> Clear
+              <TrashIcon size={13} /> {t('mapTools.common.clear')}
             </button>
             <button
               type="button"
@@ -157,7 +163,7 @@ export function FreeDrawControl({
               onClick={() => setSettingsAnchor(null)}
               style={{ fontSize: '0.75rem', padding: '5px 12px' }}
             >
-              Done
+              {t('mapTools.common.done')}
             </button>
           </div>
 

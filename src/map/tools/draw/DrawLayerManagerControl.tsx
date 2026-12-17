@@ -1,4 +1,5 @@
 import { useState, type DragEvent, type MouseEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { toast } from '../../../shared/components/ui/Toast'
 import { downloadGeoJSON } from '../../../shared/utils/export'
 import { useDrawLayers } from '../context/DrawLayersContext'
@@ -8,6 +9,7 @@ import { Popover } from '../ui/Popover'
 import { DrawLayerRow } from './DrawLayerRow'
 
 export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
+  const { t } = useTranslation()
   const {
     drawnLayers,
     removeDrawnLayer,
@@ -96,7 +98,9 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
         })),
     }
     downloadGeoJSON(fc, `mapstack-drawings-${Date.now()}.geojson`)
-    toast.success(`Exported ${fc.features.length} feature(s) as GeoJSON`)
+    toast.success(
+      t('mapTools.drawManager.exportedToast', { count: fc.features.length })
+    )
   }
 
   const allVisible =
@@ -110,7 +114,9 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
         onClick={(e: MouseEvent<HTMLButtonElement>) =>
           setAnchorEl(anchorEl ? null : e.currentTarget)
         }
-        title={`Drawn Layers Manager (${drawnLayers.length})`}
+        title={t('mapTools.drawManager.tooltip', {
+          count: drawnLayers.length,
+        })}
         style={{ position: 'relative' }}
       >
         <LayersIcon size={18} />
@@ -145,7 +151,7 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <LayersIcon size={16} color="var(--mlt-primary, #007aff)" />
               <span style={{ fontWeight: 700, fontSize: '0.92rem' }}>
-                Drawn Layers
+                {t('mapTools.drawManager.title')}
               </span>
               <span
                 style={{
@@ -168,9 +174,15 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
                   className="mlt-btn mlt-btn-secondary"
                   onClick={() => setAllDrawnLayersVisibility(!allVisible)}
                   style={{ fontSize: '0.7rem', padding: '2px 7px' }}
-                  title={allVisible ? 'Hide all layers' : 'Show all layers'}
+                  title={
+                    allVisible
+                      ? t('mapTools.drawManager.hideAllTitle')
+                      : t('mapTools.drawManager.showAllTitle')
+                  }
                 >
-                  {allVisible ? 'Hide All' : 'Show All'}
+                  {allVisible
+                    ? t('mapTools.common.hideAll')
+                    : t('mapTools.common.showAll')}
                 </button>
               )}
               <button
@@ -178,7 +190,7 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
                 className="mlt-icon-btn"
                 style={{ width: 22, height: 22 }}
                 onClick={handleClose}
-                title="Close"
+                title={t('mapTools.common.close')}
               >
                 <CloseIcon size={14} />
               </button>
@@ -214,7 +226,7 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
                 <LayersIcon size={22} />
               </div>
               <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>
-                No Drawn Layers
+                {t('mapTools.drawManager.emptyTitle')}
               </span>
               <p
                 style={{
@@ -224,8 +236,7 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
                   maxWidth: 240,
                 }}
               >
-                Draw markers, lines, rectangles, circles, or polygons. They will
-                appear here to manage, reorder, export, and toggle visibility.
+                {t('mapTools.drawManager.emptyDesc')}
               </p>
             </div>
           ) : (
@@ -236,7 +247,7 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
                 gap: 6,
                 maxHeight: 'min(320px, calc(100vh - 260px))',
                 overflowY: 'auto',
-                paddingRight: 4,
+                paddingInlineEnd: 4,
                 flex: 1,
                 minHeight: 60,
               }}
@@ -285,8 +296,11 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
                     color: 'var(--mlt-text-secondary)',
                   }}
                 >
-                  {drawnLayers.filter((l) => l.visible !== false).length}/
-                  {drawnLayers.length} visible
+                  {t('mapTools.drawManager.visibleCount', {
+                    visible: drawnLayers.filter((l) => l.visible !== false)
+                      .length,
+                    total: drawnLayers.length,
+                  })}
                 </span>
                 <div style={{ display: 'flex', gap: 6 }}>
                   <button
@@ -294,10 +308,10 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
                     className="mlt-btn mlt-btn-outlined"
                     style={{ fontSize: '0.7rem', padding: '3px 8px' }}
                     onClick={handleExportAll}
-                    title="Download all drawn shapes as GeoJSON"
+                    title={t('mapTools.drawManager.exportTooltip')}
                   >
                     <DownloadIcon size={12} />
-                    Export
+                    {t('mapTools.common.export')}
                   </button>
                   <button
                     type="button"
@@ -306,7 +320,7 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
                     onClick={clearAllDrawnLayers}
                   >
                     <TrashIcon size={12} />
-                    Clear All
+                    {t('mapTools.common.clearAll')}
                   </button>
                 </div>
               </div>

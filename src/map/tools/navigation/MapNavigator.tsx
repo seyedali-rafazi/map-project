@@ -1,4 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { toast } from '../../../shared/components/ui/Toast'
 import { isDarkColor } from '../../../shared/utils/color'
 import { useMapInstance } from '../../core/MapInstanceContext'
@@ -52,6 +53,7 @@ export function MapNavigator({
   osmLayerItems,
   children,
 }: MapNavigatorProps) {
+  const { t } = useTranslation()
   const isDark = isDarkColor(backgroundColor)
   const map = useMapInstance()
 
@@ -67,7 +69,7 @@ export function MapNavigator({
       bearing: 0,
       essential: true,
     })
-    toast.info('Returned to home view')
+    toast.info(t('mapTools.navigator.returnedHome'))
   }
 
   const handleResetBearing = () => {
@@ -78,7 +80,7 @@ export function MapNavigator({
 
   const handleLocateUser = () => {
     if (!navigator.geolocation) {
-      toast.error('Geolocation is not supported by your browser')
+      toast.error(t('mapTools.navigator.geoNotSupported'))
       return
     }
 
@@ -93,12 +95,12 @@ export function MapNavigator({
             zoom: 14,
             essential: true,
           })
-          toast.success('Located your position')
+          toast.success(t('mapTools.navigator.locatedPosition'))
         }
       },
       (err) => {
         setIsLocating(false)
-        toast.error(`Geolocation error: ${err.message}`)
+        toast.error(t('mapTools.navigator.geoError', { message: err.message }))
       },
       { timeout: 10000 }
     )
@@ -111,7 +113,7 @@ export function MapNavigator({
 
     if (next) {
       map.boxZoom?.enable()
-      toast.info('Shift + drag on map to box-zoom')
+      toast.info(t('mapTools.navigator.boxZoomHint'))
     } else {
       map.boxZoom?.disable()
     }
@@ -147,7 +149,7 @@ export function MapNavigator({
         className="mlt-icon-btn"
         style={{ width: 32, height: 32 }}
         onClick={handleFlyHome}
-        title="Fly to Home View"
+        title={t('mapTools.navigator.flyHome')}
       >
         <HomeIcon size={16} />
       </button>
@@ -157,7 +159,7 @@ export function MapNavigator({
         className="mlt-icon-btn"
         style={{ width: 32, height: 32 }}
         onClick={handleResetBearing}
-        title="Reset North / Bearing"
+        title={t('mapTools.navigator.resetNorth')}
       >
         <CompassIcon size={16} />
       </button>
@@ -169,7 +171,7 @@ export function MapNavigator({
         className="mlt-icon-btn"
         style={{ width: 32, height: 32 }}
         onClick={() => map?.zoomIn()}
-        title="Zoom In"
+        title={t('mapTools.navigator.zoomIn')}
       >
         <PlusIcon size={16} />
       </button>
@@ -179,7 +181,7 @@ export function MapNavigator({
         className="mlt-icon-btn"
         style={{ width: 32, height: 32 }}
         onClick={() => map?.zoomOut()}
-        title="Zoom Out"
+        title={t('mapTools.navigator.zoomOut')}
       >
         <MinusIcon size={16} />
       </button>
@@ -192,7 +194,7 @@ export function MapNavigator({
         style={{ width: 32, height: 32 }}
         onClick={handleLocateUser}
         disabled={isLocating}
-        title="Locate Me (GPS)"
+        title={t('mapTools.navigator.locateMe')}
       >
         <GpsIcon size={16} />
       </button>
@@ -202,7 +204,11 @@ export function MapNavigator({
         className={`mlt-icon-btn ${isBoxZoom ? 'mlt-icon-btn-active' : ''}`}
         style={{ width: 32, height: 32 }}
         onClick={handleToggleBoxZoom}
-        title={isBoxZoom ? 'Shift+Drag enabled' : 'Box Zoom (Shift + Drag)'}
+        title={
+          isBoxZoom
+            ? t('mapTools.navigator.boxZoomActive')
+            : t('mapTools.navigator.boxZoom')
+        }
       >
         <BoxZoomIcon size={16} />
       </button>

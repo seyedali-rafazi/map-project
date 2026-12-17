@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useMapTool } from '../context/MapToolContext'
 import { PinIcon } from '../ui/Icons'
 import { Modal } from '../ui/Modal'
@@ -10,6 +11,7 @@ export function DrawMarkerControl({
   config,
   extraActions: propExtraActions,
 }: DrawControlProps) {
+  const { t } = useTranslation()
   const { extraActions: contextExtraActions } = useMapTool()
   const mergedActions =
     propExtraActions || config?.extraActions || contextExtraActions
@@ -42,7 +44,11 @@ export function DrawMarkerControl({
       <button
         type="button"
         className={`mlt-icon-btn ${isDrawing ? 'mlt-icon-btn-active' : ''}`}
-        title={isDrawing ? 'Click on map to drop marker' : 'Draw / Place Marker'}
+        title={
+          isDrawing
+            ? t('mapTools.marker.activeTooltip')
+            : t('mapTools.marker.idleTooltip')
+        }
         onClick={() => setIsDrawing(!isDrawing)}
       >
         <PinIcon size={18} />
@@ -51,7 +57,11 @@ export function DrawMarkerControl({
       <Modal
         open={open}
         onClose={handleCloseModal}
-        title={isExisting ? 'Edit Marker' : 'New Marker'}
+        title={
+          isExisting
+            ? t('mapTools.marker.editTitle')
+            : t('mapTools.marker.newTitle')
+        }
         footer={
           <DrawModalFooter
             isExisting={isExisting}
@@ -62,19 +72,23 @@ export function DrawMarkerControl({
         }
       >
         <div className="mlt-form-group">
-          <label className="mlt-form-label">Name / Label</label>
+          <label className="mlt-form-label">
+            {t('mapTools.common.nameLabel')}
+          </label>
           <input
             type="text"
             className="mlt-input"
             value={markerData.name}
             onChange={(e) => handlePropertyChange({ name: e.target.value })}
-            placeholder="e.g. Landmark Pin"
+            placeholder={t('mapTools.marker.placeholder')}
           />
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
           <div className="mlt-form-group">
-            <label className="mlt-form-label">Latitude</label>
+            <label className="mlt-form-label">
+              {t('mapTools.common.latitude')}
+            </label>
             <input
               type="number"
               step="any"
@@ -86,7 +100,9 @@ export function DrawMarkerControl({
             />
           </div>
           <div className="mlt-form-group">
-            <label className="mlt-form-label">Longitude</label>
+            <label className="mlt-form-label">
+              {t('mapTools.common.longitude')}
+            </label>
             <input
               type="number"
               step="any"
@@ -101,7 +117,9 @@ export function DrawMarkerControl({
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
           <div className="mlt-form-group">
-            <label className="mlt-form-label">Pin Color</label>
+            <label className="mlt-form-label">
+              {t('mapTools.marker.pinColor')}
+            </label>
             <input
               type="color"
               className="mlt-color-picker"
@@ -112,7 +130,9 @@ export function DrawMarkerControl({
             />
           </div>
           <div className="mlt-form-group">
-            <label className="mlt-form-label">Symbol Color</label>
+            <label className="mlt-form-label">
+              {t('mapTools.marker.symbolColor')}
+            </label>
             <input
               type="color"
               className="mlt-color-picker"
@@ -125,22 +145,26 @@ export function DrawMarkerControl({
         </div>
 
         <div className="mlt-form-group">
-          <label className="mlt-form-label">Symbol Icon</label>
+          <label className="mlt-form-label">
+            {t('mapTools.marker.symbolIcon')}
+          </label>
           <select
             className="mlt-select"
             value={markerData.iconType}
             onChange={(e) => handlePropertyChange({ iconType: e.target.value })}
           >
-            <option value="star">Star</option>
-            <option value="circle">Circle</option>
-            <option value="square">Square</option>
-            <option value="pin">Simple Pin</option>
+            <option value="star">{t('mapTools.marker.icons.star')}</option>
+            <option value="circle">{t('mapTools.marker.icons.circle')}</option>
+            <option value="square">{t('mapTools.marker.icons.square')}</option>
+            <option value="pin">{t('mapTools.marker.icons.pin')}</option>
           </select>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
           <div className="mlt-form-group">
-            <label className="mlt-form-label">Size ({markerData.size}px)</label>
+            <label className="mlt-form-label">
+              {t('mapTools.marker.sizeLabel', { size: markerData.size })}
+            </label>
             <input
               type="range"
               className="mlt-slider"
@@ -154,7 +178,7 @@ export function DrawMarkerControl({
           </div>
           <div className="mlt-form-group">
             <label className="mlt-form-label">
-              Opacity ({markerData.opacity}%)
+              {t('mapTools.common.opacity', { value: markerData.opacity })}
             </label>
             <input
               type="range"
@@ -175,7 +199,7 @@ export function DrawMarkerControl({
             geometry: markerFeature.geometry,
             properties: { name: markerData.name },
           })}
-          copySuccessMessage="Copied GeoJSON to clipboard"
+          copySuccessMessage={t('mapTools.marker.copiedToast')}
           actions={mergedActions}
           context={{
             tool: 'marker',

@@ -44,6 +44,8 @@
     "showAll": "نمایش همه موارد",
     "hideAll": "مخفی کردن همه موارد",
     "toggleLabels": "نمایش/مخفی کردن برچسب‌های نقشه",
+    "toggleViewport": "بارگذاری فقط بر اساس محدوده دید (bbox)",
+    "viewportBadge": "محدوده دید",
     "refresh": "بروزرسانی داده‌ها",
     "searchPlaceholder": "جستجوی {{category}}...",
     "loadingItems": "در حال بارگذاری {{category}}...",
@@ -122,6 +124,14 @@
       "en": "English",
       "fa": "فارسی"
     },
+    "mapDisplay": {
+      "title": "نمایش نقشه و بهینه‌سازی",
+      "coordinateFormat": "فرمت مختصات",
+      "scaleBar": "نمایش خط مقیاس",
+      "graticule": "نمایش شبکه مختصات",
+      "clustering": "خوشه‌بندی نقاط (زوم پایین)",
+      "viewportLoading": "بارگذاری بر اساس محدوده دید (BBox)"
+    },
     "layers": {
       "aircrafts": {
         "title": "تنظیمات هواپیما",
@@ -177,5 +187,464 @@
     "exportedGeoJson": "فایل GeoJSON ذخیره شد",
     "copyCoords": "کپی مختصات",
     "coordsCopied": "مختصات در کلیپ‌بورد کپی شد"
+  },
+  "basemaps": {
+    "osm": {
+      "name": "کلاسیک OSM",
+      "description": "کارتوگرافی کلاسیک آفلاین OpenStreetMap"
+    },
+    "dark": {
+      "name": "تیره مدرن",
+      "description": "پوسته برداری تیره با کنتراست بالا"
+    },
+    "blueprint": {
+      "name": "بلوپرینت سایبری",
+      "description": "شبکه مهندسی و خطوط نئونی"
+    },
+    "osmLayers": {
+      "earth": "خشکی و قاره‌ها",
+      "water": "پهنه‌های آبی و اقیانوس‌ها",
+      "landuse": "پارک‌ها و کاربری سبز",
+      "roads": "جاده و بزرگراه‌ها",
+      "borders": "مرز کشورها",
+      "labels": "برچسب‌های متنی"
+    }
+  },
+  "overlays": {
+    "weatherCurrent": {
+      "name": "بارش فعلی",
+      "description": "لایه‌های رادار بارندگی از سرور نقشه (PostGIS / Martin)",
+      "legend": {
+        "drizzle": "نم‌نم",
+        "light": "سبک",
+        "mod": "متوسط",
+        "heavy": "شدید",
+        "storm": "طوفان"
+      }
+    },
+    "weatherCloud": {
+      "name": "پوشش ابر",
+      "description": "لایه‌های پوشش ابر ماهواره‌ای از سرور نقشه",
+      "legend": {
+        "cirrus": "پراکنده",
+        "broken": "نیمه‌ابری",
+        "overcast": "تمام‌ابری"
+      }
+    },
+    "weatherWinds": {
+      "name": "بادها",
+      "description": "بردارهای باد و فلش‌های متحرک جریان هوا"
+    },
+    "weatherIcing": {
+      "name": "یخ‌زدگی هوانوردی",
+      "description": "محدوده‌های شدت یخ‌زدگی پروازی (PostGIS / Martin)",
+      "legend": {
+        "light": "خفیف",
+        "moderate": "متوسط",
+        "severe": "شدید"
+      }
+    },
+    "weatherTurbulence": {
+      "name": "تلاطم هوایی",
+      "description": "تلاطم هوای صاف و موج کوهستانی (PostGIS / Martin)",
+      "legend": {
+        "light": "خفیف",
+        "moderate": "متوسط",
+        "severe": "شدید"
+      }
+    },
+    "postgisCountries": {
+      "name": "پلیگون کشورها (PostGIS)",
+      "description": "لایه برداری کشورها از پایگاه‌داده PostgreSQL"
+    }
+  },
+  "mapTools": {
+    "common": {
+      "close": "بستن",
+      "cancel": "انصراف",
+      "save": "ذخیره",
+      "delete": "حذف",
+      "clear": "پاک کردن",
+      "done": "تأیید",
+      "copy": "کپی",
+      "zoom": "بزرگنمایی",
+      "export": "خروجی",
+      "clearAll": "پاک کردن همه",
+      "showAll": "نمایش همه",
+      "hideAll": "مخفی کردن همه",
+      "collapse": "بستن ابزار",
+      "closeModal": "بستن پنجره",
+      "quickActions": "اقدامات سریع:",
+      "copyGeoJson": "کپی GeoJSON",
+      "nameLabel": "نام / برچسب",
+      "fillColor": "رنگ داخل",
+      "outlineColor": "رنگ حاشیه",
+      "fillOpacity": "شفافیت داخل ({{value}}%)",
+      "opacity": "شفافیت ({{value}}%)",
+      "opacityLabel": "شفافیت:",
+      "latitude": "عرض جغرافیایی",
+      "longitude": "طول جغرافیایی",
+      "active": "فعال",
+      "inactive": "غیرفعال",
+      "on": "روشن",
+      "off": "خاموش",
+      "km": "کیلومتر",
+      "km2": "کیلومتر مربع",
+      "m2": "متر مربع"
+    },
+    "accordions": {
+      "draw": "ترسیم",
+      "tool": "ابزار",
+      "toolsTooltip": "ابزارهای {{name}}"
+    },
+    "navigator": {
+      "flyHome": "بازگشت به نمای خانه (H)",
+      "resetNorth": "تنظیم شمال / زاویه (N)",
+      "zoomIn": "بزرگنمایی (+)",
+      "zoomOut": "کوچک‌نمایی (-)",
+      "locateMe": "موقعیت من (GPS)",
+      "boxZoom": "بزرگنمایی با کادر (Shift + Drag)",
+      "boxZoomActive": "بزرگنمایی کادری فعال است",
+      "returnedHome": "به نمای خانه بازگشتید",
+      "geoNotSupported": "موقعیت‌یابی در مرورگر شما پشتیبانی نمی‌شود",
+      "locatedPosition": "موقعیت شما شناسایی شد",
+      "geoError": "خطای موقعیت‌یابی: {{message}}",
+      "boxZoomHint": "برای بزرگنمایی کادری، Shift را نگه دارید و روی نقشه بکشید"
+    },
+    "viewControl": {
+      "enterFullscreen": "حالت تمام‌صفحه (F)",
+      "exitFullscreen": "خروج از تمام‌صفحه (F)",
+      "fullscreenError": "خطا در فعال‌سازی تمام‌صفحه: {{message}}",
+      "exitFullscreenError": "خطا در خروج از تمام‌صفحه: {{message}}",
+      "keyboardShortcuts": "کلیدهای میانبر صفحه‌کلید (?)"
+    },
+    "coordinates": {
+      "lat": "عرض",
+      "lon": "طول",
+      "zoomShort": "زوم",
+      "tooltip": "مختصات نشانگر و سطح زوم",
+      "formatTooltip": "فرمت مختصات: {{format}} (برای تغییر کلیک کنید)",
+      "pickHint": "برای کپی مختصات روی هر نقطه از نقشه کلیک کنید",
+      "copiedToast": "مختصات کپی شد: {{text}}",
+      "pickActive": "روی نقشه کلیک کنید (یا برای لغو دوباره کلیک کنید)",
+      "copiedTitle": "در کلیپ‌بورد کپی شد!",
+      "pickTitle": "انتخاب و کپی مختصات از روی نقشه",
+      "pickAria": "کپی مختصات از روی نقشه",
+      "formatSwitched": "فرمت مختصات: {{format}}"
+    },
+    "scaleBar": {
+      "tooltip": "خط مقیاس نقشه (برای تغییر واحد کلیک کنید)",
+      "metric": "متریک",
+      "imperial": "امپریال",
+      "nautical": "دریایی",
+      "units": {
+        "m": "متر",
+        "km": "کیلومتر",
+        "ft": "فوت",
+        "mi": "مایل",
+        "nm": "مایل دریایی"
+      }
+    },
+    "graticule": {
+      "title": "شبکه مختصات جغرافیایی (G)",
+      "enabled": "شبکه مختصات فعال شد",
+      "disabled": "شبکه مختصات غیرفعال شد"
+    },
+    "basemap": {
+      "title": "نقشه‌های پایه و لایه‌ها",
+      "baseMapsTab": "پوسته‌ها ({{count}})",
+      "overlaysTab": "پوشش‌ها ({{active}}/{{total}})",
+      "osmLayersTab": "لایه‌های OSM ({{visible}}/{{total}})",
+      "switchedBasemap": "پوسته نقشه تغییر کرد: {{name}}",
+      "failedSwitch": "خطا در تغییر پوسته به {{name}}",
+      "enabledOverlay": "لایه پوششی فعال شد: {{name}}",
+      "disabledOverlay": "لایه پوششی غیرفعال شد: {{name}}",
+      "brightness": "روشنایی نقشه",
+      "resetBrightness": "برای بازنشانی روشنایی به ۱۰۰٪ کلیک کنید",
+      "mapBrightness": "روشنایی نقشه",
+      "darkerMap": "تیره‌تر کردن نقشه",
+      "decreaseBrightness": "کاهش روشنایی نقشه",
+      "fullBrightness": "روشنایی کامل (۱۰۰٪)",
+      "resetFullBrightness": "بازنشانی روشنایی به حالت کامل",
+      "dayNightHeading": "خط شب و روز",
+      "dayNightOn": "خاموش کردن خط شب و روز",
+      "dayNightOff": "روشن کردن خط شب و روز",
+      "dayNightDesc": "مشاهده لحظه‌ای محدوده روز و شب روی نقشه",
+      "liveUtc": "ترمیناتور زنده UTC",
+      "dayNightEnabled": "خط شب و روز فعال شد",
+      "dayNightDisabled": "خط شب و روز غیرفعال شد",
+      "searchOsm": "جستجوی لایه‌های OSM...",
+      "noMatchingLayers": "لایه‌ای با عبارت «{{query}}» یافت نشد"
+    },
+    "drawManager": {
+      "tooltip": "مدیریت لایه‌های ترسیم‌شده ({{count}})",
+      "title": "لایه‌های ترسیم‌شده",
+      "hideAllTitle": "مخفی کردن همه لایه‌ها",
+      "showAllTitle": "نمایش همه لایه‌ها",
+      "emptyTitle": "لایه ترسیم‌شده‌ای وجود ندارد",
+      "emptyDesc": "نشانگر، خط، مستطیل، دایره یا چندضلعی رسم کنید تا در اینجا مدیریت، مرتب‌سازی و خروجی بگیرید.",
+      "visibleCount": "{{visible}} از {{total}} قابل مشاهده",
+      "exportTooltip": "دانلود همه اشکال ترسیم‌شده با فرمت GeoJSON",
+      "exportedToast": "{{count}} عارضه با فرمت GeoJSON ذخیره شد",
+      "dragReorder": "برای تغییر ترتیب بکشید",
+      "renameHint": "{{name}} (برای تغییر نام دابل‌کلیک کنید)",
+      "zoomToLayer": "بزرگنمایی روی لایه",
+      "showLayer": "نمایش لایه",
+      "hideLayer": "مخفی کردن لایه",
+      "deleteLayer": "حذف لایه",
+      "deletedLayer": "«{{name}}» حذف شد",
+      "erasedLayer": "«{{name}}» پاک شد",
+      "defaultLayerName": "لایه ترسیم‌شده",
+      "clearedAll": "همه لایه‌های ترسیم‌شده پاک شدند",
+      "eraserActivated": "حالت پاک‌کن فعال است — برای حذف روی هر شکل ترسیم‌شده کلیک کنید",
+      "eraserDeactivated": "حالت پاک‌کن غیرفعال شد",
+      "tools": {
+        "marker": "نشانگر",
+        "line": "خط",
+        "polygon": "چندضلعی",
+        "circle": "دایره",
+        "rectangle": "مستطیل",
+        "freedraw": "ترسیم آزاد",
+        "intersection": "تقاطع",
+        "layer": "لایه"
+      }
+    },
+    "eraser": {
+      "active": "پاک‌کن فعال است (برای حذف روی شکل کلیک کنید)",
+      "idle": "پاک کردن اشکال ({{count}} مورد)"
+    },
+    "marker": {
+      "activeTooltip": "برای قرار دادن نشانگر روی نقشه کلیک کنید",
+      "idleTooltip": "قرار دادن نشانگر",
+      "editTitle": "ویرایش نشانگر",
+      "newTitle": "نشانگر جدید",
+      "placeholder": "مثلاً: نقطه شاخص",
+      "pinColor": "رنگ نشانگر",
+      "symbolColor": "رنگ نماد",
+      "symbolIcon": "آیکون نماد",
+      "icons": {
+        "star": "ستاره",
+        "circle": "دایره",
+        "square": "مربع",
+        "pin": "پین ساده"
+      },
+      "sizeLabel": "اندازه ({{size}}px)",
+      "copiedToast": "GeoJSON در کلیپ‌بورد کپی شد",
+      "addedToast": "نشانگر اضافه شد",
+      "savedToast": "نشانگر ذخیره شد",
+      "removedToast": "نشانگر حذف شد"
+    },
+    "line": {
+      "activeTooltip": "نقاط خط را کلیک کنید؛ دابل‌کلیک یا دکمه تیک برای پایان",
+      "idleTooltip": "ترسیم خط (پلی‌لاین)",
+      "finishTooltip": "پایان ترسیم خط",
+      "editTitle": "ویرایش خط",
+      "newTitle": "خط جدید",
+      "placeholder": "مثلاً: مسیر آلفا",
+      "totalLength": "طول کل: {{distance}} کیلومتر",
+      "lineColor": "رنگ خط",
+      "widthLabel": "ضخامت ({{width}}px)",
+      "copiedToast": "GeoJSON خط کپی شد",
+      "drawnToast": "خط رسم شد ({{distance}} کیلومتر)",
+      "savedToast": "خط ذخیره شد",
+      "deletedToast": "خط حذف شد"
+    },
+    "polygon": {
+      "activeTooltip": "نقاط چندضلعی را کلیک کنید؛ دابل‌کلیک یا تیک برای بستن",
+      "idleTooltip": "ترسیم چندضلعی",
+      "finishTooltip": "تکمیل چندضلعی",
+      "editTitle": "ویرایش چندضلعی",
+      "newTitle": "چندضلعی جدید",
+      "placeholder": "مثلاً: منطقه الف",
+      "calculatedArea": "مساحت محاسبه‌شده: {{areaKm}} کیلومتر مربع ({{areaM}} متر مربع)",
+      "copiedToast": "GeoJSON چندضلعی کپی شد",
+      "createdToast": "چندضلعی ایجاد شد ({{area}} کیلومتر مربع)",
+      "savedToast": "چندضلعی ذخیره شد",
+      "deletedToast": "چندضلعی حذف شد"
+    },
+    "rectangle": {
+      "activeTooltip": "گوشه اول و سپس گوشه مقابل را برای رسم مستطیل کلیک کنید",
+      "idleTooltip": "ترسیم مستطیل",
+      "editTitle": "ویرایش مستطیل",
+      "newTitle": "مستطیل جدید",
+      "placeholder": "مثلاً: محدوده کادری",
+      "area": "مساحت: {{area}} کیلومتر مربع",
+      "copiedToast": "GeoJSON مستطیل کپی شد",
+      "secondCornerHint": "نشانگر را حرکت داده و روی گوشه مقابل کلیک کنید",
+      "createdToast": "مستطیل ایجاد شد ({{area}} کیلومتر مربع)",
+      "savedToast": "مستطیل ذخیره شد",
+      "deletedToast": "مستطیل حذف شد"
+    },
+    "circle": {
+      "activeTooltip": "ابتدا مرکز و سپس برای تعیین شعاع کلیک کنید",
+      "idleTooltip": "ترسیم دایره",
+      "editTitle": "ویرایش دایره",
+      "newTitle": "دایره جدید",
+      "placeholder": "مثلاً: محدوده پوشش",
+      "radiusArea": "شعاع: {{radius}} کیلومتر | مساحت: {{area}} کیلومتر مربع",
+      "radiusLabel": "شعاع ({{radius}} کیلومتر)",
+      "copiedToast": "GeoJSON دایره کپی شد",
+      "radiusHint": "نشانگر را حرکت داده و برای تنظیم شعاع کلیک کنید",
+      "createdToast": "دایره ایجاد شد (شعاع {{radius}} کیلومتر)",
+      "savedToast": "دایره ذخیره شد",
+      "deletedToast": "دایره حذف شد"
+    },
+    "freedraw": {
+      "activeTooltip": "قلم آزاد فعال است (برای خاموش کردن کلیک کنید)",
+      "idleTooltip": "ترسیم با قلم آزاد",
+      "brushSettings": "تنظیمات قلم",
+      "strokePreview": "پیش‌نمایش ضخامت",
+      "customColor": "رنگ دلخواه",
+      "strokeWidth": "ضخامت خط",
+      "addedToast": "خط آزاد اضافه شد ({{distance}} کیلومتر)",
+      "clearedToast": "ترسیم‌های آزاد پاک شدند"
+    },
+    "intersection": {
+      "activeTooltip": "تشخیص تقاطع خطوط فعال است (برای خاموش کردن کلیک کنید)",
+      "idleTooltip": "تشخیص تقاطع خطوط",
+      "finishTooltip": "پایان ترسیم خط",
+      "title": "تشخیص تقاطع خطوط",
+      "hintStart": "برای ثبت نقاط روی نقشه کلیک کنید. با حرکت ماوس پیش‌نمایش زنده نمایش داده می‌شود.",
+      "hintReady": "خط آماده است. دابل‌کلیک کنید یا «پایان خط» را بزنید.",
+      "finishLine": "پایان خط",
+      "lines": "خطوط:",
+      "crossings": "تقاطع‌ها:",
+      "copiedPoint": "نقطه {{index}} کپی شد",
+      "copiedAll": "همه مختصات تقاطع‌ها کپی شدند",
+      "copyAll": "کپی همه",
+      "foundToast": "{{count}} نقطه تقاطع شناسایی شد",
+      "noCrossingToast": "خط اضافه شد (تقاطعی یافت نشد)",
+      "cancelledToast": "ترسیم خط فعلی لغو شد",
+      "clearedToast": "خطوط تقاطع پاک شدند",
+      "zoomedToast": "بزرگنمایی روی [{{lng}}, {{lat}}]"
+    },
+    "goto": {
+      "tooltip": "رفتن به مختصات",
+      "title": "انتقال به مختصات",
+      "latPlaceholder": "مثلاً 35.6892",
+      "lngPlaceholder": "مثلاً 51.3890",
+      "zoomLevel": "سطح بزرگنمایی",
+      "submit": "برو به موقعیت",
+      "invalidLat": "لطفاً عرض جغرافیایی معتبر وارد کنید (۹۰- تا ۹۰)",
+      "invalidLng": "لطفاً طول جغرافیایی معتبر وارد کنید (۱۸۰- تا ۱۸۰)",
+      "navigating": "در حال انتقال به [{{lat}}, {{lng}}]"
+    },
+    "ruler": {
+      "activeTooltip": "نقاط مسیر را کلیک کنید؛ دابل‌کلیک یا دکمه تیک برای پایان",
+      "idleTooltip": "خط‌کش اندازه‌گیری فاصله",
+      "finishTooltip": "پایان اندازه‌گیری",
+      "title": "اندازه‌گیری فاصله",
+      "pointsMeasured": "تعداد نقاط: {{count}}",
+      "copyDistance": "کپی فاصله",
+      "copiedDistance": "فاصله در کلیپ‌بورد کپی شد",
+      "finishedToast": "اندازه‌گیری پایان یافت: {{distance}} کیلومتر",
+      "clearedToast": "اندازه‌گیری خط‌کش پاک شد"
+    },
+    "capture": {
+      "activeTooltip": "برای عکس‌برداری از محدوده نقشه بکشید و رها کنید",
+      "idleTooltip": "عکس‌برداری از محدوده نقشه",
+      "title": "پیش‌نمایش تصویر محدوده",
+      "downloadPng": "دانلود PNG",
+      "altPreview": "تصویر گرفته‌شده از نقشه",
+      "fileName": "نام فایل",
+      "capturedToast": "تصویر محدوده ثبت شد",
+      "downloadedToast": "تصویر دانلود شد"
+    },
+    "imageOverlay": {
+      "tooltip": "مدیریت تصاویر پوششی",
+      "title": "تصاویر پوششی",
+      "add": "+ افزودن",
+      "empty": "هنوز تصویری روی نقشه قرار نگرفته است.",
+      "adjust": "تنظیم: {{name}}",
+      "scale": "مقیاس ({{scale}}x)",
+      "rotation": "چرخش ({{deg}}°)",
+      "deleteOverlay": "حذف تصویر",
+      "modalTitle": "افزودن تصویر پوششی",
+      "placeOnMap": "قرار دادن روی نقشه",
+      "overlayName": "نام لایه تصویر",
+      "overlayNamePlaceholder": "مثلاً: نقشه طرح جامع",
+      "uploadLocal": "بارگذاری تصویر محلی (آفلاین)",
+      "orUrl": "یا آدرس URL / Data URI تصویر",
+      "urlPlaceholder": "https://example.com/map-overlay.png",
+      "missingUrl": "لطفاً آدرس تصویر وارد کنید یا فایل محلی انتخاب کنید",
+      "placedToast": "تصویر در مرکز نقشه قرار گرفت (برای جابه‌جایی بکشید)",
+      "removedToast": "تصویر پوششی حذف شد",
+      "defaultName": "تصویر {{index}}"
+    },
+    "layerVisibility": {
+      "tooltip": "نمایش لایه‌های ابزار",
+      "title": "نمایش لایه‌های ابزار",
+      "items": {
+        "marker": "نشانگرها",
+        "line": "خطوط",
+        "polygon": "چندضلعی‌ها",
+        "circle": "دایره‌ها",
+        "rectangle": "مستطیل‌ها",
+        "freedraw": "ترسیم‌های آزاد",
+        "intersection": "تقاطع‌ها",
+        "ruler": "اندازه‌گیری خط‌کش",
+        "overlay": "تصاویر پوششی"
+      }
+    }
+  },
+  "print": {
+    "tooltip": "چاپ / خروجی PDF گزارش نقشه (P)",
+    "modalTitle": "گزارش نقشه و خروجی PDF",
+    "defaultReportTitle": "گزارش نقشه عملیاتی MapStack",
+    "reportTitle": "عنوان گزارش",
+    "subtitle": "توضیحات / زیرعنوان",
+    "subtitlePlaceholder": "یادداشت یا خلاصه عملیاتی اختیاری...",
+    "paperSize": "اندازه کاغذ",
+    "orientation": "جهت صفحه",
+    "landscape": "افقی (Landscape)",
+    "portrait": "عمودی (Portrait)",
+    "includeLegend": "درج راهنمای نقشه (لجند)",
+    "includeCompass": "درج قطب‌نما",
+    "includeScaleBar": "درج خط مقیاس",
+    "includeMetadata": "درج مختصات و مشخصات نما",
+    "printPdf": "چاپ / ذخیره PDF",
+    "downloadPng": "دانلود گزارش PNG",
+    "previewAlt": "پیش‌نمایش گزارش نقشه",
+    "legendTitle": "راهنمای نقشه",
+    "north": "ش",
+    "east": "خ",
+    "south": "ج",
+    "west": "ب",
+    "centerLabel": "مرکز نما",
+    "zoomLabel": "سطح زوم",
+    "projectionLabel": "حالت نمایش",
+    "themeLabel": "پوسته نقشه",
+    "generatedAt": "زمان تولید",
+    "itemsCount": "{{count}} مورد",
+    "exportedPdfToast": "در حال باز کردن پنجره چاپ برای خروجی PDF",
+    "exportedPngToast": "گزارش نقشه با فرمت PNG دانلود شد",
+    "exportErrorToast": "خطا در ثبت تصویر نقشه برای گزارش"
+  },
+  "shortcuts": {
+    "title": "کلیدهای میانبر صفحه‌کلید",
+    "subtitle": "کنترل سریع ناوبری نقشه و پنل‌ها",
+    "groups": {
+      "navigation": "ناوبری و نما",
+      "display": "جزئیات نقشه و لایه‌ها",
+      "panels": "پنل‌های کاری"
+    },
+    "items": {
+      "zoomIn": "بزرگنمایی نقشه",
+      "zoomOut": "کوچک‌نمایی نقشه",
+      "home": "بازگشت به نمای خانه",
+      "resetNorth": "تنظیم شمال / زاویه",
+      "fullscreen": "ورود/خروج از تمام‌صفحه",
+      "graticule": "نمایش/مخفی کردن شبکه مختصات",
+      "coordFormat": "تغییر فرمت مختصات (DD / DMS / UTM / MGRS)",
+      "theme": "تغییر پوسته نقشه پایه",
+      "projection": "تغییر بین نقشه دوبعدی و کره سه‌بعدی",
+      "dayNight": "نمایش/مخفی کردن خط شب و روز",
+      "print": "باز کردن پنجره چاپ / PDF گزارش نقشه",
+      "layersPanel": "باز/بستن پنل لایه‌ها",
+      "filterPanel": "باز/بستن پنل فیلتر",
+      "settingsPanel": "باز/بستن پنل تنظیمات",
+      "escape": "لغو ابزار فعال، بستن پنجره یا پنل",
+      "help": "نمایش / بستن راهنمای میانبرها"
+    }
   }
 }

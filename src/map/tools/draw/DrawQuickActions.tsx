@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { toast } from '../../../shared/components/ui/Toast'
 import { copyToClipboard } from '../../../shared/utils/export'
 import type { ExtraAction, ExtraActionContext } from '../types/mapTools.types'
@@ -13,12 +14,15 @@ export interface DrawQuickActionsProps {
 }
 
 export function DrawQuickActions({
-  copyLabel = 'Copy GeoJSON',
+  copyLabel,
   copyPayload,
   copySuccessMessage,
   actions,
   context,
 }: DrawQuickActionsProps) {
+  const { t } = useTranslation()
+  const resolvedCopyLabel = copyLabel ?? t('mapTools.common.copyGeoJson')
+
   return (
     <div
       style={{
@@ -35,7 +39,7 @@ export function DrawQuickActions({
           marginBottom: '8px',
         }}
       >
-        Quick Actions:
+        {t('mapTools.common.quickActions')}
       </div>
       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
         <button
@@ -46,7 +50,7 @@ export function DrawQuickActions({
             toast.success(copySuccessMessage)
           }}
         >
-          <CopyIcon size={13} /> {copyLabel}
+          <CopyIcon size={13} /> {resolvedCopyLabel}
         </button>
       </div>
 

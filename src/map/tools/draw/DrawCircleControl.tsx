@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { createGeoJSONCircle } from '../../utils/geoCalculations'
 import { useMapTool } from '../context/MapToolContext'
 import type { ExtraAction, ToolItemConfig } from '../types/mapTools.types'
@@ -16,6 +17,7 @@ export function DrawCircleControl({
   config,
   extraActions: propExtraActions,
 }: DrawControlProps) {
+  const { t } = useTranslation()
   const { extraActions: contextExtraActions } = useMapTool()
   const mergedActions =
     propExtraActions || config?.extraActions || contextExtraActions
@@ -51,8 +53,8 @@ export function DrawCircleControl({
         onClick={() => setIsCircleMode(!isCircleMode)}
         title={
           isCircleMode
-            ? 'Click center, then move mouse and click to set radius'
-            : 'Draw Custom Circle'
+            ? t('mapTools.circle.activeTooltip')
+            : t('mapTools.circle.idleTooltip')
         }
       >
         <CircleIcon size={18} />
@@ -61,7 +63,11 @@ export function DrawCircleControl({
       <Modal
         open={open}
         onClose={handleCloseModal}
-        title={isExisting ? 'Edit Circle' : 'New Circle'}
+        title={
+          isExisting
+            ? t('mapTools.circle.editTitle')
+            : t('mapTools.circle.newTitle')
+        }
         footer={
           <DrawModalFooter
             isExisting={isExisting}
@@ -72,23 +78,28 @@ export function DrawCircleControl({
         }
       >
         <div className="mlt-form-group">
-          <label className="mlt-form-label">Name / Label</label>
+          <label className="mlt-form-label">
+            {t('mapTools.common.nameLabel')}
+          </label>
           <input
             type="text"
             className="mlt-input"
             value={circleData.name}
             onChange={(e) => handlePropertyChange({ name: e.target.value })}
-            placeholder="e.g. Coverage Zone"
+            placeholder={t('mapTools.circle.placeholder')}
           />
         </div>
 
         <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#2563eb' }}>
-          Radius: {circleData.radiusKm} km | Area: {circleData.areaSqKm} km²
+          {t('mapTools.circle.radiusArea', {
+            radius: circleData.radiusKm,
+            area: circleData.areaSqKm,
+          })}
         </div>
 
         <div className="mlt-form-group">
           <label className="mlt-form-label">
-            Radius ({circleData.radiusKm} km)
+            {t('mapTools.circle.radiusLabel', { radius: circleData.radiusKm })}
           </label>
           <input
             type="range"
@@ -116,7 +127,9 @@ export function DrawCircleControl({
           }}
         >
           <div className="mlt-form-group">
-            <label className="mlt-form-label">Fill Color</label>
+            <label className="mlt-form-label">
+              {t('mapTools.common.fillColor')}
+            </label>
             <input
               type="color"
               className="mlt-color-picker"
@@ -128,7 +141,9 @@ export function DrawCircleControl({
           </div>
 
           <div className="mlt-form-group">
-            <label className="mlt-form-label">Outline Color</label>
+            <label className="mlt-form-label">
+              {t('mapTools.common.outlineColor')}
+            </label>
             <input
               type="color"
               className="mlt-color-picker"
@@ -142,7 +157,9 @@ export function DrawCircleControl({
 
         <div className="mlt-form-group">
           <label className="mlt-form-label">
-            Fill Opacity ({circleData.fillOpacity}%)
+            {t('mapTools.common.fillOpacity', {
+              value: circleData.fillOpacity,
+            })}
           </label>
           <input
             type="range"
@@ -166,7 +183,7 @@ export function DrawCircleControl({
               areaSqKm: circleData.areaSqKm,
             },
           })}
-          copySuccessMessage="Copied Circle GeoJSON"
+          copySuccessMessage={t('mapTools.circle.copiedToast')}
           actions={mergedActions}
           context={{
             tool: 'circle',

@@ -1,4 +1,4 @@
-﻿/* Segmented Icon + Label Tabs */
+/* Segmented Icon + Label Tabs */
 .drawer-segmented-tabs {
   display: grid;
   background: var(--panel-surface);
@@ -994,4 +994,16 @@
   color: #f87171;
   font-weight: 500;
   text-align: center;
+}
+
+
+.drawer-viewport-pill {
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 9999px;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  white-space: nowrap;
 }

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useMapTool } from '../context/MapToolContext'
 import type { DrawControlProps } from '../draw/DrawCircleControl'
 import { DrawQuickActions } from '../draw/DrawQuickActions'
@@ -9,6 +10,7 @@ export function DrawRulerControl({
   config,
   extraActions: propExtraActions,
 }: DrawControlProps) {
+  const { t } = useTranslation()
   const { extraActions: contextExtraActions } = useMapTool()
   const mergedActions =
     propExtraActions || config?.extraActions || contextExtraActions
@@ -34,8 +36,8 @@ export function DrawRulerControl({
         onClick={() => setIsRulerMode(!isRulerMode)}
         title={
           isRulerMode
-            ? 'Click points to measure distance. Double click or checkmark to finish'
-            : 'Distance Ruler'
+            ? t('mapTools.ruler.activeTooltip')
+            : t('mapTools.ruler.idleTooltip')
         }
       >
         <RulerIcon size={18} />
@@ -46,7 +48,7 @@ export function DrawRulerControl({
           type="button"
           className="mlt-icon-btn"
           onClick={finishMeasurement}
-          title="Finish Measurement"
+          title={t('mapTools.ruler.finishTooltip')}
           style={{
             width: 32,
             height: 32,
@@ -62,23 +64,23 @@ export function DrawRulerControl({
       <Modal
         open={open}
         onClose={() => setOpen(false)}
-        title="Distance Measurement"
+        title={t('mapTools.ruler.title')}
         footer={
           <>
             <button
               type="button"
               className="mlt-btn mlt-btn-danger"
               onClick={clearRuler}
-              style={{ marginRight: 'auto' }}
+              style={{ marginInlineEnd: 'auto' }}
             >
-              <TrashIcon size={14} /> Clear
+              <TrashIcon size={14} /> {t('mapTools.common.clear')}
             </button>
             <button
               type="button"
               className="mlt-btn mlt-btn-primary"
               onClick={() => setOpen(false)}
             >
-              Close
+              {t('mapTools.common.close')}
             </button>
           </>
         }
@@ -91,16 +93,18 @@ export function DrawRulerControl({
             marginBottom: '4px',
           }}
         >
-          {totalKm} km
+          {totalKm} {t('mapTools.common.km')}
         </div>
         <div style={{ fontSize: '0.8rem', color: 'var(--mlt-text-muted)' }}>
-          Points measured: {coordinatesRef.current.length}
+          {t('mapTools.ruler.pointsMeasured', {
+            count: coordinatesRef.current.length,
+          })}
         </div>
 
         <DrawQuickActions
-          copyLabel="Copy Distance"
+          copyLabel={t('mapTools.ruler.copyDistance')}
           copyPayload={`${totalKm} km`}
-          copySuccessMessage="Distance copied to clipboard"
+          copySuccessMessage={t('mapTools.ruler.copiedDistance')}
           actions={mergedActions}
           context={{
             tool: 'ruler',
