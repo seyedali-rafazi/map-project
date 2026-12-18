@@ -1,5 +1,7 @@
 import {
+  useEffect,
   useMemo,
+  useRef,
   useState,
   type CSSProperties,
   type MouseEvent,
@@ -141,12 +143,15 @@ export function BasemapSwitcher({
 
   const effectiveLayers =
     layer && layer.length > 0 ? layer : layers && layers.length > 0 ? layers : []
-  const effectiveOverlays =
-    overlay && overlay.length > 0
-      ? overlay
-      : overlays && overlays.length > 0
-        ? overlays
-        : []
+  const effectiveOverlays = useMemo<MapOverlayDefinition[]>(
+    () =>
+      overlay && overlay.length > 0
+        ? overlay
+        : overlays && overlays.length > 0
+          ? overlays
+          : [],
+    [overlay, overlays]
+  )
 
   const defaultId =
     defaultLayerId || effectiveLayers.find((l) => l.default)?.id || null
@@ -219,6 +224,63 @@ export function BasemapSwitcher({
     activeBrightness,
     activeDayNight,
   })
+
+  // Keep dynamic catalog overlays in sync when overlays arrive asynchronously or change
+  const appliedDefaultOverlaysRef = useRef(initialOverlayIds.length > 0)
+
+  useEffect(() => {
+    if (effectiveOverlays.length === 0) return
+
+    setOverlayOpacities((prev) => {
+      let changed = false
+      const next = { ...prev }
+      for (const ov of effectiveOverlays) {
+        if (next[ov.id] === undefined) {
+          next[ov.id] = ov.opacity ?? 1
+          changed = true
+        }
+      }
+      return changed ? next : prev
+    })
+
+    const validIds = new Set(effectiveOverlays.map((ov) => ov.id))
+
+    if (controlledOverlayIds === undefined) {
+      if (!appliedDefaultOverlaysRef.current) {
+        const defaults = effectiveOverlays
+          .filter((ov) => ov.default)
+          .map((ov) => ov.id)
+        appliedDefaultOverlaysRef.current = true
+        if (defaults.length > 0) {
+          setInternalOverlayIds(defaults)
+          onOverlayChange?.(defaults)
+          for (const ov of effectiveOverlays) {
+            if (defaults.includes(ov.id)) {
+              applyOverlay(ov, ov.opacity ?? 1)
+            }
+          }
+          return
+        }
+      }
+
+      setInternalOverlayIds((prev) => {
+        const removed = prev.filter((id) => !validIds.has(id))
+        if (removed.length === 0) return prev
+        for (const id of removed) {
+          removeOverlay(id)
+        }
+        const pruned = prev.filter((id) => validIds.has(id))
+        onOverlayChange?.(pruned)
+        return pruned
+      })
+    }
+  }, [
+    effectiveOverlays,
+    controlledOverlayIds,
+    applyOverlay,
+    removeOverlay,
+    onOverlayChange,
+  ])
 
   const visibleOsmCount = useMemo(
     () =>

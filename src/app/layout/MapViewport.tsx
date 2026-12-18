@@ -56,10 +56,7 @@ import {
 } from '../../map/hooks/useMapUrlSync'
 import { useMapViewportBbox } from '../../map/hooks/useMapViewportBbox'
 import { useOsmLayersVisibility } from '../../map/hooks/useOsmLayersVisibility'
-import {
-  buildBasemapLayers,
-  buildBasemapOverlays,
-} from '../../map/overlays/basemapConfig'
+import { useMapCatalog } from '../../map/catalog'
 import { MapTools, type DrawEventPayload, type ExtraAction } from '../../map/tools'
 import { KeyboardShortcutsModal } from '../../map/tools/navigation/KeyboardShortcutsModal'
 import { getNextCoordinateFormat } from '../../map/utils/coordinateFormats'
@@ -85,7 +82,7 @@ export function MapViewport({
   onTogglePanel,
   onClosePanel,
 }: MapViewportProps = {}) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const dispatch = useAppDispatch()
   const mapContainerRef = useRef<HTMLDivElement | null>(null)
   const [activeTool, setActiveTool] = useState<string | null>(null)
@@ -96,6 +93,9 @@ export function MapViewport({
 
   // Settings (Redux)
   const theme = useAppSelector(selectMapTheme)
+  const [selectedBasemapId, setSelectedBasemapId] = useState<string>(
+    () => initialUrlState.theme ?? theme
+  )
   const brightness = useAppSelector(selectMapBrightness)
   const dayNightEnabled = useAppSelector(selectShowDayNightLine)
   const projection = useAppSelector(selectMapProjection)
@@ -105,6 +105,37 @@ export function MapViewport({
   const osmLayers = useAppSelector(selectOsmLayers)
   const layerSettings = useAppSelector(selectLayerDisplaySettings)
   const categoryLabels = useAppSelector(selectCategoryLabelsMap)
+
+  // Dynamic basemaps & overlays from GET /api/v1/map/catalog (or mock)
+  const {
+    catalog,
+    basemapLayers,
+    basemapOverlays,
+    defaultBasemapId,
+  } = useMapCatalog(projection)
+
+  const activeBasemap = useMemo(() => {
+    if (basemapLayers.length === 0) return null
+    return (
+      basemapLayers.find((l) => l.id === selectedBasemapId) ??
+      (defaultBasemapId
+        ? basemapLayers.find((l) => l.id === defaultBasemapId)
+        : null) ??
+      basemapLayers[0] ??
+      null
+    )
+  }, [basemapLayers, selectedBasemapId, defaultBasemapId])
+
+  const activeBasemapId = activeBasemap?.id ?? selectedBasemapId
+  const supportsOsmLayers = activeBasemap?.supportsOsmLayers ?? false
+
+  // Keep UI theme synced with the resolved active basemap
+  useEffect(() => {
+    if (!activeBasemap?.uiTheme) return
+    if (activeBasemap.uiTheme !== theme) {
+      dispatch(setMapTheme(activeBasemap.uiTheme))
+    }
+  }, [activeBasemap?.uiTheme, theme, dispatch])
 
   // Entities UI (Redux) + Server Entities (TanStack Query)
   const categoryEnabled = useAppSelector(selectCategoryEnabled)
@@ -148,7 +179,12 @@ export function MapViewport({
     containerRef: mapContainerRef,
     theme: initialUrlState.theme ?? theme,
     projection: initialUrlState.projection ?? projection,
-    serverUrl: MARTIN_SERVER_URL,
+    serverUrl: catalog?.tileServerUrl ?? MARTIN_SERVER_URL,
+    style: activeBasemap?.style,
+    styleKey: activeBasemap
+      ? `${activeBasemap.id}::${catalog?.tileServerUrl ?? ''}`
+      : undefined,
+    waitForDynamicStyle: true,
     initialCenter: initialUrlState.center ?? DEFAULT_HOME_CENTER,
     initialZoom: initialUrlState.zoom ?? DEFAULT_FLAT_ZOOM,
     initialPitch: initialUrlState.pitch ?? 0,
@@ -163,7 +199,10 @@ export function MapViewport({
     map: mapInstance,
     theme,
     projection,
-    onApplyUrlTheme: (urlTheme) => dispatch(setMapTheme(urlTheme)),
+    onApplyUrlTheme: (urlTheme) => {
+      setSelectedBasemapId(urlTheme)
+      dispatch(setMapTheme(urlTheme))
+    },
     onApplyUrlProjection: (urlProj) => dispatch(setMapProjection(urlProj)),
   })
 
@@ -219,7 +258,23 @@ export function MapViewport({
     homeCenter: DEFAULT_HOME_CENTER,
     homeZoom: effectiveHomeZoom,
     theme,
-    onThemeChange: (next) => dispatch(setMapTheme(next)),
+    onThemeChange: (next) => {
+      if (basemapLayers.length > 1) {
+        const currentIdx = basemapLayers.findIndex((l) => l.id === activeBasemapId)
+        const nextLayer = basemapLayers[(currentIdx + 1) % basemapLayers.length]
+        if (nextLayer) {
+          setSelectedBasemapId(nextLayer.id)
+          if (nextLayer.uiTheme) {
+            dispatch(setMapTheme(nextLayer.uiTheme))
+          } else if (isThemeId(nextLayer.id)) {
+            dispatch(setMapTheme(nextLayer.id))
+          }
+          return
+        }
+      }
+      setSelectedBasemapId(next)
+      dispatch(setMapTheme(next))
+    },
     onToggleProjection: () => dispatch(toggleMapProjection()),
     onToggleGraticule: handleShortcutToggleGraticule,
     onCycleCoordFormat: handleShortcutCycleCoordFormat,
@@ -319,18 +374,6 @@ export function MapViewport({
     theme,
   })
 
-  const basemapLayers = useMemo(
-    () => buildBasemapLayers(MARTIN_SERVER_URL, projection, t),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [projection, t, i18n.language]
-  )
-
-  const basemapOverlays = useMemo(
-    () => buildBasemapOverlays(MARTIN_SERVER_URL, t),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [t, i18n.language]
-  )
-
   const extraActions = useMemo<ExtraAction[]>(
     () => [
       {
@@ -414,9 +457,12 @@ export function MapViewport({
             basemapLayers={basemapLayers}
             basemapOverlays={basemapOverlays}
             basemapSwitcherProps={{
-              activeLayerId: theme,
+              activeLayerId: activeBasemapId,
               onLayerChange: (layer) => {
-                if (isThemeId(layer.id)) {
+                setSelectedBasemapId(layer.id)
+                if (layer.uiTheme) {
+                  dispatch(setMapTheme(layer.uiTheme))
+                } else if (isThemeId(layer.id)) {
                   dispatch(setMapTheme(layer.id))
                 }
               },
@@ -426,8 +472,8 @@ export function MapViewport({
               onDayNightChange: (enabled) =>
                 dispatch(setShowDayNightLine(enabled)),
             }}
-            showOsmLayers={true}
-            osmLayersState={osmLayers}
+            showOsmLayers={supportsOsmLayers}
+            osmLayersState={supportsOsmLayers ? osmLayers : undefined}
             onOsmLayersChange={(next) => dispatch(setOsmLayers(next))}
             color={toolsSurfaceColor}
             coordinateBackground={toolsSurfaceColor}

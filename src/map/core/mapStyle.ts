@@ -120,12 +120,20 @@ export interface CreateMapStyleOptions {
   themeKey?: ThemeId
   serverUrl?: string
   projection?: MapProjectionMode
+  worldTiles?: string[]
+  countriesTiles?: string[]
+  glyphsUrl?: string
+  spriteUrl?: string
 }
 
 export function createMapStyle({
   themeKey = 'osm',
   serverUrl = 'http://localhost:3000',
   projection = 'mercator',
+  worldTiles,
+  countriesTiles,
+  glyphsUrl,
+  spriteUrl,
 }: CreateMapStyleOptions = {}): StyleSpecification {
   const theme = THEMES[themeKey] || THEMES.osm
   const isGlobe = projection === 'globe'
@@ -133,20 +141,20 @@ export function createMapStyle({
   return {
     version: 8,
     name: `MapStack Offline - ${theme.name}`,
-    glyphs: `${serverUrl}/font/{fontstack}/{range}`,
-    sprite: `${serverUrl}/sprite/sprites`,
+    glyphs: glyphsUrl || `${serverUrl}/font/{fontstack}/{range}`,
+    sprite: spriteUrl || `${serverUrl}/sprite/sprites`,
     projection: { type: isGlobe ? 'globe' : 'mercator' },
     sky: isGlobe ? GLOBE_SKY_SPEC : FLAT_SKY_SPEC,
     sources: {
       world: {
         type: 'vector',
-        tiles: [`${serverUrl}/world/{z}/{x}/{y}`],
+        tiles: worldTiles && worldTiles.length > 0 ? worldTiles : [`${serverUrl}/world/{z}/{x}/{y}`],
         minzoom: 0,
         maxzoom: 6,
       },
       countries: {
         type: 'vector',
-        tiles: [`${serverUrl}/countries/{z}/{x}/{y}`],
+        tiles: countriesTiles && countriesTiles.length > 0 ? countriesTiles : [`${serverUrl}/countries/{z}/{x}/{y}`],
         minzoom: 0,
         maxzoom: 14,
       },

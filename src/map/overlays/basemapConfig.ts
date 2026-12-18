@@ -17,6 +17,8 @@ export interface BasemapLayerOption {
   thumbnail?: string
   icon?: ReactNode
   default?: boolean
+  uiTheme?: ThemeId
+  supportsOsmLayers?: boolean
   style: StyleSpecification | string
 }
 
