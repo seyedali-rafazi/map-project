@@ -9,34 +9,24 @@ import { cn } from '@/shared/lib/utils'
 
 export interface MapDisplayCardProps {
   coordinateFormat: CoordinateFormat
-  showScaleBar: boolean
   showGraticule: boolean
   viewportLoading: boolean
   onCoordinateFormatChange: (fmt: CoordinateFormat) => void
-  onToggleScaleBar: () => void
   onToggleGraticule: () => void
   onToggleViewportLoading: () => void
 }
 
 export function MapDisplayCard({
   coordinateFormat,
-  showScaleBar,
   showGraticule,
   viewportLoading,
   onCoordinateFormatChange,
-  onToggleScaleBar,
   onToggleGraticule,
   onToggleViewportLoading,
 }: MapDisplayCardProps) {
   const { t } = useTranslation()
 
   const toggleRows = [
-    {
-      id: 'scaleBar',
-      label: t('settings.mapDisplay.scaleBar'),
-      checked: showScaleBar,
-      onToggle: onToggleScaleBar,
-    },
     {
       id: 'graticule',
       label: t('settings.mapDisplay.graticule'),

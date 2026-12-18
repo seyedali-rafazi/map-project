@@ -6,7 +6,6 @@ import {
   selectLanguage,
   selectLayerDisplaySettings,
   selectShowGraticule,
-  selectShowScaleBar,
   selectViewportLoading,
 } from '../store/settingsSelectors'
 import {
@@ -15,7 +14,6 @@ import {
   setLayerIconSize,
   toggleGraticule,
   toggleLayerLabels,
-  toggleScaleBar,
   toggleViewportLoading,
 } from '../store/settingsSlice'
 import { LanguageCard } from './LanguageCard'
@@ -27,7 +25,6 @@ export function SettingsPanel() {
   const activeLang = useAppSelector(selectLanguage)
   const layerSettings = useAppSelector(selectLayerDisplaySettings)
   const coordinateFormat = useAppSelector(selectCoordinateFormat)
-  const showScaleBar = useAppSelector(selectShowScaleBar)
   const showGraticule = useAppSelector(selectShowGraticule)
   const viewportLoading = useAppSelector(selectViewportLoading)
 
@@ -41,11 +38,9 @@ export function SettingsPanel() {
 
         <MapDisplayCard
           coordinateFormat={coordinateFormat}
-          showScaleBar={showScaleBar}
           showGraticule={showGraticule}
           viewportLoading={viewportLoading}
           onCoordinateFormatChange={(fmt) => dispatch(setCoordinateFormat(fmt))}
-          onToggleScaleBar={() => dispatch(toggleScaleBar())}
           onToggleGraticule={() => dispatch(toggleGraticule())}
           onToggleViewportLoading={() => dispatch(toggleViewportLoading())}
         />

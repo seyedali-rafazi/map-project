@@ -30,7 +30,6 @@ import {
   selectOsmLayers,
   selectShowDayNightLine,
   selectShowGraticule,
-  selectShowScaleBar,
   selectViewportLoading,
   setMapBrightness,
   setMapProjection,
@@ -101,7 +100,6 @@ export function MapViewport({
   const dayNightEnabled = useAppSelector(selectShowDayNightLine)
   const projection = useAppSelector(selectMapProjection)
   const coordinateFormat = useAppSelector(selectCoordinateFormat)
-  const showScaleBar = useAppSelector(selectShowScaleBar)
   const showGraticule = useAppSelector(selectShowGraticule)
   const viewportLoading = useAppSelector(selectViewportLoading)
   const osmLayers = useAppSelector(selectOsmLayers)
@@ -406,7 +404,7 @@ export function MapViewport({
             enforceFlatView={!isGlobeMode}
             homeCenter={DEFAULT_HOME_CENTER}
             homeZoom={effectiveHomeZoom}
-            showScaleBar={showScaleBar}
+            showScaleBar={false}
             printOpenSignal={printOpenSignal}
             onOpenShortcuts={() => setShortcutsOpen(true)}
             showBasemapSwitcher={true}

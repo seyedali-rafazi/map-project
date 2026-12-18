@@ -15,9 +15,11 @@ import {
 } from '@/shared/components/ui'
 import { cn } from '@/shared/lib/utils'
 
+export type SidebarPageId = 'home'
 export type SidebarPanelId = 'layers' | 'filter' | 'settings' | null
 
 export interface SidebarRailProps {
+  activePage?: SidebarPageId
   activePanel: SidebarPanelId
   isGlobeMode: boolean
   activeCategoryCount: number
@@ -49,12 +51,6 @@ function RailButton({
 }: RailButtonProps) {
   return (
     <div className="relative flex w-full items-center justify-center">
-      {active && (
-        <span
-          aria-hidden="true"
-          className="absolute start-0 top-1/2 h-7 w-1 -translate-y-1/2 rounded-e bg-[var(--rail-accent)] shadow-[0_0_10px_rgba(56,161,243,0.45)]"
-        />
-      )}
       <Tooltip>
         <TooltipTrigger asChild>
           <button
@@ -63,11 +59,8 @@ function RailButton({
             aria-current={ariaCurrent}
             aria-pressed={ariaPressed}
             className={cn(
-              'flex min-h-16 w-[68px] flex-col items-center justify-center gap-1.5 rounded-[22px] border border-transparent px-1 py-2.5 text-[var(--rail-text)] transition-all duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
-              !active &&
-                'hover:border-white/10 hover:bg-white/[0.045] hover:text-slate-100',
-              active &&
-                'border-[var(--rail-accent-border)] bg-[var(--rail-accent-bg)] text-[var(--rail-accent)] shadow-[inset_0_0_18px_rgba(56,161,243,0.08)]'
+              'flex min-h-16 w-[68px] flex-col items-center justify-center gap-1.5 rounded-[22px] px-1 py-2.5 text-[var(--rail-text)] transition-colors duration-150 outline-none hover:bg-white/[0.045] focus-visible:ring-2 focus-visible:ring-ring/50',
+              active ? 'text-[var(--rail-accent)]' : 'hover:text-slate-100'
             )}
           >
             {children}
@@ -88,6 +81,7 @@ function RailButton({
 }
 
 export function SidebarRail({
+  activePage = 'home',
   activePanel,
   isGlobeMode,
   activeCategoryCount,
@@ -98,7 +92,6 @@ export function SidebarRail({
   onToggleLanguage,
 }: SidebarRailProps) {
   const { t } = useTranslation()
-  const isDrawerOpen = Boolean(activePanel)
 
   return (
     <nav
@@ -112,10 +105,10 @@ export function SidebarRail({
         </span>
 
         <RailButton
-          active={!isDrawerOpen}
+          active={activePage === 'home'}
           tooltip={t('sidebar.tooltips.home')}
           label={t('sidebar.items.home')}
-          ariaCurrent={!isDrawerOpen ? 'page' : undefined}
+          ariaCurrent={activePage === 'home' ? 'page' : undefined}
           onClick={() => onSelectPanel('home')}
         >
           <Home size={22} strokeWidth={1.85} />
