@@ -151,6 +151,8 @@ export function MapViewport({
     serverUrl: MARTIN_SERVER_URL,
     initialCenter: initialUrlState.center ?? DEFAULT_HOME_CENTER,
     initialZoom: initialUrlState.zoom ?? DEFAULT_FLAT_ZOOM,
+    initialPitch: initialUrlState.pitch ?? 0,
+    initialBearing: initialUrlState.bearing ?? 0,
   })
   useMapProjection(mapInstance, mapContainerRef, projection)
   useOsmLayersVisibility(mapInstance, osmLayers, theme)
@@ -401,7 +403,7 @@ export function MapViewport({
             onActiveToolChange={handleMapToolsChange}
             afterDrawMode="modal"
             extraActions={extraActions}
-            enforceFlatView={!isGlobeMode}
+            enforceFlatView={false}
             homeCenter={DEFAULT_HOME_CENTER}
             homeZoom={effectiveHomeZoom}
             showScaleBar={false}

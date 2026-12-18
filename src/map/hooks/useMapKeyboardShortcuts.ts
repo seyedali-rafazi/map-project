@@ -94,8 +94,12 @@ export function useMapKeyboardShortcuts({
         case 'KeyN':
           if (!map) return
           e.preventDefault()
-          map.resetNorth({ duration: 450 })
-          map.setPitch(0)
+          map.easeTo({
+            bearing: 0,
+            pitch: 0,
+            duration: 450,
+            essential: true,
+          })
           break
         case 'KeyF':
           e.preventDefault()

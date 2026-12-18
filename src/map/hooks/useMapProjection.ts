@@ -25,13 +25,8 @@ export function useMapProjection(
         // Style might still be initializing; style.load listener re-applies cleanly
       }
 
-      if (isGlobe) {
-        map.dragRotate?.enable()
-        map.touchPitch?.enable()
-      } else {
-        map.dragRotate?.disable()
-        map.touchPitch?.disable()
-      }
+      map.dragRotate?.enable()
+      map.touchPitch?.enable()
     }
 
     if (isMapStyleReady(map)) {
@@ -57,11 +52,9 @@ export function useMapProjection(
     } else {
       const currentZoom = map.getZoom()
       const restoreZoom = Math.max(4.5, prevFlatZoomRef.current ?? 4.5)
-      if (currentZoom < 3.2 || map.getPitch() !== 0 || map.getBearing() !== 0) {
+      if (currentZoom < 3.2) {
         map.easeTo({
-          zoom: currentZoom < 3.2 ? restoreZoom : currentZoom,
-          pitch: 0,
-          bearing: 0,
+          zoom: restoreZoom,
           duration: 750,
           essential: true,
         })

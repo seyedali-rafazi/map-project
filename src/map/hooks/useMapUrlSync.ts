@@ -5,6 +5,8 @@ import type { MapProjectionMode, ThemeId } from '../core/mapTypes'
 export interface InitialMapUrlState {
   center?: [number, number]
   zoom?: number
+  pitch?: number
+  bearing?: number
   theme?: ThemeId
   projection?: MapProjectionMode
 }
@@ -49,6 +51,22 @@ export function parseInitialMapUrlParams(): InitialMapUrlState {
     const z = Number(zStr)
     if (Number.isFinite(z) && z >= 0 && z <= 22) {
       result.zoom = z
+    }
+  }
+
+  const pitchStr = params.get('pitch')
+  if (pitchStr !== null) {
+    const pitch = Number(pitchStr)
+    if (Number.isFinite(pitch) && pitch >= 0 && pitch <= 85) {
+      result.pitch = pitch
+    }
+  }
+
+  const bearingStr = params.get('bearing')
+  if (bearingStr !== null) {
+    const bearing = Number(bearingStr)
+    if (Number.isFinite(bearing) && bearing >= -180 && bearing <= 180) {
+      result.bearing = bearing
     }
   }
 
@@ -127,6 +145,21 @@ export function useMapUrlSync({
         url.searchParams.set('lat', center.lat.toFixed(4))
         url.searchParams.set('lng', center.lng.toFixed(4))
         url.searchParams.set('z', zoom.toFixed(2))
+
+        const pitch = map.getPitch()
+        if (Number.isFinite(pitch) && pitch >= 0.5) {
+          url.searchParams.set('pitch', pitch.toFixed(1))
+        } else {
+          url.searchParams.delete('pitch')
+        }
+
+        const bearing = map.getBearing()
+        if (Number.isFinite(bearing) && Math.abs(bearing) >= 0.5) {
+          url.searchParams.set('bearing', bearing.toFixed(1))
+        } else {
+          url.searchParams.delete('bearing')
+        }
+
         url.searchParams.set('theme', themeRef.current)
         url.searchParams.set('proj', projectionRef.current)
 

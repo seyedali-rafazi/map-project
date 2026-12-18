@@ -14,6 +14,8 @@ export interface UseMapInstanceLifecycleOptions {
   serverUrl: string
   initialCenter?: [number, number]
   initialZoom?: number
+  initialPitch?: number
+  initialBearing?: number
 }
 
 export function useMapInstanceLifecycle({
@@ -23,6 +25,8 @@ export function useMapInstanceLifecycle({
   serverUrl,
   initialCenter = [51.389, 35.689],
   initialZoom = 4.5,
+  initialPitch = 0,
+  initialBearing = 0,
 }: UseMapInstanceLifecycleOptions): maplibregl.Map | null {
   const mapRef = useRef<maplibregl.Map | null>(null)
   const isFirstThemeRef = useRef(true)
@@ -45,6 +49,14 @@ export function useMapInstanceLifecycle({
       style: initialStyle,
       center: initialCenter,
       zoom: initialZoom,
+      pitch: initialPitch,
+      bearing: initialBearing,
+      maxPitch: 75,
+      dragRotate: true,
+      pitchWithRotate: true,
+      touchPitch: true,
+      touchZoomRotate: true,
+      keyboard: true,
       attributionControl: false,
       canvasContextAttributes: {
         preserveDrawingBuffer: true,

@@ -1,4 +1,11 @@
-import { useState, type CSSProperties, type ReactNode } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import { Separator } from '@/shared/components/ui'
 import { toast } from '@/shared/components/ui/Toast'
@@ -14,7 +21,6 @@ import type {
 } from '../types/mapTools.types'
 import {
   BoxZoomIcon,
-  CompassIcon,
   GpsIcon,
   HomeIcon,
   MinusIcon,
@@ -62,6 +68,34 @@ export function MapNavigator({
 
   const [isLocating, setIsLocating] = useState(false)
   const [isBoxZoom, setIsBoxZoom] = useState(false)
+  const [cameraAngles, setCameraAngles] = useState({ bearing: 0, pitch: 0 })
+  const suppressNextClickRef = useRef(false)
+
+  useEffect(() => {
+    if (!map) return
+
+    const syncAngles = () => {
+      const nextBearing = map.getBearing()
+      const nextPitch = map.getPitch()
+      setCameraAngles((prev) =>
+        Math.abs(prev.bearing - nextBearing) < 0.05 &&
+        Math.abs(prev.pitch - nextPitch) < 0.05
+          ? prev
+          : { bearing: nextBearing, pitch: nextPitch }
+      )
+    }
+
+    syncAngles()
+    map.on('rotate', syncAngles)
+    map.on('pitch', syncAngles)
+    map.on('moveend', syncAngles)
+
+    return () => {
+      map.off('rotate', syncAngles)
+      map.off('pitch', syncAngles)
+      map.off('moveend', syncAngles)
+    }
+  }, [map])
 
   const handleFlyHome = () => {
     if (!map) return
@@ -77,8 +111,63 @@ export function MapNavigator({
 
   const handleResetBearing = () => {
     if (!map) return
-    map.resetNorth({ duration: 500 })
-    map.setPitch(0)
+    if (suppressNextClickRef.current) {
+      suppressNextClickRef.current = false
+      return
+    }
+    map.stop()
+    map.resetNorthPitch({
+      duration: 500,
+      essential: true,
+    })
+  }
+
+  const handleCompassPointerDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    if (!map || e.button !== 0) return
+    e.stopPropagation()
+
+    const startX = e.clientX
+    const startY = e.clientY
+    const startBearing = map.getBearing()
+    const startPitch = map.getPitch()
+    const maxPitch = map.getMaxPitch()
+    let dragged = false
+
+    const handlePointerMove = (moveEvent: PointerEvent) => {
+      const dx = moveEvent.clientX - startX
+      const dy = moveEvent.clientY - startY
+
+      if (!dragged && Math.hypot(dx, dy) > 5) {
+        dragged = true
+      }
+
+      if (!dragged) return
+
+      const nextBearing = startBearing + dx * 0.6
+      const nextPitch = Math.max(0, Math.min(maxPitch, startPitch - dy * 0.45))
+
+      map.jumpTo({
+        bearing: nextBearing,
+        pitch: nextPitch,
+      })
+    }
+
+    const handlePointerUp = () => {
+      window.removeEventListener('pointermove', handlePointerMove)
+      window.removeEventListener('pointerup', handlePointerUp)
+      window.removeEventListener('pointercancel', handlePointerUp)
+
+      if (dragged) {
+        suppressNextClickRef.current = true
+        window.setTimeout(() => {
+          suppressNextClickRef.current = false
+        }, 0)
+      }
+    }
+
+    window.addEventListener('pointermove', handlePointerMove)
+    window.addEventListener('pointerup', handlePointerUp)
+    window.addEventListener('pointercancel', handlePointerUp)
   }
 
   const handleLocateUser = () => {
@@ -157,9 +246,51 @@ export function MapNavigator({
         light={!isDark}
         tooltipSide="right"
         onClick={handleResetBearing}
+        onPointerDown={handleCompassPointerDown}
+        className="cursor-grab touch-none select-none active:cursor-grabbing"
         tooltip={t('mapTools.navigator.resetNorth')}
       >
-        <CompassIcon size={16} />
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          className="will-change-transform"
+          style={{
+            transform: `perspective(42px) rotateX(${Math.min(cameraAngles.pitch * 0.55, 40)}deg)`,
+          }}
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="9.5"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeOpacity="0.8"
+          />
+          <path
+            d="M12 2.8V4.4M12 19.6V21.2M2.8 12H4.4M19.6 12H21.2"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeOpacity="0.45"
+          />
+          <g
+            style={{
+              transform: `rotate(${-cameraAngles.bearing}deg)`,
+              transformOrigin: '12px 12px',
+            }}
+          >
+            <polygon points="12,4.6 14.6,12 12,11.1 9.4,12" fill="#ef4444" />
+            <polygon
+              points="12,19.4 14.6,12 12,12.9 9.4,12"
+              fill="currentColor"
+              fillOpacity="0.65"
+            />
+            <circle cx="12" cy="12" r="1.25" fill="currentColor" />
+          </g>
+        </svg>
       </ToolIconButton>
 
       {divider}
