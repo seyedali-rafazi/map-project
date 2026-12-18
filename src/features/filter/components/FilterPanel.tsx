@@ -1,8 +1,22 @@
 import { useMemo, type FormEvent } from 'react'
 import { RotateCcw, Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useAppDispatch, useAppSelector } from '../../../app/store/hooks'
-import { useAllMapEntities } from '../../entities'
+import { useAppDispatch, useAppSelector } from '@/app/store/hooks'
+import { useAllMapEntities } from '@/features/entities'
+import {
+  Button,
+  Input,
+  Label,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Separator,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/shared/components/ui'
 import {
   FILTER_FORM_FIELDS,
   TARGET_TYPE_OPTIONS,
@@ -69,40 +83,49 @@ export function FilterPanel() {
   }
 
   return (
-    <form className="drawer-body flt-form" onSubmit={handleSubmit}>
-      <div className="flt-fields-scroll">
-        {/* Type Selector */}
-        <div className="flt-field">
-          <label className="flt-label" htmlFor="flt-type-select">
+    <form
+      className="flex min-h-0 flex-1 flex-col gap-3 px-3.5 pt-1 pb-3.5"
+      onSubmit={handleSubmit}
+    >
+      <div className="thin-scrollbar flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pe-1">
+        {/* Type Selector (Radix Select) */}
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="flt-type-select" className="text-[0.72rem]">
             {t('filter.type')}
-          </label>
-          <select
-            id="flt-type-select"
-            className="flt-control"
+          </Label>
+          <Select
             value={target}
-            onChange={(e) =>
-              dispatch(setFilterTarget(e.target.value as QueryTarget))
+            onValueChange={(value) =>
+              dispatch(setFilterTarget(value as QueryTarget))
             }
           >
-            {TARGET_TYPE_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {t(`filter.targets.${opt.value}`, { defaultValue: opt.label })}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger id="flt-type-select">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {TARGET_TYPE_OPTIONS.map((opt) => (
+                <SelectItem key={opt.value} value={opt.value}>
+                  {t(`filter.targets.${opt.value}`, { defaultValue: opt.label })}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
 
         {/* Keyword Search */}
-        <div className="flt-field">
-          <label className="flt-label" htmlFor="flt-keyword-input">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="flt-keyword-input" className="text-[0.72rem]">
             {t('filter.keyword')}
-          </label>
-          <div className="flt-search-wrap">
-            <Search size={14} className="flt-search-icon" />
-            <input
+          </Label>
+          <div className="relative flex items-center">
+            <Search
+              size={14}
+              className="pointer-events-none absolute start-2.5 text-gray-500"
+            />
+            <Input
               id="flt-keyword-input"
               type="text"
-              className="flt-control flt-control-search"
+              className="latin-digits ps-[30px]"
               placeholder={t('filter.keywordPlaceholder')}
               value={keyword}
               onChange={(e) => dispatch(setFilterKeyword(e.target.value))}
@@ -125,7 +148,7 @@ export function FilterPanel() {
           }
         />
 
-        <div className="flt-divider" />
+        <Separator className="my-0.5 bg-white/8" />
 
         {/* Direct Map Area Draw */}
         <FilterAreaSection
@@ -139,37 +162,47 @@ export function FilterPanel() {
       </div>
 
       {/* Footer */}
-      <div className="flt-footer">
+      <div className="flex shrink-0 flex-col gap-2 border-t border-white/8 pt-2.5">
         {queryError && (
-          <div className="flt-error-line" role="alert">
+          <div
+            className="text-center text-[0.74rem] font-medium text-red-400"
+            role="alert"
+          >
             {t('filter.queryError')}
           </div>
         )}
 
         {isFilterActive && activeResult && (
-          <div className="flt-result-line">
+          <div className="text-center text-[0.74rem] font-semibold text-emerald-400">
             <span>
               {t('filter.matched', { count: activeResult.totalMatched })}
             </span>
           </div>
         )}
 
-        <div className="flt-actions">
-          <button
+        <div className="flex items-center gap-2">
+          <Button
             type="submit"
-            className="flt-apply-btn"
+            className="flex-1"
             disabled={isExecuting}
           >
             {isExecuting ? t('filter.filtering') : t('filter.applyFilter')}
-          </button>
-          <button
-            type="button"
-            className="flt-reset-btn"
-            onClick={resetAll}
-            title={t('filter.resetFilter')}
-          >
-            <RotateCcw size={14} />
-          </button>
+          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="secondary"
+                size="icon-sm"
+                className="size-8.5 shrink-0"
+                onClick={resetAll}
+                aria-label={t('filter.resetFilter')}
+              >
+                <RotateCcw size={14} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{t('filter.resetFilter')}</TooltipContent>
+          </Tooltip>
         </div>
       </div>
     </form>

@@ -1,6 +1,8 @@
 import type { DragEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from '../../../shared/components/ui/Toast'
+import { Button, Input } from '@/shared/components/ui'
+import { toast } from '@/shared/components/ui/Toast'
+import { cn } from '@/shared/lib/utils'
 import type { DrawnLayerItem } from '../types/mapTools.types'
 import {
   CheckIcon,
@@ -114,72 +116,39 @@ export function DrawLayerRow({
 
   return (
     <div
-      className={`mlt-draw-layer-item ${isHidden ? 'hidden' : ''}`}
       draggable
       onDragStart={(e) => onDragStart(e, actualIdx)}
       onDragOver={(e) => onDragOver(e, actualIdx)}
       onDrop={(e) => onDrop(e, actualIdx)}
       onDragEnd={onDragEnd}
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 8,
-        height: 48,
-        minHeight: 48,
-        flexShrink: 0,
-        boxSizing: 'border-box',
-        padding: '0 8px',
-        borderRadius: '8px',
-        backgroundColor: isDragTarget ? 'rgba(0, 122, 255, 0.12)' : undefined,
-        border: isDragTarget
-          ? '1px dashed var(--mlt-primary, #007aff)'
-          : undefined,
-        opacity: isDragging ? 0.4 : undefined,
-        cursor: 'grab',
-      }}
+      className={cn(
+        'flex h-12 min-h-12 shrink-0 cursor-grab items-center gap-2 rounded-lg border border-white/10 bg-white/[0.05] px-2 transition-all hover:bg-white/[0.09]',
+        isHidden && 'bg-white/[0.02] opacity-45',
+        isDragging && 'opacity-40',
+        isDragTarget && 'border-dashed border-sky-400 bg-sky-500/12'
+      )}
     >
       <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          color: 'var(--mlt-text-secondary)',
-          flexShrink: 0,
-        }}
+        className="flex shrink-0 items-center text-muted-foreground"
         title={t('mapTools.drawManager.dragReorder')}
       >
-        <GripIcon size={14} style={{ opacity: 0.45 }} />
+        <GripIcon size={14} className="opacity-45" />
       </div>
 
       <div
+        className="flex size-[26px] shrink-0 items-center justify-center rounded-md"
         style={{
-          width: 26,
-          height: 26,
-          borderRadius: '6px',
           backgroundColor: `${color}18`,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flexShrink: 0,
           border: `1.5px solid ${color}`,
         }}
       >
         <ToolIcon size={13} color={color} />
       </div>
 
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          gap: 2,
-          flex: 1,
-          minWidth: 0,
-          overflow: 'hidden',
-        }}
-      >
+      <div className="flex min-w-0 flex-1 flex-col justify-center gap-0.5 overflow-hidden">
         {isEditing ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-            <input
+          <div className="flex items-center gap-1">
+            <Input
               type="text"
               value={editingName}
               onChange={(e) => onEditingNameChange(e.target.value)}
@@ -188,36 +157,25 @@ export function DrawLayerRow({
                 if (e.key === 'Escape') onCancelRename()
               }}
               autoFocus
-              className="mlt-input"
-              style={{ fontSize: '0.78rem', padding: '2px 6px' }}
+              className="h-6 px-1.5 text-[0.78rem]"
             />
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon-xs"
+              className="size-6 text-sky-400"
               onClick={() => onSaveRename(layer.id)}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                cursor: 'pointer',
-                padding: 2,
-                color: 'var(--mlt-primary, #007aff)',
-              }}
             >
               <CheckIcon size={12} />
-            </button>
+            </Button>
           </div>
         ) : (
           <span
             onDoubleClick={() => onStartRename(layer)}
-            style={{
-              display: 'block',
-              fontSize: '0.8rem',
-              fontWeight: 600,
-              lineHeight: 1.25,
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              color: isHidden ? 'var(--mlt-text-secondary)' : 'var(--mlt-text)',
-            }}
+            className={cn(
+              'block truncate text-[0.8rem] leading-tight font-semibold',
+              isHidden ? 'text-muted-foreground' : 'text-foreground'
+            )}
             title={t('mapTools.drawManager.renameHint', { name: layer.name })}
           >
             {layer.name}
@@ -225,36 +183,30 @@ export function DrawLayerRow({
         )}
 
         <span
-          style={{
-            display: 'block',
-            fontSize: '0.7rem',
-            lineHeight: 1.25,
-            color: 'var(--mlt-text-secondary)',
-            whiteSpace: 'nowrap',
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-          }}
+          className="block truncate text-[0.7rem] leading-tight text-muted-foreground"
           title={subtitleText}
         >
           {subtitleText}
         </span>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 2, flexShrink: 0 }}>
-        <button
+      <div className="flex shrink-0 items-center gap-0.5">
+        <Button
           type="button"
-          className="mlt-icon-btn"
-          style={{ width: 24, height: 24 }}
+          variant="ghost"
+          size="icon-xs"
+          className="size-6 p-0 text-slate-300 hover:bg-white/12 hover:text-white"
           onClick={() => onZoom(layer.id)}
           title={t('mapTools.drawManager.zoomToLayer')}
         >
           <GpsIcon size={13} />
-        </button>
+        </Button>
 
-        <button
+        <Button
           type="button"
-          className="mlt-icon-btn"
-          style={{ width: 24, height: 24 }}
+          variant="ghost"
+          size="icon-xs"
+          className="size-6 p-0 hover:bg-white/12"
           onClick={() => onToggleVisibility(layer.id)}
           title={
             isHidden
@@ -263,16 +215,17 @@ export function DrawLayerRow({
           }
         >
           {isHidden ? (
-            <EyeOffIcon size={14} color="var(--mlt-text-secondary)" />
+            <EyeOffIcon size={14} className="text-muted-foreground" />
           ) : (
-            <EyeIcon size={14} color="var(--mlt-primary, #007aff)" />
+            <EyeIcon size={14} className="text-sky-400" />
           )}
-        </button>
+        </Button>
 
-        <button
+        <Button
           type="button"
-          className="mlt-icon-btn"
-          style={{ width: 24, height: 24 }}
+          variant="ghost"
+          size="icon-xs"
+          className="size-6 p-0 text-red-400 hover:bg-red-500/15 hover:text-red-300"
           onClick={() => {
             onDelete(layer.id)
             toast.info(
@@ -281,8 +234,8 @@ export function DrawLayerRow({
           }}
           title={t('mapTools.drawManager.deleteLayer')}
         >
-          <TrashIcon size={13} color="var(--mlt-danger, #ff3b30)" />
-        </button>
+          <TrashIcon size={13} />
+        </Button>
       </div>
     </div>
   )

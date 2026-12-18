@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next'
+import { Input, Label, Slider } from '@/shared/components/ui'
 import { buildRectRing } from '../../core/mapUtils'
 import { useMapTool } from '../context/MapToolContext'
 import { RectangleIcon } from '../ui/Icons'
 import { Modal } from '../ui/Modal'
+import { ToolIconButton } from '../ui/ToolIconButton'
 import type { DrawControlProps } from './DrawCircleControl'
 import { DrawModalFooter } from './DrawModalFooter'
 import { DrawQuickActions } from './DrawQuickActions'
@@ -42,18 +44,17 @@ export function DrawRectangleControl({
 
   return (
     <>
-      <button
-        type="button"
-        className={`mlt-icon-btn ${isRectMode ? 'mlt-icon-btn-active' : ''}`}
+      <ToolIconButton
+        active={isRectMode}
         onClick={() => setIsRectMode(!isRectMode)}
-        title={
+        tooltip={
           isRectMode
             ? t('mapTools.rectangle.activeTooltip')
             : t('mapTools.rectangle.idleTooltip')
         }
       >
         <RectangleIcon size={18} />
-      </button>
+      </ToolIconButton>
 
       <Modal
         open={open}
@@ -72,13 +73,10 @@ export function DrawRectangleControl({
           />
         }
       >
-        <div className="mlt-form-group">
-          <label className="mlt-form-label">
-            {t('mapTools.common.nameLabel')}
-          </label>
-          <input
+        <div className="flex flex-col gap-1.5">
+          <Label>{t('mapTools.common.nameLabel')}</Label>
+          <Input
             type="text"
-            className="mlt-input"
             value={rectData.name}
             onChange={(e) => handlePropertyChange({ name: e.target.value })}
             placeholder={t('mapTools.rectangle.placeholder')}
@@ -86,26 +84,17 @@ export function DrawRectangleControl({
         </div>
 
         {rectData.areaSqKm !== undefined && (
-          <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#2563eb' }}>
+          <div className="text-[0.85rem] font-semibold text-sky-400">
             {t('mapTools.rectangle.area', { area: rectData.areaSqKm })}
           </div>
         )}
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '12px',
-            alignItems: 'center',
-          }}
-        >
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.common.fillColor')}
-            </label>
+        <div className="grid grid-cols-2 items-center gap-3">
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.common.fillColor')}</Label>
             <input
               type="color"
-              className="mlt-color-picker"
+              className="h-9 w-full cursor-pointer rounded-lg border border-white/15 bg-white/10 p-0.5"
               value={rectData.fillColor}
               onChange={(e) =>
                 handlePropertyChange({ fillColor: e.target.value })
@@ -113,13 +102,11 @@ export function DrawRectangleControl({
             />
           </div>
 
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.common.outlineColor')}
-            </label>
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.common.outlineColor')}</Label>
             <input
               type="color"
-              className="mlt-color-picker"
+              className="h-9 w-full cursor-pointer rounded-lg border border-white/15 bg-white/10 p-0.5"
               value={rectData.outlineColor}
               onChange={(e) =>
                 handlePropertyChange({ outlineColor: e.target.value })
@@ -128,19 +115,18 @@ export function DrawRectangleControl({
           </div>
         </div>
 
-        <div className="mlt-form-group">
-          <label className="mlt-form-label">
+        <div className="flex flex-col gap-2">
+          <Label>
             {t('mapTools.common.fillOpacity', { value: rectData.fillOpacity })}
-          </label>
-          <input
-            type="range"
-            className="mlt-slider"
+          </Label>
+          <Slider
             min={5}
             max={100}
-            value={rectData.fillOpacity}
-            onChange={(e) =>
-              handlePropertyChange({ fillOpacity: Number(e.target.value) })
-            }
+            step={1}
+            value={[rectData.fillOpacity]}
+            onValueChange={([val]) => {
+              if (val !== undefined) handlePropertyChange({ fillOpacity: val })
+            }}
           />
         </div>
 

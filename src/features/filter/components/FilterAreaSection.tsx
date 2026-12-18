@@ -1,5 +1,13 @@
 import { Circle, Pentagon, Square, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import {
+  Button,
+  Label,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/shared/components/ui'
+import { cn } from '@/shared/lib/utils'
 import type {
   DrawnShapeItem,
   SpatialOperator,
@@ -25,77 +33,112 @@ export function FilterAreaSection({
 }: FilterAreaSectionProps) {
   const { t } = useTranslation()
 
-  return (
-    <div className="flt-field">
-      <label className="flt-label">{t('filter.area')}</label>
+  const drawButtons: Array<{
+    mode: SpatialShapeType
+    icon: React.ReactNode
+    label: string
+    hint: string
+  }> = [
+    {
+      mode: 'circle',
+      icon: <Circle size={13} />,
+      label: t('filter.circle'),
+      hint: t('filter.circleHint'),
+    },
+    {
+      mode: 'rectangle',
+      icon: <Square size={13} />,
+      label: t('filter.rect'),
+      hint: t('filter.rectHint'),
+    },
+    {
+      mode: 'polygon',
+      icon: <Pentagon size={13} />,
+      label: t('filter.polygon'),
+      hint: t('filter.polygonHint'),
+    },
+  ]
 
-      <div className="flt-area-tools">
-        <button
-          type="button"
-          className={`flt-area-btn ${filterDrawMode === 'circle' ? 'is-active' : ''}`}
-          onClick={() => onToggleDrawMode('circle')}
-          title={t('filter.circleHint')}
-        >
-          <Circle size={13} />
-          <span>{t('filter.circle')}</span>
-        </button>
-        <button
-          type="button"
-          className={`flt-area-btn ${filterDrawMode === 'rectangle' ? 'is-active' : ''}`}
-          onClick={() => onToggleDrawMode('rectangle')}
-          title={t('filter.rectHint')}
-        >
-          <Square size={13} />
-          <span>{t('filter.rect')}</span>
-        </button>
-        <button
-          type="button"
-          className={`flt-area-btn ${filterDrawMode === 'polygon' ? 'is-active' : ''}`}
-          onClick={() => onToggleDrawMode('polygon')}
-          title={t('filter.polygonHint')}
-        >
-          <Pentagon size={13} />
-          <span>{t('filter.polygon')}</span>
-        </button>
+  return (
+    <div className="flex flex-col gap-1.5">
+      <Label className="text-[0.72rem]">{t('filter.area')}</Label>
+
+      <div className="grid grid-cols-3 gap-1.5">
+        {drawButtons.map((btn) => {
+          const active = filterDrawMode === btn.mode
+          return (
+            <Tooltip key={btn.mode}>
+              <TooltipTrigger asChild>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className={cn(
+                    'h-8 gap-1 border-white/10 bg-surface px-1.5 text-[0.74rem] font-medium text-slate-300 hover:bg-[#26292d] hover:text-white',
+                    active &&
+                      'border-primary bg-primary/22 text-blue-400 hover:bg-primary/30 hover:text-blue-300'
+                  )}
+                  onClick={() => onToggleDrawMode(btn.mode)}
+                >
+                  {btn.icon}
+                  <span>{btn.label}</span>
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>{btn.hint}</TooltipContent>
+            </Tooltip>
+          )
+        })}
       </div>
 
       {filterShape && (
         <>
-          <div className="flt-shape-chip">
-            <span className="flt-shape-chip-name">{filterShape.name}</span>
-            <button
+          <div className="mt-0.5 flex h-8 items-center justify-between rounded-[7px] border border-white/10 bg-[#23262a] px-2.5">
+            <span className="truncate text-[0.78rem] font-medium text-foreground">
+              {filterShape.name}
+            </span>
+            <Button
               type="button"
-              className="flt-shape-clear"
+              variant="ghost"
+              size="icon-xs"
+              className="size-5 rounded-[5px] text-muted-foreground hover:bg-red-500/20 hover:text-red-400"
               onClick={onClearShape}
               title={t('filter.removeArea')}
             >
               <X size={13} />
-            </button>
+            </Button>
           </div>
 
           <div
-            className="flt-mode-switch"
+            className="mt-0.5 grid grid-cols-2 gap-1.5"
             role="group"
             aria-label={t('filter.areaMode')}
           >
-            <button
+            <Button
               type="button"
-              className={`flt-mode-btn is-within ${
-                shapeOperator === 'within' ? 'is-active' : ''
-              }`}
+              variant="outline"
+              size="sm"
+              className={cn(
+                'h-[30px] border-white/10 bg-surface text-[0.75rem] font-semibold text-muted-foreground hover:text-foreground',
+                shapeOperator === 'within' &&
+                  'border-emerald-500/55 bg-emerald-500/16 text-emerald-400 hover:bg-emerald-500/22 hover:text-emerald-300'
+              )}
               onClick={() => onOperatorChange('within')}
             >
               {t('filter.inside')}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              className={`flt-mode-btn is-outside ${
-                shapeOperator === 'outside' ? 'is-active' : ''
-              }`}
+              variant="outline"
+              size="sm"
+              className={cn(
+                'h-[30px] border-white/10 bg-surface text-[0.75rem] font-semibold text-muted-foreground hover:text-foreground',
+                shapeOperator === 'outside' &&
+                  'border-red-500/55 bg-red-500/16 text-red-400 hover:bg-red-500/22 hover:text-red-300'
+              )}
               onClick={() => onOperatorChange('outside')}
             >
               {t('filter.exclude')}
-            </button>
+            </Button>
           </div>
         </>
       )}

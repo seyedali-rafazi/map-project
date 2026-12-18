@@ -1,10 +1,21 @@
 import { useTranslation } from 'react-i18next'
-import type { EntityDatasets } from '../../../shared/types/entities'
+import {
+  Input,
+  Label,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/shared/components/ui'
+import type { EntityDatasets } from '@/shared/types/entities'
 import {
   getFieldUniqueValues,
   type FilterFormField,
 } from '../constants/fieldSchemas'
 import type { QueryTarget, RangeValue } from '../store/filter.types'
+
+const ALL_SENTINEL = '__all__'
 
 export interface FilterFieldListProps {
   target: QueryTarget
@@ -36,24 +47,34 @@ export function FilterFieldList({
 
         if (field.kind === 'select') {
           const options = getFieldUniqueValues(target, field.key, datasets)
+          const currentVal = selectValues[field.key] || ALL_SENTINEL
           return (
-            <div key={field.key} className="flt-field">
-              <label className="flt-label" htmlFor={`flt-${field.key}`}>
+            <div key={field.key} className="flex flex-col gap-1.5">
+              <Label htmlFor={`flt-${field.key}`} className="text-[0.72rem]">
                 {fieldLabel}
-              </label>
-              <select
-                id={`flt-${field.key}`}
-                className="flt-control latin-digits"
-                value={selectValues[field.key] ?? ''}
-                onChange={(e) => onSelectChange(field.key, e.target.value)}
+              </Label>
+              <Select
+                value={currentVal}
+                onValueChange={(value) =>
+                  onSelectChange(field.key, value === ALL_SENTINEL ? '' : value)
+                }
               >
-                <option value="">{t('filter.all')}</option>
-                {options.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
+                <SelectTrigger id={`flt-${field.key}`} className="latin-digits">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={ALL_SENTINEL}>{t('filter.all')}</SelectItem>
+                  {options.map((opt) => (
+                    <SelectItem
+                      key={opt}
+                      value={opt}
+                      className="latin-digits"
+                    >
+                      {opt}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           )
         }
@@ -64,24 +85,22 @@ export function FilterFieldList({
             ? t(`filter.units.${field.unit}`, { defaultValue: field.unit })
             : ''
           return (
-            <div key={field.key} className="flt-field">
-              <label className="flt-label">
+            <div key={field.key} className="flex flex-col gap-1.5">
+              <Label className="text-[0.72rem]">
                 {fieldLabel}
                 {translatedUnit ? ` (${translatedUnit})` : ''}
-              </label>
-              <div className="flt-range-row">
-                <input
+              </Label>
+              <div className="grid grid-cols-2 gap-2">
+                <Input
                   type="number"
-                  className="flt-control"
                   placeholder={t('filter.min')}
                   value={current.min}
                   onChange={(e) =>
                     onRangeChange(field.key, 'min', e.target.value)
                   }
                 />
-                <input
+                <Input
                   type="number"
-                  className="flt-control"
                   placeholder={t('filter.max')}
                   value={current.max}
                   onChange={(e) =>

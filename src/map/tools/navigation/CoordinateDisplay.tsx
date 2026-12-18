@@ -8,14 +8,16 @@ import {
 } from 'react'
 import type { MapMouseEvent } from 'maplibre-gl'
 import { useTranslation } from 'react-i18next'
-import { useAppDispatch, useAppSelector } from '../../../app/store/hooks'
+import { useAppDispatch, useAppSelector } from '@/app/store/hooks'
 import {
   cycleCoordinateFormat,
   selectCoordinateFormat,
-} from '../../../features/settings'
-import { toast } from '../../../shared/components/ui/Toast'
-import { isDarkColor } from '../../../shared/utils/color'
-import { copyToClipboard } from '../../../shared/utils/export'
+} from '@/features/settings'
+import { Separator } from '@/shared/components/ui'
+import { toast } from '@/shared/components/ui/Toast'
+import { cn } from '@/shared/lib/utils'
+import { isDarkColor } from '@/shared/utils/color'
+import { copyToClipboard } from '@/shared/utils/export'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import {
   formatCoordinateForDisplay,
@@ -196,11 +198,44 @@ export function CoordinateDisplay({
   const isTwoPart = format === 'DD' || format === 'DMS'
   const isDark = isDarkColor(backgroundColor ?? '#313334')
 
+  const copyBtn = showCopyButton && (
+    <button
+      type="button"
+      onClick={handleTogglePick}
+      title={
+        isPicking
+          ? t('mapTools.coordinates.pickActive')
+          : copied
+            ? t('mapTools.coordinates.copiedTitle')
+            : t('mapTools.coordinates.pickTitle')
+      }
+      aria-label={t('mapTools.coordinates.pickAria')}
+      className={cn(
+        'inline-flex size-5 shrink-0 items-center justify-center rounded border-0 bg-transparent p-0.5 transition-all outline-none hover:scale-115 active:scale-90',
+        isDark
+          ? 'text-[#9da1a6] hover:text-white'
+          : 'text-slate-500 hover:text-slate-900',
+        isPicking &&
+          'scale-115 animate-pulse text-blue-400 drop-shadow-[0_0_5px_rgba(96,165,250,0.7)]',
+        copied &&
+          'scale-115 text-emerald-400 drop-shadow-[0_0_5px_rgba(74,222,128,0.7)]'
+      )}
+    >
+      {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
+    </button>
+  )
+
   return (
     <div
       ref={containerRef}
       dir="ltr"
-      className={`mlt-coordinate-display ${isDark ? 'mlt-dark' : 'mlt-light'} ${className}`.trim()}
+      className={cn(
+        'z-10 inline-flex h-7 items-center justify-between gap-2 rounded-full border px-3 backdrop-blur-md transition-all select-none',
+        isDark
+          ? 'border-white/14 bg-[#313334] text-slate-200 shadow-[0_2px_10px_rgba(0,0,0,0.32)]'
+          : 'border-black/12 bg-white/92 text-slate-900 shadow-[0_2px_8px_rgba(0,0,0,0.1)]',
+        className
+      )}
       style={{
         ...(backgroundColor ? { background: backgroundColor } : {}),
         ...style,
@@ -210,81 +245,82 @@ export function CoordinateDisplay({
     >
       <button
         type="button"
-        className="mlt-coord-format-btn"
         onClick={handleCycleFormat}
         title={t('mapTools.coordinates.formatTooltip', { format })}
+        className={cn(
+          'rounded-full border px-1.5 py-0.5 text-[9.5px] leading-tight font-bold tracking-[0.4px] transition-all hover:scale-105',
+          isDark
+            ? 'border-sky-400/35 bg-sky-400/14 text-sky-400 hover:bg-sky-400/28'
+            : 'border-sky-600/35 bg-sky-600/12 text-sky-600 hover:bg-sky-600/20'
+        )}
       >
         {format}
       </button>
 
-      <span className="mlt-coord-sep" />
+      <Separator
+        orientation="vertical"
+        className={cn('h-3', isDark ? 'bg-white/16' : 'bg-black/12')}
+      />
 
       {isTwoPart ? (
         <>
-          <span className="mlt-coord-label">
+          <span
+            className={cn(
+              'shrink-0 text-[10px] leading-none font-bold tracking-[0.3px] uppercase',
+              isDark ? 'text-slate-400' : 'text-slate-500'
+            )}
+          >
             {t('mapTools.coordinates.lat')}
           </span>
-          <span className="mlt-coord-value">
+          <span className="inline-flex min-w-[62px] shrink-0 items-center justify-center text-center text-[11px] leading-none font-medium tracking-[0.2px] tabular-nums select-all">
             {formatted ? formatted.primary : '-'}
           </span>
 
-          {showCopyButton && (
-            <button
-              type="button"
-              className={`mlt-coord-copy-btn ${isPicking ? 'mlt-coord-picking' : ''} ${copied ? 'mlt-coord-copied' : ''}`}
-              onClick={handleTogglePick}
-              title={
-                isPicking
-                  ? t('mapTools.coordinates.pickActive')
-                  : copied
-                    ? t('mapTools.coordinates.copiedTitle')
-                    : t('mapTools.coordinates.pickTitle')
-              }
-              aria-label={t('mapTools.coordinates.pickAria')}
-            >
-              {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-            </button>
-          )}
+          {copyBtn}
 
-          <span className="mlt-coord-value">
+          <span className="inline-flex min-w-[62px] shrink-0 items-center justify-center text-center text-[11px] leading-none font-medium tracking-[0.2px] tabular-nums select-all">
             {formatted?.secondary ?? '-'}
           </span>
-          <span className="mlt-coord-label">
+          <span
+            className={cn(
+              'shrink-0 text-[10px] leading-none font-bold tracking-[0.3px] uppercase',
+              isDark ? 'text-slate-400' : 'text-slate-500'
+            )}
+          >
             {t('mapTools.coordinates.lon')}
           </span>
         </>
       ) : (
         <>
-          <span className="mlt-coord-value mlt-coord-value-wide">
+          <span className="inline-flex min-w-[176px] shrink-0 items-center justify-center text-center font-mono text-[11px] leading-none font-medium tracking-[0.2px] tabular-nums select-all">
             {formatted ? formatted.primary : '-'}
           </span>
-          {showCopyButton && (
-            <button
-              type="button"
-              className={`mlt-coord-copy-btn ${isPicking ? 'mlt-coord-picking' : ''} ${copied ? 'mlt-coord-copied' : ''}`}
-              onClick={handleTogglePick}
-              title={
-                isPicking
-                  ? t('mapTools.coordinates.pickActive')
-                  : copied
-                    ? t('mapTools.coordinates.copiedTitle')
-                    : t('mapTools.coordinates.pickTitle')
-              }
-              aria-label={t('mapTools.coordinates.pickAria')}
-            >
-              {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-            </button>
-          )}
+          {copyBtn}
         </>
       )}
 
       {zoom !== null && (
         <>
-          <span className="mlt-coord-sep" />
-          <span className="mlt-coord-label">
+          <Separator
+            orientation="vertical"
+            className={cn('h-3', isDark ? 'bg-white/16' : 'bg-black/12')}
+          />
+          <span
+            className={cn(
+              'shrink-0 text-[10px] leading-none font-bold tracking-[0.3px] uppercase',
+              isDark ? 'text-slate-400' : 'text-slate-500'
+            )}
+          >
             {t('mapTools.coordinates.zoomShort')}
           </span>
-          <span className="mlt-coord-zoom">{zoom}</span>
+          <span
+            className={cn(
+              'min-w-7 text-center text-[11px] font-semibold tabular-nums',
+              isDark ? 'text-sky-400' : 'text-sky-600'
+            )}
+          >
+            {zoom}
+          </span>
         </>
       )}
     </div>

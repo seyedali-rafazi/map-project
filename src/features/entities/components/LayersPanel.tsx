@@ -2,14 +2,28 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { Search, Eye, EyeOff, Tag, RefreshCw, Scan } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useAppDispatch, useAppSelector } from '../../../app/store/hooks'
+import { useAppDispatch, useAppSelector } from '@/app/store/hooks'
 import {
   selectCategoryLabelsMap,
   selectViewportLoading,
   toggleLayerLabels,
   toggleViewportLoading,
-} from '../../settings'
-import type { LayerCategory, MapEntity } from '../../../shared/types/entities'
+} from '@/features/settings'
+import {
+  Badge,
+  Button,
+  Input,
+  Label,
+  Switch,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/shared/components/ui'
+import { cn } from '@/shared/lib/utils'
+import type { LayerCategory, MapEntity } from '@/shared/types/entities'
 import { ENTITY_CATEGORY_CONFIG } from '../constants/categoryConfig'
 import { useEntityLookup } from '../hooks/useEntityLookup'
 import {
@@ -115,129 +129,178 @@ export function LayersPanel() {
   const virtualRows = rowVirtualizer.getVirtualItems()
 
   return (
-    <div className="drawer-body">
-      {/* Segmented 4-category selector */}
-      <div
-        className="drawer-segmented-tabs"
-        style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}
+    <div className="flex min-h-0 flex-1 flex-col gap-3 px-3.5 pt-1 pb-3.5">
+      {/* Segmented 4-category selector (Radix Tabs) */}
+      <Tabs
+        value={activeCategory}
+        onValueChange={(value) => dispatch(setActiveCategory(value as LayerCategory))}
+        className="shrink-0"
       >
-        {(Object.keys(ENTITY_CATEGORY_CONFIG) as LayerCategory[]).map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            className={`drawer-seg-tab ${activeCategory === cat ? 'is-active' : ''}`}
-            onClick={() => dispatch(setActiveCategory(cat))}
-            title={t(ENTITY_CATEGORY_CONFIG[cat].labelKey)}
-          >
-            <span
-              style={{
-                color:
-                  activeCategory === cat
-                    ? ENTITY_CATEGORY_CONFIG[cat].color
-                    : 'inherit',
-                display: 'inline-flex',
-              }}
+        <TabsList className="grid h-auto w-full grid-cols-4 divide-x divide-border overflow-hidden rounded-[10px] border border-border bg-surface p-0 rtl:divide-x-reverse">
+          {(Object.keys(ENTITY_CATEGORY_CONFIG) as LayerCategory[]).map((cat) => (
+            <TabsTrigger
+              key={cat}
+              value={cat}
+              title={t(ENTITY_CATEGORY_CONFIG[cat].labelKey)}
+              className="flex flex-col items-center justify-center gap-1.5 rounded-none px-1.5 py-2.5 text-[0.62rem] font-semibold tracking-[0.04em] rtl:tracking-normal"
             >
-              {ENTITY_CATEGORY_CONFIG[cat].icon}
-            </span>
-            <span>{t(ENTITY_CATEGORY_CONFIG[cat].shortLabelKey)}</span>
-          </button>
-        ))}
-      </div>
+              <span
+                className="inline-flex"
+                style={{
+                  color:
+                    activeCategory === cat
+                      ? ENTITY_CATEGORY_CONFIG[cat].color
+                      : 'inherit',
+                }}
+              >
+                {ENTITY_CATEGORY_CONFIG[cat].icon}
+              </span>
+              <span>{t(ENTITY_CATEGORY_CONFIG[cat].shortLabelKey)}</span>
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
 
       {/* Category Switch + Count */}
-      <div className="drawer-control-row">
-        <label className="drawer-switch-label">
-          <button
-            type="button"
-            role="switch"
-            aria-checked={categoryEnabled[activeCategory]}
-            className={`drawer-switch ${categoryEnabled[activeCategory] ? 'is-on' : ''}`}
-            onClick={() => dispatch(toggleCategory(activeCategory))}
-          >
-            <span className="drawer-switch-thumb" />
-          </button>
-          <span className="drawer-switch-text">
+      <div className="flex shrink-0 items-center justify-between gap-2.5">
+        <Label className="inline-flex cursor-pointer items-center gap-2.5">
+          <Switch
+            checked={categoryEnabled[activeCategory]}
+            onCheckedChange={() => dispatch(toggleCategory(activeCategory))}
+          />
+          <span className="text-[0.8rem] font-medium text-muted-foreground">
             {t('layers.showCategory', { category: activeCategoryLabel })}
           </span>
-        </label>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+        </Label>
+        <div className="inline-flex items-center gap-1.5">
           {isViewportScoped && (
-            <span
-              className="drawer-viewport-pill"
+            <Badge
+              variant="info"
+              className="px-1.5 py-0.5 text-[0.66rem]"
               title={t('layers.toggleViewport')}
             >
               {t('layers.viewportBadge')}
-            </span>
+            </Badge>
           )}
-          <span className="drawer-count-badge">
+          <span className="text-[0.76rem] tabular-nums text-muted-foreground">
             {visibleCount.toLocaleString()}/{items.length.toLocaleString()}
           </span>
         </div>
       </div>
 
       {/* Quick Actions */}
-      <div className="drawer-circle-actions">
-        <button
-          type="button"
-          className="circle-action-btn"
-          title={t('layers.showAll')}
-          onClick={() =>
-            dispatch(
-              setCategoryItemsVisibility({ category: activeCategory, visible: true })
-            )
-          }
-        >
-          <Eye size={15} />
-        </button>
-        <button
-          type="button"
-          className="circle-action-btn"
-          title={t('layers.hideAll')}
-          onClick={() =>
-            dispatch(
-              setCategoryItemsVisibility({
-                category: activeCategory,
-                visible: false,
-              })
-            )
-          }
-        >
-          <EyeOff size={15} />
-        </button>
-        <button
-          type="button"
-          className={`circle-action-btn ${categoryLabels[activeCategory] ? 'is-highlighted' : ''}`}
-          title={t('layers.toggleLabels')}
-          onClick={() => dispatch(toggleLayerLabels(activeCategory))}
-        >
-          <Tag size={14} />
-        </button>
-        <button
-          type="button"
-          className={`circle-action-btn ${viewportLoading ? 'is-highlighted' : ''}`}
-          title={t('layers.toggleViewport')}
-          onClick={() => dispatch(toggleViewportLoading())}
-        >
-          <Scan size={14} />
-        </button>
-        <button
-          type="button"
-          className={`circle-action-btn ${activeStatus.isFetching ? 'is-spinning' : ''}`}
-          title={t('layers.refresh')}
-          disabled={activeStatus.isFetching}
-          onClick={() => void refetchEntities(activeCategory)}
-        >
-          <RefreshCw size={14} />
-        </button>
+      <div className="flex shrink-0 items-center gap-2">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="secondary"
+              size="icon-xs"
+              className="size-[30px] rounded-full border-white/8 bg-surface-elevated text-slate-300 hover:bg-[#353942] hover:text-white"
+              onClick={() =>
+                dispatch(
+                  setCategoryItemsVisibility({
+                    category: activeCategory,
+                    visible: true,
+                  })
+                )
+              }
+            >
+              <Eye size={15} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>{t('layers.showAll')}</TooltipContent>
+        </Tooltip>
+
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="secondary"
+              size="icon-xs"
+              className="size-[30px] rounded-full border-white/8 bg-surface-elevated text-slate-300 hover:bg-[#353942] hover:text-white"
+              onClick={() =>
+                dispatch(
+                  setCategoryItemsVisibility({
+                    category: activeCategory,
+                    visible: false,
+                  })
+                )
+              }
+            >
+              <EyeOff size={15} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>{t('layers.hideAll')}</TooltipContent>
+        </Tooltip>
+
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="secondary"
+              size="icon-xs"
+              className={cn(
+                'size-[30px] rounded-full border-white/8 bg-surface-elevated text-slate-300 hover:bg-[#353942] hover:text-white',
+                categoryLabels[activeCategory] &&
+                  'border-[var(--rail-accent-border)] bg-[var(--rail-accent-bg)] text-[var(--rail-accent)] hover:bg-[var(--rail-accent-bg)] hover:text-[var(--rail-accent)]'
+              )}
+              onClick={() => dispatch(toggleLayerLabels(activeCategory))}
+            >
+              <Tag size={14} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>{t('layers.toggleLabels')}</TooltipContent>
+        </Tooltip>
+
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="secondary"
+              size="icon-xs"
+              className={cn(
+                'size-[30px] rounded-full border-white/8 bg-surface-elevated text-slate-300 hover:bg-[#353942] hover:text-white',
+                viewportLoading &&
+                  'border-[var(--rail-accent-border)] bg-[var(--rail-accent-bg)] text-[var(--rail-accent)] hover:bg-[var(--rail-accent-bg)] hover:text-[var(--rail-accent)]'
+              )}
+              onClick={() => dispatch(toggleViewportLoading())}
+            >
+              <Scan size={14} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>{t('layers.toggleViewport')}</TooltipContent>
+        </Tooltip>
+
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="secondary"
+              size="icon-xs"
+              className="size-[30px] rounded-full border-white/8 bg-surface-elevated text-slate-300 hover:bg-[#353942] hover:text-white"
+              disabled={activeStatus.isFetching}
+              onClick={() => void refetchEntities(activeCategory)}
+            >
+              <RefreshCw
+                size={14}
+                className={cn(activeStatus.isFetching && 'animate-spin')}
+              />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>{t('layers.refresh')}</TooltipContent>
+        </Tooltip>
       </div>
 
       {/* Search Box */}
-      <div className="drawer-search-box">
-        <Search size={15} className="drawer-search-icon" />
-        <input
+      <div className="relative flex shrink-0 items-center">
+        <Search
+          size={15}
+          className="pointer-events-none absolute start-3 text-gray-500"
+        />
+        <Input
           type="text"
-          className="drawer-search-input"
+          className="latin-digits h-9.5 rounded-lg border-border bg-surface ps-9 text-[0.84rem]"
           placeholder={t('layers.searchPlaceholder', {
             category: searchCategoryText,
           })}
@@ -254,24 +317,28 @@ export function LayersPanel() {
       </div>
 
       {/* Virtualized Scrollable Entity List */}
-      <div ref={scrollParentRef} className="drawer-list">
+      <div
+        ref={scrollParentRef}
+        className="thin-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto pe-1.5"
+      >
         {activeStatus.isLoading ? (
-          <div className="empty-state">
+          <div className="px-3 py-6 text-center text-[0.8rem] text-gray-500">
             {t('layers.loadingItems', { category: searchCategoryText })}
           </div>
         ) : activeStatus.isError ? (
-          <div className="empty-state drawer-error-state">
+          <div className="flex flex-col items-center gap-2.5 px-3 py-6 text-center text-[0.8rem] text-red-400">
             <span>{t('layers.errorLoading')}</span>
-            <button
+            <Button
               type="button"
-              className="drawer-retry-btn"
+              variant="destructive"
+              size="sm"
               onClick={() => void refetchEntities(activeCategory)}
             >
               {t('layers.retry')}
-            </button>
+            </Button>
           </div>
         ) : items.length === 0 ? (
-          <div className="empty-state">
+          <div className="px-3 py-6 text-center text-[0.8rem] text-gray-500">
             {t('layers.noItemsFound', { category: searchCategoryText })}
           </div>
         ) : (

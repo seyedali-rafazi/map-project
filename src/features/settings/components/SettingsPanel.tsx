@@ -1,7 +1,5 @@
-import { useState } from 'react'
-import { useAppDispatch, useAppSelector } from '../../../app/store/hooks'
-import { isRtlLanguage } from '../../../i18n'
-import type { LayerCategory } from '../../../shared/types/entities'
+import { useAppDispatch, useAppSelector } from '@/app/store/hooks'
+import { Accordion } from '@/shared/components/ui'
 import { LAYER_ACCORDIONS } from '../constants/settingsConfig'
 import {
   selectCoordinateFormat,
@@ -32,27 +30,10 @@ export function SettingsPanel() {
   const showScaleBar = useAppSelector(selectShowScaleBar)
   const showGraticule = useAppSelector(selectShowGraticule)
   const viewportLoading = useAppSelector(selectViewportLoading)
-  const isRtl = isRtlLanguage(activeLang)
-
-  const [expandedMap, setExpandedMap] = useState<Record<LayerCategory, boolean>>({
-    aircrafts: true,
-    airports: false,
-    ships: false,
-    maritimeTowers: false,
-  })
-
-  const toggleAccordion = (category: LayerCategory) => {
-    setExpandedMap((prev) => ({
-      ...prev,
-      [category]: !prev[category],
-    }))
-  }
-
-  const sliderDirection = isRtl ? 'to left' : 'to right'
 
   return (
-    <div className="drawer-body ase-settings-scroll">
-      <div className="ase-settings-stack">
+    <div className="thin-scrollbar flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-3.5 pt-1 pb-3.5 pe-2.5">
+      <div className="flex flex-col gap-2.5">
         <LanguageCard
           activeLang={activeLang}
           onLanguageChange={(lang) => dispatch(setLanguage(lang))}
@@ -69,20 +50,23 @@ export function SettingsPanel() {
           onToggleViewportLoading={() => dispatch(toggleViewportLoading())}
         />
 
-        {LAYER_ACCORDIONS.map((item) => (
-          <LayerAccordionCard
-            key={item.category}
-            config={item}
-            settings={layerSettings[item.category]}
-            isOpen={expandedMap[item.category]}
-            sliderDirection={sliderDirection}
-            onToggleOpen={() => toggleAccordion(item.category)}
-            onIconSizeChange={(iconSize) =>
-              dispatch(setLayerIconSize({ category: item.category, iconSize }))
-            }
-            onToggleLabels={() => dispatch(toggleLayerLabels(item.category))}
-          />
-        ))}
+        <Accordion
+          type="multiple"
+          defaultValue={['aircrafts']}
+          className="flex flex-col gap-2.5"
+        >
+          {LAYER_ACCORDIONS.map((item) => (
+            <LayerAccordionCard
+              key={item.category}
+              config={item}
+              settings={layerSettings[item.category]}
+              onIconSizeChange={(iconSize) =>
+                dispatch(setLayerIconSize({ category: item.category, iconSize }))
+              }
+              onToggleLabels={() => dispatch(toggleLayerLabels(item.category))}
+            />
+          ))}
+        </Accordion>
       </div>
     </div>
   )

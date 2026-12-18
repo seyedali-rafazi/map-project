@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next'
+import { Separator, Slider } from '@/shared/components/ui'
+import { cn } from '@/shared/lib/utils'
 import type { BasemapLayerOption } from '../../../overlays/basemapConfig'
 import { MAX_BRIGHTNESS, MIN_BRIGHTNESS } from '../../../overlays/brightnessLayer'
 import { CheckIcon, LayersIcon } from '../../ui/Icons'
@@ -36,19 +38,14 @@ export function BaseMapsTab({
   onToggleDayNight,
 }: BaseMapsTabProps) {
   const { t } = useTranslation()
-  const brightnessProgress =
-    ((activeBrightness - MIN_BRIGHTNESS) / (MAX_BRIGHTNESS - MIN_BRIGHTNESS)) *
-    100
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+    <div className="flex flex-col gap-3">
       <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns:
-            layers.length === 3 ? 'repeat(3, 1fr)' : 'repeat(2, 1fr)',
-          gap: '7px',
-        }}
+        className={cn(
+          'grid gap-[7px]',
+          layers.length === 3 ? 'grid-cols-3' : 'grid-cols-2'
+        )}
       >
         {layers.map((l) => {
           const isCurrent = l.id === activeLayerId
@@ -59,33 +56,21 @@ export function BaseMapsTab({
           return (
             <div
               key={l.id}
-              className={`mlt-basemap-card ${isCurrent ? 'active' : ''}`}
               onClick={() => onSelectLayer(l)}
-              style={{
-                position: 'relative',
-                borderRadius: '8px',
-                padding: '6px',
-                cursor: 'pointer',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '5px',
-                border: isCurrent
-                  ? '2px solid #2563eb'
-                  : '1px solid var(--mlt-border)',
-                backgroundColor: isCurrent
-                  ? 'rgba(37, 99, 235, 0.08)'
-                  : 'rgba(0, 0, 0, 0.02)',
-                transition: 'all 0.15s ease',
-                boxShadow: isCurrent
-                  ? '0 2px 8px rgba(37, 99, 235, 0.15)'
-                  : 'none',
-              }}
+              className={cn(
+                'relative flex cursor-pointer flex-col gap-1.5 rounded-lg p-1.5 transition-all',
+                isDark
+                  ? 'border border-white/15 bg-white/[0.04] hover:bg-white/[0.08]'
+                  : 'border border-black/10 bg-black/[0.02] hover:bg-black/[0.05]',
+                isCurrent &&
+                  (isDark
+                    ? 'border-2 border-blue-500 bg-blue-500/18 shadow-[0_2px_8px_rgba(37,99,235,0.2)]'
+                    : 'border-2 border-blue-600 bg-blue-600/8 shadow-[0_2px_8px_rgba(37,99,235,0.15)]')
+              )}
             >
               <div
+                className="relative flex h-[46px] w-full items-center justify-center overflow-hidden rounded-[5px] border border-black/10"
                 style={{
-                  width: '100%',
-                  height: 46,
-                  borderRadius: '5px',
                   background: l.thumbnail
                     ? `url(${l.thumbnail}) center/cover no-repeat`
                     : l.previewBg
@@ -93,19 +78,11 @@ export function BaseMapsTab({
                       : isDarkCard
                         ? 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)'
                         : 'linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%)',
-                  position: 'relative',
-                  overflow: 'hidden',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  border: '1px solid rgba(0,0,0,0.06)',
                 }}
               >
                 <div
+                  className="absolute inset-0 opacity-20"
                   style={{
-                    position: 'absolute',
-                    inset: 0,
-                    opacity: 0.2,
                     backgroundImage:
                       'linear-gradient(to right, #888 1px, transparent 1px), linear-gradient(to bottom, #888 1px, transparent 1px)',
                     backgroundSize: '12px 12px',
@@ -114,43 +91,27 @@ export function BaseMapsTab({
                 {l.icon ?? (
                   <LayersIcon
                     size={16}
-                    style={{
-                      color: isDarkCard ? '#94a3b8' : '#64748b',
-                      position: 'relative',
-                    }}
+                    className={cn(
+                      'relative',
+                      isDarkCard ? 'text-slate-400' : 'text-slate-500'
+                    )}
                   />
                 )}
 
                 {isCurrent && (
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: 4,
-                      right: 4,
-                      backgroundColor: '#2563eb',
-                      borderRadius: '50%',
-                      width: 15,
-                      height: 15,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#ffffff',
-                    }}
-                  >
+                  <div className="absolute top-1 right-1 flex size-[15px] items-center justify-center rounded-full bg-blue-600 text-white">
                     <CheckIcon size={9} strokeWidth={3} />
                   </div>
                 )}
               </div>
 
               <div
+                className={cn(
+                  'truncate text-center text-[0.73rem]',
+                  isCurrent ? 'font-bold' : 'font-medium'
+                )}
                 style={{
-                  fontSize: '0.73rem',
-                  fontWeight: isCurrent ? 700 : 500,
-                  color: isCurrent ? activeAccentColor : 'var(--mlt-text)',
-                  textAlign: 'center',
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
+                  color: isCurrent ? activeAccentColor : undefined,
                 }}
               >
                 {l.name}
@@ -162,22 +123,10 @@ export function BaseMapsTab({
 
       {showBrightnessControl && (
         <>
-          <div className="mlt-popover-divider" />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}
-            >
-              <span
-                style={{
-                  fontSize: '0.82rem',
-                  fontWeight: 600,
-                  color: 'var(--mlt-text)',
-                }}
-              >
+          <Separator className="bg-border" />
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[0.82rem] font-semibold">
                 {t('mapTools.basemap.brightness')}
               </span>
               <button
@@ -188,30 +137,20 @@ export function BaseMapsTab({
                     ? t('mapTools.basemap.resetBrightness')
                     : t('mapTools.basemap.mapBrightness')
                 }
-                style={{
-                  border: 'none',
-                  background: 'transparent',
-                  padding: '1px 4px',
-                  borderRadius: '4px',
-                  fontSize: '0.72rem',
-                  fontWeight: 600,
-                  fontVariantNumeric: 'tabular-nums',
-                  color:
-                    activeBrightness < MAX_BRIGHTNESS
-                      ? '#f5b400'
-                      : 'var(--mlt-text-muted)',
-                  cursor:
-                    activeBrightness < MAX_BRIGHTNESS ? 'pointer' : 'default',
-                }}
+                className={cn(
+                  'rounded border-0 bg-transparent px-1 py-0.5 text-[0.72rem] font-semibold tabular-nums',
+                  activeBrightness < MAX_BRIGHTNESS
+                    ? 'cursor-pointer text-[#f5b400]'
+                    : 'cursor-default text-muted-foreground'
+                )}
               >
                 {activeBrightness}%
               </button>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className="flex items-center gap-2.5">
               <button
                 type="button"
-                className="mlt-brightness-icon-btn"
                 onClick={() =>
                   onBrightnessChange(
                     Math.max(MIN_BRIGHTNESS, activeBrightness - 15)
@@ -219,34 +158,34 @@ export function BaseMapsTab({
                 }
                 title={t('mapTools.basemap.darkerMap')}
                 aria-label={t('mapTools.basemap.decreaseBrightness')}
+                className="inline-flex size-6 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-muted-foreground transition-all hover:scale-105 hover:bg-[#f5b400]/12 hover:text-[#f5b400] active:scale-95"
               >
                 <DimSunIcon size={18} />
               </button>
 
-              <input
-                type="range"
+              <Slider
                 min={MIN_BRIGHTNESS}
                 max={MAX_BRIGHTNESS}
                 step={1}
-                value={activeBrightness}
-                onChange={(e) => onBrightnessChange(Number(e.target.value))}
-                className="mlt-brightness-slider"
-                aria-label={t('mapTools.basemap.mapBrightness')}
-                style={{
-                  background: `linear-gradient(to right, #f5b400 0%, #f5b400 ${brightnessProgress}%, ${
-                    isDark ? 'rgba(255, 255, 255, 0.22)' : '#9ca3af'
-                  } ${brightnessProgress}%, ${
-                    isDark ? 'rgba(255, 255, 255, 0.22)' : '#9ca3af'
-                  } 100%)`,
+                value={[activeBrightness]}
+                onValueChange={([val]) => {
+                  if (val !== undefined) onBrightnessChange(val)
                 }}
+                aria-label={t('mapTools.basemap.mapBrightness')}
+                trackClassName={cn(
+                  'h-[7px]',
+                  isDark ? 'bg-white/22' : 'bg-gray-400'
+                )}
+                rangeClassName="bg-[#f5b400]"
+                thumbClassName="size-[19px] border-black/15 bg-white shadow-md"
               />
 
               <button
                 type="button"
-                className="mlt-brightness-icon-btn"
                 onClick={() => onBrightnessChange(MAX_BRIGHTNESS)}
                 title={t('mapTools.basemap.fullBrightness')}
                 aria-label={t('mapTools.basemap.resetFullBrightness')}
+                className="inline-flex size-6 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-muted-foreground transition-all hover:scale-105 hover:bg-[#f5b400]/12 hover:text-[#f5b400] active:scale-95"
               >
                 <BrightSunIcon size={18} />
               </button>
@@ -257,24 +196,15 @@ export function BaseMapsTab({
 
       {showDayNightControl && (
         <>
-          <div className="mlt-popover-divider" />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <span
-              style={{
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                color: 'var(--mlt-text-muted)',
-              }}
-            >
+          <Separator className="bg-border" />
+          <div className="flex flex-col gap-2">
+            <span className="text-[0.72rem] font-bold tracking-[0.06em] text-muted-foreground uppercase">
               {t('mapTools.basemap.dayNightHeading')}
             </span>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div className="flex items-center gap-3">
               <button
                 type="button"
-                className={`mlt-daynight-card ${activeDayNight ? 'is-on' : ''}`}
                 onClick={onToggleDayNight}
                 aria-pressed={activeDayNight}
                 title={
@@ -282,54 +212,38 @@ export function BaseMapsTab({
                     ? t('mapTools.basemap.dayNightOn')
                     : t('mapTools.basemap.dayNightOff')
                 }
+                className={cn(
+                  'flex w-[146px] shrink-0 flex-col overflow-hidden rounded-[7px] border-2 border-border bg-transparent p-0 transition-all hover:-translate-y-0.5 hover:border-[#f5b400]/70',
+                  activeDayNight &&
+                    'border-[#f5b400] shadow-[0_3px_12px_rgba(245,180,0,0.28)]'
+                )}
               >
-                <span className="mlt-daynight-preview">
+                <span className="relative block h-[62px] w-full overflow-hidden">
                   <DayNightPreviewSvg enabled={activeDayNight} />
                 </span>
-                <span className="mlt-daynight-status">
+                <span
+                  className={cn(
+                    'flex h-6 w-full items-center justify-center text-[0.76rem] font-bold tracking-[0.02em] transition-colors',
+                    activeDayNight
+                      ? 'bg-[#f5b400] text-white'
+                      : isDark
+                        ? 'bg-white/10 text-slate-300'
+                        : 'bg-slate-400/22 text-slate-600'
+                  )}
+                >
                   {activeDayNight
                     ? t('mapTools.common.on')
                     : t('mapTools.common.off')}
                 </span>
               </button>
 
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '6px',
-                  minWidth: 0,
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: '0.78rem',
-                    lineHeight: 1.4,
-                    color: 'var(--mlt-text-secondary)',
-                  }}
-                >
+              <div className="flex min-w-0 flex-col gap-1.5">
+                <span className="text-[0.78rem] leading-snug text-muted-foreground">
                   {t('mapTools.basemap.dayNightDesc')}
                 </span>
                 {activeDayNight && (
-                  <span
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '5px',
-                      fontSize: '0.68rem',
-                      fontWeight: 600,
-                      color: '#f5b400',
-                    }}
-                  >
-                    <span
-                      style={{
-                        width: 6,
-                        height: 6,
-                        borderRadius: '50%',
-                        background: '#f5b400',
-                        flexShrink: 0,
-                      }}
-                    />
+                  <span className="inline-flex items-center gap-1.5 text-[0.68rem] font-semibold text-[#f5b400]">
+                    <span className="size-1.5 shrink-0 rounded-full bg-[#f5b400]" />
                     {t('mapTools.basemap.liveUtc')}
                   </span>
                 )}

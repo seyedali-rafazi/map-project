@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next'
+import { Input, Label, Slider } from '@/shared/components/ui'
 import { createGeoJSONCircle } from '../../utils/geoCalculations'
 import { useMapTool } from '../context/MapToolContext'
 import type { ExtraAction, ToolItemConfig } from '../types/mapTools.types'
 import { CircleIcon } from '../ui/Icons'
 import { Modal } from '../ui/Modal'
+import { ToolIconButton } from '../ui/ToolIconButton'
 import { DrawModalFooter } from './DrawModalFooter'
 import { DrawQuickActions } from './DrawQuickActions'
 import { useDrawCircle } from './useDrawCircle'
@@ -47,18 +49,17 @@ export function DrawCircleControl({
 
   return (
     <>
-      <button
-        type="button"
-        className={`mlt-icon-btn ${isCircleMode ? 'mlt-icon-btn-active' : ''}`}
+      <ToolIconButton
+        active={isCircleMode}
         onClick={() => setIsCircleMode(!isCircleMode)}
-        title={
+        tooltip={
           isCircleMode
             ? t('mapTools.circle.activeTooltip')
             : t('mapTools.circle.idleTooltip')
         }
       >
         <CircleIcon size={18} />
-      </button>
+      </ToolIconButton>
 
       <Modal
         open={open}
@@ -77,39 +78,34 @@ export function DrawCircleControl({
           />
         }
       >
-        <div className="mlt-form-group">
-          <label className="mlt-form-label">
-            {t('mapTools.common.nameLabel')}
-          </label>
-          <input
+        <div className="flex flex-col gap-1.5">
+          <Label>{t('mapTools.common.nameLabel')}</Label>
+          <Input
             type="text"
-            className="mlt-input"
             value={circleData.name}
             onChange={(e) => handlePropertyChange({ name: e.target.value })}
             placeholder={t('mapTools.circle.placeholder')}
           />
         </div>
 
-        <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#2563eb' }}>
+        <div className="text-[0.85rem] font-semibold text-sky-400">
           {t('mapTools.circle.radiusArea', {
             radius: circleData.radiusKm,
             area: circleData.areaSqKm,
           })}
         </div>
 
-        <div className="mlt-form-group">
-          <label className="mlt-form-label">
+        <div className="flex flex-col gap-2">
+          <Label>
             {t('mapTools.circle.radiusLabel', { radius: circleData.radiusKm })}
-          </label>
-          <input
-            type="range"
-            className="mlt-slider"
+          </Label>
+          <Slider
             min={0.1}
             max={250}
             step={0.1}
-            value={circleData.radiusKm}
-            onChange={(e) => {
-              const r = Number(e.target.value)
+            value={[circleData.radiusKm]}
+            onValueChange={([r]) => {
+              if (r === undefined) return
               handlePropertyChange({
                 radiusKm: r,
                 areaSqKm: parseFloat((Math.PI * r * r).toFixed(2)),
@@ -118,21 +114,12 @@ export function DrawCircleControl({
           />
         </div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '12px',
-            alignItems: 'center',
-          }}
-        >
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.common.fillColor')}
-            </label>
+        <div className="grid grid-cols-2 items-center gap-3">
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.common.fillColor')}</Label>
             <input
               type="color"
-              className="mlt-color-picker"
+              className="h-9 w-full cursor-pointer rounded-lg border border-white/15 bg-white/10 p-0.5"
               value={circleData.fillColor}
               onChange={(e) =>
                 handlePropertyChange({ fillColor: e.target.value })
@@ -140,13 +127,11 @@ export function DrawCircleControl({
             />
           </div>
 
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.common.outlineColor')}
-            </label>
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.common.outlineColor')}</Label>
             <input
               type="color"
-              className="mlt-color-picker"
+              className="h-9 w-full cursor-pointer rounded-lg border border-white/15 bg-white/10 p-0.5"
               value={circleData.outlineColor}
               onChange={(e) =>
                 handlePropertyChange({ outlineColor: e.target.value })
@@ -155,21 +140,20 @@ export function DrawCircleControl({
           </div>
         </div>
 
-        <div className="mlt-form-group">
-          <label className="mlt-form-label">
+        <div className="flex flex-col gap-2">
+          <Label>
             {t('mapTools.common.fillOpacity', {
               value: circleData.fillOpacity,
             })}
-          </label>
-          <input
-            type="range"
-            className="mlt-slider"
+          </Label>
+          <Slider
             min={5}
             max={100}
-            value={circleData.fillOpacity}
-            onChange={(e) =>
-              handlePropertyChange({ fillOpacity: Number(e.target.value) })
-            }
+            step={1}
+            value={[circleData.fillOpacity]}
+            onValueChange={([val]) => {
+              if (val !== undefined) handlePropertyChange({ fillOpacity: val })
+            }}
           />
         </div>
 

@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next'
+import { Button, Input, Label, Separator } from '@/shared/components/ui'
 import { useMapTool } from '../context/MapToolContext'
 import type { DrawControlProps } from '../draw/DrawCircleControl'
 import { ExtraActionButtons } from '../ui/ExtraActionButtons'
 import { CropIcon, DownloadIcon } from '../ui/Icons'
 import { Modal } from '../ui/Modal'
+import { ToolIconButton } from '../ui/ToolIconButton'
 import { useAreaCapture } from './useAreaCapture'
 
 export function CaptureAreaControl({
@@ -29,18 +31,17 @@ export function CaptureAreaControl({
 
   return (
     <>
-      <button
-        type="button"
-        className={`mlt-icon-btn ${isActive ? 'mlt-icon-btn-active' : ''}`}
+      <ToolIconButton
+        active={isActive}
         onClick={() => setIsActive(!isActive)}
-        title={
+        tooltip={
           isActive
             ? t('mapTools.capture.activeTooltip')
             : t('mapTools.capture.idleTooltip')
         }
       >
         <CropIcon size={18} />
-      </button>
+      </ToolIconButton>
 
       <Modal
         open={modalOpen}
@@ -48,73 +49,41 @@ export function CaptureAreaControl({
         title={t('mapTools.capture.title')}
         footer={
           <>
-            <button
+            <Button
               type="button"
-              className="mlt-btn mlt-btn-secondary"
+              variant="secondary"
               onClick={() => setModalOpen(false)}
             >
               {t('mapTools.common.cancel')}
-            </button>
-            <button
-              type="button"
-              className="mlt-btn mlt-btn-primary"
-              onClick={handleDownload}
-            >
+            </Button>
+            <Button type="button" onClick={handleDownload}>
               <DownloadIcon size={14} /> {t('mapTools.capture.downloadPng')}
-            </button>
+            </Button>
           </>
         }
       >
         {capturedImage && (
-          <div
-            style={{
-              width: '100%',
-              maxHeight: '300px',
-              overflow: 'hidden',
-              borderRadius: '10px',
-              border: '1px solid var(--mlt-border)',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              backgroundColor: 'rgba(0,0,0,0.03)',
-              marginBottom: '12px',
-            }}
-          >
+          <div className="mb-3 flex max-h-[300px] w-full items-center justify-center overflow-hidden rounded-[10px] border border-border bg-black/15">
             <img
               src={capturedImage}
               alt={t('mapTools.capture.altPreview')}
-              style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain' }}
+              className="max-h-[300px] max-w-full object-contain"
             />
           </div>
         )}
 
-        <div className="mlt-form-group">
-          <label className="mlt-form-label">
-            {t('mapTools.capture.fileName')}
-          </label>
-          <input
+        <div className="flex flex-col gap-1.5">
+          <Label>{t('mapTools.capture.fileName')}</Label>
+          <Input
             type="text"
-            className="mlt-input"
             value={fileName}
             onChange={(e) => setFileName(e.target.value)}
           />
         </div>
 
-        <div
-          style={{
-            marginTop: '8px',
-            borderTop: '1px solid var(--mlt-border)',
-            paddingTop: '12px',
-          }}
-        >
-          <div
-            style={{
-              fontSize: '0.75rem',
-              fontWeight: 600,
-              color: 'var(--mlt-text-muted)',
-              marginBottom: '8px',
-            }}
-          >
+        <div className="mt-2 pt-3">
+          <Separator className="mb-3 bg-border" />
+          <div className="mb-2 text-xs font-semibold text-muted-foreground">
             {t('mapTools.common.quickActions')}
           </div>
           <ExtraActionButtons

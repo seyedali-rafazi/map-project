@@ -373,9 +373,19 @@ export function MapViewport({
       : 'rgba(40, 42, 46, 0.92)'
 
   return (
-    <div className={`map-wrapper ${isGlobeMode ? 'is-globe-mode' : ''}`}>
+    <div
+      className={
+        isGlobeMode
+          ? 'relative h-full w-full overflow-hidden bg-[radial-gradient(ellipse_at_50%_50%,#0b1d36_0%,#050f1f_52%,#02060d_100%)]'
+          : 'relative h-full w-full overflow-hidden'
+      }
+    >
       <GlobeStarfield visible={isGlobeMode} />
-      <div ref={mapContainerRef} className="map-container" />
+      <div
+        ref={mapContainerRef}
+        dir="ltr"
+        className="relative z-[1] h-full w-full"
+      />
 
       {isFilterActive && activeResult && (
         <ActiveFilterBanner

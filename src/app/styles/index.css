@@ -1,4 +1,238 @@
-﻿@import './tokens.css';
-@import './layout.css';
-@import './panels.css';
-@import './popup.css';
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-rail: var(--rail-bg);
+  --color-drawer: var(--drawer-bg);
+  --color-surface: var(--panel-surface);
+  --color-surface-elevated: var(--panel-elevated);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --font-sans-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-fa: 'Vazirmatn', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-fa-fd: 'Vazirmatn FD', 'Vazirmatn', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-mono-stack: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+  --mlt-font: var(--font-fa);
+
+  --radius: 0.625rem;
+
+  /* Default Tactical Dark Palette (shadcn/ui semantic tokens) */
+  --background: #090d16;
+  --foreground: #f3f4f6;
+  --card: #1d2024;
+  --card-foreground: #f3f4f6;
+  --popover: rgba(30, 33, 38, 0.94);
+  --popover-foreground: #f3f4f6;
+  --primary: #1976d2;
+  --primary-foreground: #ffffff;
+  --secondary: #282c31;
+  --secondary-foreground: #e5e7eb;
+  --muted: #24272b;
+  --muted-foreground: #9ca3af;
+  --accent: rgba(56, 161, 243, 0.16);
+  --accent-foreground: #38a1f3;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #38a1f3;
+
+  /* Shell & Tactical Accents */
+  --rail-bg: #121519;
+  --drawer-bg: #181b1f;
+  --panel-surface: #1d2024;
+  --panel-elevated: #282c31;
+  --rail-accent: #38a1f3;
+  --rail-accent-bg: rgba(45, 138, 224, 0.14);
+  --rail-accent-border: rgba(56, 161, 243, 0.52);
+  --rail-text: #9aa3af;
+}
+
+/* Cyber Blueprint Theme Override */
+.theme-blueprint {
+  --background: #04101e;
+  --foreground: #e6f1ff;
+  --card: #091d36;
+  --card-foreground: #e6f1ff;
+  --popover: rgba(6, 26, 48, 0.94);
+  --popover-foreground: #e6f1ff;
+  --primary: #0284c7;
+  --primary-foreground: #ffffff;
+  --secondary: #0d2847;
+  --secondary-foreground: #cfe6ff;
+  --muted: #0b223d;
+  --muted-foreground: #8892b0;
+  --accent: rgba(0, 242, 254, 0.14);
+  --accent-foreground: #00f2fe;
+  --border: rgba(0, 242, 254, 0.2);
+  --input: rgba(0, 242, 254, 0.24);
+  --ring: #00f2fe;
+
+  --rail-bg: #051324;
+  --drawer-bg: #07192f;
+  --panel-surface: #091e38;
+  --panel-elevated: #0e2c4f;
+  --rail-accent: #00f2fe;
+  --rail-accent-bg: rgba(0, 242, 254, 0.12);
+  --rail-accent-border: rgba(0, 242, 254, 0.45);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans-stack);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html[lang='fa'] body,
+  html[lang='fa'] button,
+  html[lang='fa'] input,
+  html[lang='fa'] select,
+  html[lang='fa'] textarea {
+    font-family: var(--font-fa-fd);
+  }
+
+  /* Keep Latin digits inside names, callsigns, model codes, and identifiers */
+  html[lang='fa'] .latin-digits {
+    font-family: var(--font-fa);
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
+/* Custom thin dark scrollbars */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* MapLibre GL Essential Overrides */
+.maplibregl-map {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  inset: 0;
+}
+
+.maplibregl-canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.maplibregl-popup-content {
+  background: var(--popover) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--popover-foreground) !important;
+  border-radius: 12px !important;
+  padding: 14px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45) !important;
+  font-family: var(--font-sans-stack) !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: var(--border) !important;
+}
+
+.maplibregl-popup-close-button {
+  color: var(--muted-foreground) !important;
+  font-size: 16px !important;
+  padding: 6px !important;
+}
+
+/* Keyframes for Radix Accordion & Map Tools */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.2s ease-out;
+}
+
+.animate-accordion-up {
+  animation: accordion-up 0.2s ease-out;
+}

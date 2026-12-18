@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from '../../../shared/components/ui/Toast'
-import { copyToClipboard } from '../../../shared/utils/export'
+import { Button } from '@/shared/components/ui'
+import { toast } from '@/shared/components/ui/Toast'
+import { cn } from '@/shared/lib/utils'
+import { copyToClipboard } from '@/shared/utils/export'
 import { useAccordionContext } from '../context/AccordionContext'
 import { useMapTool } from '../context/MapToolContext'
 import { ExtraActionButtons } from '../ui/ExtraActionButtons'
@@ -13,6 +15,7 @@ import {
   TrashIcon,
 } from '../ui/Icons'
 import { Popover } from '../ui/Popover'
+import { ToolIconButton } from '../ui/ToolIconButton'
 import type { DrawControlProps } from './DrawCircleControl'
 import { useIntersectionDraw } from './useIntersectionDraw'
 
@@ -50,42 +53,34 @@ export function IntersectionControl({
 
   return (
     <>
-      <button
+      <ToolIconButton
         ref={(el) => {
           buttonRef.current = el
           if (el && !anchorEl) setAnchorEl(el)
         }}
-        type="button"
-        className={`mlt-icon-btn mlt-intersection-btn ${isIntersectMode ? 'mlt-icon-btn-active' : ''}`}
+        active={isIntersectMode}
         onClick={(e) => {
           setAnchorEl(e.currentTarget)
           setIsIntersectMode(!isIntersectMode)
         }}
-        title={
+        tooltip={
           isIntersectMode
             ? t('mapTools.intersection.activeTooltip')
             : t('mapTools.intersection.idleTooltip')
         }
       >
         <SplitIcon size={18} />
-      </button>
+      </ToolIconButton>
 
       {isIntersectMode && hasEnoughPoints && (
-        <button
-          type="button"
-          className="mlt-icon-btn"
+        <ToolIconButton
+          compact
           onClick={handleFinishDrawing}
-          title={t('mapTools.intersection.finishTooltip')}
-          style={{
-            width: 32,
-            height: 32,
-            backgroundColor: '#10b981',
-            color: '#ffffff',
-            boxShadow: '0 2px 6px rgba(16, 185, 129, 0.4)',
-          }}
+          tooltip={t('mapTools.intersection.finishTooltip')}
+          className="bg-emerald-500 text-white shadow-[0_2px_6px_rgba(16,185,129,0.4)] hover:bg-emerald-600 hover:text-white"
         >
           <CheckIcon size={16} />
-        </button>
+        </ToolIconButton>
       )}
 
       <Popover
@@ -96,25 +91,18 @@ export function IntersectionControl({
         backgroundColor={backgroundColor}
         closeOnClickOutside={false}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}
-          >
-            <span style={{ fontWeight: 700, fontSize: '0.88rem' }}>
+        <div className="flex flex-col gap-2.5">
+          <div className="flex items-center justify-between">
+            <span className="text-[0.88rem] font-bold">
               {t('mapTools.intersection.title')}
             </span>
             <div
-              style={{
-                width: 9,
-                height: 9,
-                borderRadius: '50%',
-                backgroundColor: isIntersectMode ? '#10b981' : '#86868b',
-                boxShadow: isIntersectMode ? '0 0 6px #10b981' : 'none',
-              }}
+              className={cn(
+                'size-[9px] rounded-full',
+                isIntersectMode
+                  ? 'bg-emerald-500 shadow-[0_0_6px_#10b981]'
+                  : 'bg-zinc-500'
+              )}
               title={
                 isIntersectMode
                   ? t('mapTools.common.active')
@@ -123,62 +111,42 @@ export function IntersectionControl({
             />
           </div>
 
-          <div
-            style={{
-              fontSize: '0.74rem',
-              color: 'var(--mlt-text-secondary, #86868b)',
-              lineHeight: 1.4,
-            }}
-          >
+          <div className="text-[0.74rem] leading-snug text-muted-foreground">
             {!hasEnoughPoints
               ? t('mapTools.intersection.hintStart')
               : t('mapTools.intersection.hintReady')}
           </div>
 
           {hasEnoughPoints && (
-            <div style={{ display: 'flex', gap: '6px' }}>
-              <button
+            <div className="flex gap-1.5">
+              <Button
                 type="button"
-                className="mlt-btn mlt-btn-primary"
+                size="sm"
+                className="flex-1 text-xs"
                 onClick={handleFinishDrawing}
-                style={{ flex: 1, fontSize: '0.75rem', padding: '5px 8px' }}
               >
                 <CheckIcon size={13} /> {t('mapTools.intersection.finishLine')}
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
-                className="mlt-btn mlt-btn-secondary"
+                variant="secondary"
+                size="sm"
+                className="text-xs"
                 onClick={handleCancelLine}
-                style={{ fontSize: '0.75rem', padding: '5px 8px' }}
               >
                 {t('mapTools.common.cancel')}
-              </button>
+              </Button>
             </div>
           )}
 
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              fontSize: '0.78rem',
-              padding: '6px 8px',
-              borderRadius: 'var(--mlt-radius-sm, 8px)',
-              background: 'var(--mlt-border, rgba(0, 0, 0, 0.05))',
-            }}
-          >
+          <div className="flex items-center justify-between rounded-lg bg-white/8 px-2 py-1.5 text-[0.78rem]">
             <span>
               {t('mapTools.intersection.lines')} <strong>{totalLines}</strong>
             </span>
             <span>
               {t('mapTools.intersection.crossings')}{' '}
               <strong
-                style={{
-                  color:
-                    intersections.length > 0
-                      ? 'var(--mlt-danger, #ff3b30)'
-                      : 'inherit',
-                }}
+                className={cn(intersections.length > 0 && 'text-red-400')}
               >
                 {intersections.length}
               </strong>
@@ -186,56 +154,34 @@ export function IntersectionControl({
           </div>
 
           {intersections.length > 0 && (
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '4px',
-                maxHeight: '130px',
-                overflowY: 'auto',
-              }}
-            >
+            <div className="thin-scrollbar flex max-h-[130px] flex-col gap-1 overflow-y-auto">
               {intersections.map((pt, i) => (
                 <div
                   key={i}
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    padding: '4px 6px',
-                    borderRadius: '6px',
-                    fontSize: '0.72rem',
-                    background: 'rgba(255, 59, 48, 0.08)',
-                  }}
+                  className="flex items-center justify-between rounded-md bg-red-500/10 px-1.5 py-1 text-[0.72rem]"
                 >
-                  <div
-                    style={{ display: 'flex', alignItems: 'center', gap: '5px' }}
-                  >
-                    <span
-                      style={{
-                        width: 6,
-                        height: 6,
-                        borderRadius: '50%',
-                        backgroundColor: '#ff3b30',
-                      }}
-                    />
-                    <span style={{ fontFamily: 'monospace' }} dir="ltr">
+                  <div className="flex items-center gap-1.5">
+                    <span className="size-1.5 rounded-full bg-red-500" />
+                    <span className="font-mono" dir="ltr">
                       [{pt[0].toFixed(4)}, {pt[1].toFixed(4)}]
                     </span>
                   </div>
-                  <div style={{ display: 'flex', gap: '3px' }}>
-                    <button
+                  <div className="flex gap-1">
+                    <Button
                       type="button"
-                      className="mlt-btn mlt-btn-secondary"
+                      variant="secondary"
+                      size="icon-xs"
+                      className="size-5.5 p-0"
                       onClick={() => zoomToPoint(pt)}
-                      style={{ padding: '2px 5px', fontSize: '0.68rem' }}
                       title={t('mapTools.common.zoom')}
                     >
                       <NavigationIcon size={10} />
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       type="button"
-                      className="mlt-btn mlt-btn-outlined"
+                      variant="outline"
+                      size="icon-xs"
+                      className="size-5.5 p-0"
                       onClick={() => {
                         void copyToClipboard(JSON.stringify(pt))
                         toast.success(
@@ -244,40 +190,40 @@ export function IntersectionControl({
                           })
                         )
                       }}
-                      style={{ padding: '2px 5px', fontSize: '0.68rem' }}
                       title={t('mapTools.common.copy')}
                     >
                       <CopyIcon size={10} />
-                    </button>
+                    </Button>
                   </div>
                 </div>
               ))}
             </div>
           )}
 
-          <div style={{ display: 'flex', gap: '6px', marginTop: '4px' }}>
+          <div className="mt-1 flex gap-1.5">
             {totalLines > 0 && (
-              <button
+              <Button
                 type="button"
-                className="mlt-btn mlt-btn-danger"
+                variant="destructive-ghost"
+                size="sm"
                 onClick={clearAll}
-                style={{ fontSize: '0.75rem', padding: '5px 8px' }}
               >
                 <TrashIcon size={12} /> {t('mapTools.common.clear')}
-              </button>
+              </Button>
             )}
             {intersections.length > 0 && (
-              <button
+              <Button
                 type="button"
-                className="mlt-btn mlt-btn-outlined"
+                variant="outline"
+                size="sm"
+                className="flex-1"
                 onClick={() => {
                   void copyToClipboard(JSON.stringify(intersections))
                   toast.success(t('mapTools.intersection.copiedAll'))
                 }}
-                style={{ fontSize: '0.75rem', padding: '5px 8px', flex: 1 }}
               >
                 <CopyIcon size={12} /> {t('mapTools.intersection.copyAll')}
-              </button>
+              </Button>
             )}
           </div>
 

@@ -1,7 +1,18 @@
 import { useTranslation } from 'react-i18next'
+import {
+  Input,
+  Label,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Slider,
+} from '@/shared/components/ui'
 import { useMapTool } from '../context/MapToolContext'
 import { PinIcon } from '../ui/Icons'
 import { Modal } from '../ui/Modal'
+import { ToolIconButton } from '../ui/ToolIconButton'
 import type { DrawControlProps } from './DrawCircleControl'
 import { DrawModalFooter } from './DrawModalFooter'
 import { DrawQuickActions } from './DrawQuickActions'
@@ -41,10 +52,9 @@ export function DrawMarkerControl({
 
   return (
     <>
-      <button
-        type="button"
-        className={`mlt-icon-btn ${isDrawing ? 'mlt-icon-btn-active' : ''}`}
-        title={
+      <ToolIconButton
+        active={isDrawing}
+        tooltip={
           isDrawing
             ? t('mapTools.marker.activeTooltip')
             : t('mapTools.marker.idleTooltip')
@@ -52,7 +62,7 @@ export function DrawMarkerControl({
         onClick={() => setIsDrawing(!isDrawing)}
       >
         <PinIcon size={18} />
-      </button>
+      </ToolIconButton>
 
       <Modal
         open={open}
@@ -71,42 +81,33 @@ export function DrawMarkerControl({
           />
         }
       >
-        <div className="mlt-form-group">
-          <label className="mlt-form-label">
-            {t('mapTools.common.nameLabel')}
-          </label>
-          <input
+        <div className="flex flex-col gap-1.5">
+          <Label>{t('mapTools.common.nameLabel')}</Label>
+          <Input
             type="text"
-            className="mlt-input"
             value={markerData.name}
             onChange={(e) => handlePropertyChange({ name: e.target.value })}
             placeholder={t('mapTools.marker.placeholder')}
           />
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.common.latitude')}
-            </label>
-            <input
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.common.latitude')}</Label>
+            <Input
               type="number"
               step="any"
-              className="mlt-input"
               value={markerData.lat}
               onChange={(e) =>
                 handlePropertyChange({ lat: Number(e.target.value) })
               }
             />
           </div>
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.common.longitude')}
-            </label>
-            <input
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.common.longitude')}</Label>
+            <Input
               type="number"
               step="any"
-              className="mlt-input"
               value={markerData.lon}
               onChange={(e) =>
                 handlePropertyChange({ lon: Number(e.target.value) })
@@ -115,27 +116,23 @@ export function DrawMarkerControl({
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.marker.pinColor')}
-            </label>
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.marker.pinColor')}</Label>
             <input
               type="color"
-              className="mlt-color-picker"
+              className="h-9 w-full cursor-pointer rounded-lg border border-white/15 bg-white/10 p-0.5"
               value={markerData.markerColor}
               onChange={(e) =>
                 handlePropertyChange({ markerColor: e.target.value })
               }
             />
           </div>
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.marker.symbolColor')}
-            </label>
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.marker.symbolColor')}</Label>
             <input
               type="color"
-              className="mlt-color-picker"
+              className="h-9 w-full cursor-pointer rounded-lg border border-white/15 bg-white/10 p-0.5"
               value={markerData.iconColor}
               onChange={(e) =>
                 handlePropertyChange({ iconColor: e.target.value })
@@ -144,51 +141,55 @@ export function DrawMarkerControl({
           </div>
         </div>
 
-        <div className="mlt-form-group">
-          <label className="mlt-form-label">
-            {t('mapTools.marker.symbolIcon')}
-          </label>
-          <select
-            className="mlt-select"
+        <div className="flex flex-col gap-1.5">
+          <Label>{t('mapTools.marker.symbolIcon')}</Label>
+          <Select
             value={markerData.iconType}
-            onChange={(e) => handlePropertyChange({ iconType: e.target.value })}
+            onValueChange={(value) => handlePropertyChange({ iconType: value })}
           >
-            <option value="star">{t('mapTools.marker.icons.star')}</option>
-            <option value="circle">{t('mapTools.marker.icons.circle')}</option>
-            <option value="square">{t('mapTools.marker.icons.square')}</option>
-            <option value="pin">{t('mapTools.marker.icons.pin')}</option>
-          </select>
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="star">{t('mapTools.marker.icons.star')}</SelectItem>
+              <SelectItem value="circle">
+                {t('mapTools.marker.icons.circle')}
+              </SelectItem>
+              <SelectItem value="square">
+                {t('mapTools.marker.icons.square')}
+              </SelectItem>
+              <SelectItem value="pin">{t('mapTools.marker.icons.pin')}</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
+        <div className="grid grid-cols-2 gap-3">
+          <div className="flex flex-col gap-2">
+            <Label>
               {t('mapTools.marker.sizeLabel', { size: markerData.size })}
-            </label>
-            <input
-              type="range"
-              className="mlt-slider"
+            </Label>
+            <Slider
               min={20}
               max={64}
-              value={markerData.size}
-              onChange={(e) =>
-                handlePropertyChange({ size: Number(e.target.value) })
-              }
+              step={1}
+              value={[markerData.size]}
+              onValueChange={([val]) => {
+                if (val !== undefined) handlePropertyChange({ size: val })
+              }}
             />
           </div>
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
+          <div className="flex flex-col gap-2">
+            <Label>
               {t('mapTools.common.opacity', { value: markerData.opacity })}
-            </label>
-            <input
-              type="range"
-              className="mlt-slider"
+            </Label>
+            <Slider
               min={10}
               max={100}
-              value={markerData.opacity}
-              onChange={(e) =>
-                handlePropertyChange({ opacity: Number(e.target.value) })
-              }
+              step={1}
+              value={[markerData.opacity]}
+              onValueChange={([val]) => {
+                if (val !== undefined) handlePropertyChange({ opacity: val })
+              }}
             />
           </div>
         </div>

@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next'
+import { Input, Label, Slider } from '@/shared/components/ui'
 import { useMapTool } from '../context/MapToolContext'
 import { CheckIcon, LineIcon } from '../ui/Icons'
 import { Modal } from '../ui/Modal'
+import { ToolIconButton } from '../ui/ToolIconButton'
 import type { DrawControlProps } from './DrawCircleControl'
 import { DrawModalFooter } from './DrawModalFooter'
 import { DrawQuickActions } from './DrawQuickActions'
@@ -43,35 +45,27 @@ export function DrawLineControl({
 
   return (
     <>
-      <button
-        type="button"
-        className={`mlt-icon-btn ${isDrawingLine ? 'mlt-icon-btn-active' : ''}`}
+      <ToolIconButton
+        active={isDrawingLine}
         onClick={() => setIsDrawingLine(!isDrawingLine)}
-        title={
+        tooltip={
           isDrawingLine
             ? t('mapTools.line.activeTooltip')
             : t('mapTools.line.idleTooltip')
         }
       >
         <LineIcon size={18} />
-      </button>
+      </ToolIconButton>
 
       {isDrawingLine && hasEnoughPoints && (
-        <button
-          type="button"
-          className="mlt-icon-btn"
+        <ToolIconButton
+          compact
           onClick={handleFinishDrawing}
-          title={t('mapTools.line.finishTooltip')}
-          style={{
-            width: 32,
-            height: 32,
-            backgroundColor: '#10b981',
-            color: '#ffffff',
-            boxShadow: '0 2px 6px rgba(16, 185, 129, 0.4)',
-          }}
+          tooltip={t('mapTools.line.finishTooltip')}
+          className="bg-emerald-500 text-white shadow-[0_2px_6px_rgba(16,185,129,0.4)] hover:bg-emerald-600 hover:text-white"
         >
           <CheckIcon size={16} />
-        </button>
+        </ToolIconButton>
       )}
 
       <Modal
@@ -91,13 +85,10 @@ export function DrawLineControl({
           />
         }
       >
-        <div className="mlt-form-group">
-          <label className="mlt-form-label">
-            {t('mapTools.common.nameLabel')}
-          </label>
-          <input
+        <div className="flex flex-col gap-1.5">
+          <Label>{t('mapTools.common.nameLabel')}</Label>
+          <Input
             type="text"
-            className="mlt-input"
             value={lineData.name}
             onChange={(e) => handlePropertyChange({ name: e.target.value })}
             placeholder={t('mapTools.line.placeholder')}
@@ -105,26 +96,17 @@ export function DrawLineControl({
         </div>
 
         {lineData.distanceKm !== undefined && (
-          <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#2563eb' }}>
+          <div className="text-[0.85rem] font-semibold text-sky-400">
             {t('mapTools.line.totalLength', { distance: lineData.distanceKm })}
           </div>
         )}
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '12px',
-            alignItems: 'center',
-          }}
-        >
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.line.lineColor')}
-            </label>
+        <div className="grid grid-cols-2 items-center gap-3">
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.line.lineColor')}</Label>
             <input
               type="color"
-              className="mlt-color-picker"
+              className="h-9 w-full cursor-pointer rounded-lg border border-white/15 bg-white/10 p-0.5"
               value={lineData.lineColor}
               onChange={(e) =>
                 handlePropertyChange({ lineColor: e.target.value })
@@ -132,36 +114,34 @@ export function DrawLineControl({
             />
           </div>
 
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
+          <div className="flex flex-col gap-2">
+            <Label>
               {t('mapTools.line.widthLabel', { width: lineData.lineWidth })}
-            </label>
-            <input
-              type="range"
-              className="mlt-slider"
+            </Label>
+            <Slider
               min={1}
               max={16}
-              value={lineData.lineWidth}
-              onChange={(e) =>
-                handlePropertyChange({ lineWidth: Number(e.target.value) })
-              }
+              step={1}
+              value={[lineData.lineWidth]}
+              onValueChange={([val]) => {
+                if (val !== undefined) handlePropertyChange({ lineWidth: val })
+              }}
             />
           </div>
         </div>
 
-        <div className="mlt-form-group">
-          <label className="mlt-form-label">
+        <div className="flex flex-col gap-2">
+          <Label>
             {t('mapTools.common.opacity', { value: lineData.opacity })}
-          </label>
-          <input
-            type="range"
-            className="mlt-slider"
+          </Label>
+          <Slider
             min={10}
             max={100}
-            value={lineData.opacity}
-            onChange={(e) =>
-              handlePropertyChange({ opacity: Number(e.target.value) })
-            }
+            step={1}
+            value={[lineData.opacity]}
+            onValueChange={([val]) => {
+              if (val !== undefined) handlePropertyChange({ opacity: val })
+            }}
           />
         </div>
 

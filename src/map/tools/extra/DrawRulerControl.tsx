@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/shared/components/ui'
 import { useMapTool } from '../context/MapToolContext'
 import type { DrawControlProps } from '../draw/DrawCircleControl'
 import { DrawQuickActions } from '../draw/DrawQuickActions'
 import { CheckIcon, RulerIcon, TrashIcon } from '../ui/Icons'
 import { Modal } from '../ui/Modal'
+import { ToolIconButton } from '../ui/ToolIconButton'
 import { useRulerDraw } from './useRulerDraw'
 
 export function DrawRulerControl({
@@ -30,35 +32,27 @@ export function DrawRulerControl({
 
   return (
     <>
-      <button
-        type="button"
-        className={`mlt-icon-btn ${isRulerMode ? 'mlt-icon-btn-active' : ''}`}
+      <ToolIconButton
+        active={isRulerMode}
         onClick={() => setIsRulerMode(!isRulerMode)}
-        title={
+        tooltip={
           isRulerMode
             ? t('mapTools.ruler.activeTooltip')
             : t('mapTools.ruler.idleTooltip')
         }
       >
         <RulerIcon size={18} />
-      </button>
+      </ToolIconButton>
 
       {isRulerMode && hasEnoughPoints && (
-        <button
-          type="button"
-          className="mlt-icon-btn"
+        <ToolIconButton
+          compact
           onClick={finishMeasurement}
-          title={t('mapTools.ruler.finishTooltip')}
-          style={{
-            width: 32,
-            height: 32,
-            backgroundColor: '#10b981',
-            color: '#ffffff',
-            boxShadow: '0 2px 6px rgba(16, 185, 129, 0.4)',
-          }}
+          tooltip={t('mapTools.ruler.finishTooltip')}
+          className="bg-emerald-500 text-white shadow-[0_2px_6px_rgba(16,185,129,0.4)] hover:bg-emerald-600 hover:text-white"
         >
           <CheckIcon size={16} />
-        </button>
+        </ToolIconButton>
       )}
 
       <Modal
@@ -67,35 +61,24 @@ export function DrawRulerControl({
         title={t('mapTools.ruler.title')}
         footer={
           <>
-            <button
+            <Button
               type="button"
-              className="mlt-btn mlt-btn-danger"
+              variant="destructive-ghost"
+              className="me-auto"
               onClick={clearRuler}
-              style={{ marginInlineEnd: 'auto' }}
             >
               <TrashIcon size={14} /> {t('mapTools.common.clear')}
-            </button>
-            <button
-              type="button"
-              className="mlt-btn mlt-btn-primary"
-              onClick={() => setOpen(false)}
-            >
+            </Button>
+            <Button type="button" onClick={() => setOpen(false)}>
               {t('mapTools.common.close')}
-            </button>
+            </Button>
           </>
         }
       >
-        <div
-          style={{
-            fontSize: '1.5rem',
-            fontWeight: 700,
-            color: '#2563eb',
-            marginBottom: '4px',
-          }}
-        >
+        <div className="mb-1 text-2xl font-bold text-sky-400">
           {totalKm} {t('mapTools.common.km')}
         </div>
-        <div style={{ fontSize: '0.8rem', color: 'var(--mlt-text-muted)' }}>
+        <div className="text-[0.8rem] text-muted-foreground">
           {t('mapTools.ruler.pointsMeasured', {
             count: coordinatesRef.current.length,
           })}

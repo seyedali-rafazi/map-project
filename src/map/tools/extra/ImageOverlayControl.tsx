@@ -1,12 +1,15 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from '../../../shared/components/ui/Toast'
+import { Button, Label, Separator, Slider } from '@/shared/components/ui'
+import { toast } from '@/shared/components/ui/Toast'
+import { cn } from '@/shared/lib/utils'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import { useLayerVisibility } from '../context/LayerVisibilityContext'
 import type { ExtraAction, ToolItemConfig } from '../types/mapTools.types'
 import { ImageIcon, TrashIcon, TuneIcon } from '../ui/Icons'
 import { MapMarker } from '../ui/MapMarker'
 import { Popover } from '../ui/Popover'
+import { ToolIconButton } from '../ui/ToolIconButton'
 import { ImageOverlayModal } from './ImageOverlayModal'
 
 interface ImageOverlayItem {
@@ -106,14 +109,13 @@ export function ImageOverlayControl(_props: ImageOverlayControlProps) {
 
   return (
     <>
-      <button
-        type="button"
-        className={`mlt-icon-btn ${menuAnchor ? 'mlt-icon-btn-active' : ''}`}
+      <ToolIconButton
+        active={Boolean(menuAnchor)}
         onClick={(e) => setMenuAnchor(menuAnchor ? null : e.currentTarget)}
-        title={t('mapTools.imageOverlay.tooltip')}
+        tooltip={t('mapTools.imageOverlay.tooltip')}
       >
         <ImageIcon size={18} />
-      </button>
+      </ToolIconButton>
 
       <Popover
         open={Boolean(menuAnchor)}
@@ -121,154 +123,117 @@ export function ImageOverlayControl(_props: ImageOverlayControlProps) {
         onClose={() => setMenuAnchor(null)}
         width={260}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}
-          >
-            <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>
+        <div className="flex flex-col gap-2.5">
+          <div className="flex items-center justify-between">
+            <span className="text-[0.9rem] font-bold">
               {t('mapTools.imageOverlay.title')}
             </span>
-            <button
+            <Button
               type="button"
-              className="mlt-btn mlt-btn-primary"
+              size="xs"
               onClick={() => {
                 setModalOpen(true)
                 setMenuAnchor(null)
               }}
-              style={{ fontSize: '0.75rem', padding: '3px 8px' }}
             >
               {t('mapTools.imageOverlay.add')}
-            </button>
+            </Button>
           </div>
 
           {images.length === 0 ? (
-            <div style={{ fontSize: '0.8rem', color: 'var(--mlt-text-muted)' }}>
+            <div className="text-[0.8rem] text-muted-foreground">
               {t('mapTools.imageOverlay.empty')}
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <div className="flex flex-col gap-1">
               {images.map((img) => (
                 <div
                   key={img.id}
                   onClick={() => setActiveImageId(img.id)}
-                  style={{
-                    padding: '6px 8px',
-                    borderRadius: '6px',
-                    cursor: 'pointer',
-                    backgroundColor:
-                      activeImageId === img.id
-                        ? 'rgba(0, 122, 255, 0.12)'
-                        : 'transparent',
-                    border:
-                      activeImageId === img.id
-                        ? '1px solid #007aff'
-                        : '1px solid transparent',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                  }}
+                  className={cn(
+                    'flex cursor-pointer items-center justify-between rounded-md border px-2 py-1.5 transition-colors',
+                    activeImageId === img.id
+                      ? 'border-sky-500 bg-sky-500/12'
+                      : 'border-transparent hover:bg-white/6'
+                  )}
                 >
-                  <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>
+                  <span className="text-[0.8rem] font-semibold">
                     {img.name}
                   </span>
-                  <TuneIcon size={14} style={{ color: 'var(--mlt-text-muted)' }} />
+                  <TuneIcon size={14} className="text-muted-foreground" />
                 </div>
               ))}
             </div>
           )}
 
           {activeImage && (
-            <div
-              style={{
-                marginTop: '6px',
-                paddingTop: '8px',
-                borderTop: '1px solid var(--mlt-border)',
-              }}
-            >
-              <div
-                style={{
-                  fontSize: '0.75rem',
-                  fontWeight: 600,
-                  marginBottom: '6px',
-                }}
-              >
+            <div className="mt-1 flex flex-col gap-3 pt-2">
+              <Separator className="bg-border" />
+              <div className="text-xs font-semibold">
                 {t('mapTools.imageOverlay.adjust', { name: activeImage.name })}
               </div>
 
-              <div className="mlt-form-group">
-                <label className="mlt-form-label">
+              <div className="flex flex-col gap-2">
+                <Label>
                   {t('mapTools.imageOverlay.scale', {
                     scale: activeImage.scale.toFixed(1),
                   })}
-                </label>
-                <input
-                  type="range"
-                  className="mlt-slider"
+                </Label>
+                <Slider
                   min={0.2}
                   max={5}
                   step={0.1}
-                  value={activeImage.scale}
-                  onChange={(e) =>
-                    updateActiveImage('scale', Number(e.target.value))
-                  }
+                  value={[activeImage.scale]}
+                  onValueChange={([val]) => {
+                    if (val !== undefined) updateActiveImage('scale', val)
+                  }}
                 />
               </div>
 
-              <div className="mlt-form-group">
-                <label className="mlt-form-label">
+              <div className="flex flex-col gap-2">
+                <Label>
                   {t('mapTools.imageOverlay.rotation', {
                     deg: activeImage.rotation,
                   })}
-                </label>
-                <input
-                  type="range"
-                  className="mlt-slider"
+                </Label>
+                <Slider
                   min={-180}
                   max={180}
-                  value={activeImage.rotation}
-                  onChange={(e) =>
-                    updateActiveImage('rotation', Number(e.target.value))
-                  }
+                  step={1}
+                  value={[activeImage.rotation]}
+                  onValueChange={([val]) => {
+                    if (val !== undefined) updateActiveImage('rotation', val)
+                  }}
                 />
               </div>
 
-              <div className="mlt-form-group">
-                <label className="mlt-form-label">
+              <div className="flex flex-col gap-2">
+                <Label>
                   {t('mapTools.common.opacity', {
                     value: (activeImage.opacity * 100).toFixed(0),
                   })}
-                </label>
-                <input
-                  type="range"
-                  className="mlt-slider"
+                </Label>
+                <Slider
                   min={0.1}
                   max={1}
                   step={0.05}
-                  value={activeImage.opacity}
-                  onChange={(e) =>
-                    updateActiveImage('opacity', Number(e.target.value))
-                  }
+                  value={[activeImage.opacity]}
+                  onValueChange={([val]) => {
+                    if (val !== undefined) updateActiveImage('opacity', val)
+                  }}
                 />
               </div>
 
-              <button
+              <Button
                 type="button"
-                className="mlt-btn mlt-btn-danger"
+                variant="destructive-ghost"
+                size="sm"
+                className="w-full"
                 onClick={removeActiveImage}
-                style={{
-                  width: '100%',
-                  marginTop: '8px',
-                  justifyContent: 'center',
-                  fontSize: '0.75rem',
-                }}
               >
                 <TrashIcon size={13} />{' '}
                 {t('mapTools.imageOverlay.deleteOverlay')}
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -294,28 +259,21 @@ export function ImageOverlayControl(_props: ImageOverlayControlProps) {
           >
             <div
               onClick={() => setActiveImageId(image.id)}
-              style={{
-                cursor: 'grab',
-                outline:
-                  activeImageId === image.id
-                    ? '2px solid #007aff'
-                    : '1px dashed rgba(255,255,255,0.6)',
-                borderRadius: '4px',
-                display: 'inline-block',
-              }}
+              className={cn(
+                'inline-block cursor-grab rounded',
+                activeImageId === image.id
+                  ? 'outline-2 outline-sky-500'
+                  : 'outline-1 outline-dashed outline-white/60'
+              )}
             >
               <img
                 src={image.src}
                 alt={image.name}
                 draggable={false}
+                className="pointer-events-auto block w-[240px] origin-center transition-[transform,opacity] duration-100"
                 style={{
-                  width: '240px',
-                  display: 'block',
                   transform: `scale(${image.scale}) rotate(${image.rotation}deg)`,
                   opacity: image.opacity,
-                  pointerEvents: 'auto',
-                  transformOrigin: 'center center',
-                  transition: 'transform 0.1s ease, opacity 0.1s ease',
                 }}
               />
             </div>

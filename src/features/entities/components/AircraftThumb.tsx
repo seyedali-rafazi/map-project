@@ -1,9 +1,9 @@
-import { getAircraftVisual } from '../../../map/layers/aircraft/getAircraftVisual'
+import { getAircraftVisual } from '@/map/layers/aircraft/getAircraftVisual'
 import {
   AIRCRAFT_ATLAS_URL,
   getAircraftIconMapping,
   resolveAircraftIconId,
-} from '../../../shared/lib/resolveAircraftIcon'
+} from '@/shared/lib/resolveAircraftIcon'
 
 export interface AircraftThumbProps {
   aircraftType: string
@@ -25,12 +25,15 @@ export function AircraftThumb({
   const scale = frame ? displaySize / frame.width : 1
 
   return (
-    <div className="ase-thumb-root" style={{ background: visual.gradient }}>
-      <div className="ase-thumb-glow" />
+    <div
+      className="absolute inset-0 overflow-hidden"
+      style={{ background: visual.gradient }}
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_22%,rgba(255,255,255,0.22),transparent_55%)]" />
       {frame && (
         <div
           aria-hidden
-          className="ase-thumb-sprite-wrap"
+          className="absolute right-2.5 bottom-2 -rotate-[28deg] overflow-hidden opacity-95 drop-shadow-[0_6px_10px_rgba(0,0,0,0.35)]"
           style={{ width: displaySize, height: displaySize }}
         >
           <div

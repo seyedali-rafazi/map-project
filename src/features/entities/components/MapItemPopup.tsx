@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import type { Map as MapLibreMap } from 'maplibre-gl'
-import { useAppDispatch, useAppSelector } from '../../../app/store/hooks'
+import { useAppDispatch, useAppSelector } from '@/app/store/hooks'
+import { Card } from '@/shared/components/ui'
 import type {
   AircraftEntity,
   AirportEntity,
   MaritimeTowerEntity,
   ShipEntity,
-} from '../../../shared/types/entities'
+} from '@/shared/types/entities'
 import { useEntityDetailQuery } from '../api/entities.queries'
 import { useEntityLookup } from '../hooks/useEntityLookup'
 import { selectSelectedEntity } from '../store/entitiesUiSelectors'
@@ -79,7 +80,7 @@ export function MapItemPopup({ map }: MapItemPopupProps) {
 
   return (
     <div
-      className="ase-popup-shell"
+      className="pointer-events-auto absolute z-[15]"
       style={{
         left: screenPos.left,
         top: screenPos.top,
@@ -88,7 +89,7 @@ export function MapItemPopup({ map }: MapItemPopupProps) {
       }}
       onClick={(e) => e.stopPropagation()}
     >
-      <div className="ase-popup-card">
+      <Card className="overflow-hidden border-white/10 bg-[#1d1f20] text-white/92 shadow-[0_8px_32px_rgba(0,0,0,0.45)] animate-in fade-in-0 zoom-in-95 duration-150">
         {selectedEntity.category === 'aircrafts' && (
           <AircraftPopupContent
             aircraft={activeData as AircraftEntity}
@@ -113,7 +114,7 @@ export function MapItemPopup({ map }: MapItemPopupProps) {
             onClose={handleClose}
           />
         )}
-      </div>
+      </Card>
     </div>
   )
 }

@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next'
 import {
   COORDINATE_FORMATS,
   type CoordinateFormat,
-} from '../../../map/utils/coordinateFormats'
+} from '@/map/utils/coordinateFormats'
+import { Button, Card, Label, Switch } from '@/shared/components/ui'
+import { cn } from '@/shared/lib/utils'
 
 export interface MapDisplayCardProps {
   coordinateFormat: CoordinateFormat
@@ -50,65 +52,62 @@ export function MapDisplayCard({
   ]
 
   return (
-    <div className="ase-accordion-card ase-lang-card">
-      <div className="ase-lang-header">
-        <span className="ase-accordion-title-group">
-          <span className="ase-accordion-icon">
+    <Card className="flex flex-col gap-2.5 px-3.5 py-3">
+      <div className="flex items-center justify-between">
+        <span className="flex items-center gap-2.5">
+          <span className="inline-flex items-center justify-center text-primary">
             <SlidersHorizontal size={17} />
           </span>
-          <span className="ase-accordion-title">
+          <span className="text-[0.88rem] font-medium text-foreground/95">
             {t('settings.mapDisplay.title')}
           </span>
         </span>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <span className="drawer-switch-text" style={{ fontSize: '0.75rem' }}>
+      <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-1.5">
+          <span className="text-xs font-medium text-muted-foreground">
             {t('settings.mapDisplay.coordinateFormat')}
           </span>
           <div
-            className="ase-lang-options"
-            style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}
+            className="grid grid-cols-4 gap-1.5"
             role="group"
             aria-label={t('settings.mapDisplay.coordinateFormat')}
           >
             {COORDINATE_FORMATS.map((fmt) => (
-              <button
+              <Button
                 key={fmt}
                 type="button"
-                className={`ase-lang-option ${coordinateFormat === fmt ? 'is-active' : ''}`}
+                variant="outline"
+                size="xs"
+                className={cn(
+                  'h-auto rounded-lg border-white/10 bg-white/[0.03] px-1 py-1.5 text-[0.72rem] font-medium text-[var(--rail-text)] hover:bg-white/[0.07] hover:text-slate-100',
+                  coordinateFormat === fmt &&
+                    'border-[var(--rail-accent-border)] bg-[var(--rail-accent-bg)] font-semibold text-[var(--rail-accent)] hover:bg-[var(--rail-accent-bg)] hover:text-[var(--rail-accent)]'
+                )}
                 onClick={() => onCoordinateFormatChange(fmt)}
                 aria-pressed={coordinateFormat === fmt}
-                style={{ fontSize: '0.72rem', padding: '6px 4px' }}
               >
                 {fmt}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+        <div className="flex flex-col gap-2.5 pt-0.5">
           {toggleRows.map((row) => (
-            <label
+            <Label
               key={row.id}
-              className="drawer-switch-label"
-              style={{ justifyContent: 'space-between', width: '100%' }}
+              className="flex w-full cursor-pointer items-center justify-between gap-2.5"
             >
-              <span className="drawer-switch-text">{row.label}</span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={row.checked}
-                className={`drawer-switch ${row.checked ? 'is-on' : ''}`}
-                onClick={row.onToggle}
-              >
-                <span className="drawer-switch-thumb" />
-              </button>
-            </label>
+              <span className="text-[0.8rem] font-medium text-muted-foreground">
+                {row.label}
+              </span>
+              <Switch checked={row.checked} onCheckedChange={row.onToggle} />
+            </Label>
           ))}
         </div>
       </div>
-    </div>
+    </Card>
   )
 }

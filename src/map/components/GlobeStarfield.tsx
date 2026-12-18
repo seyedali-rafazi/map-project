@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import { cn } from '@/shared/lib/utils'
 
 interface StarDef {
   x: number
@@ -59,11 +60,14 @@ export const GlobeStarfield = memo(function GlobeStarfield({
 }: GlobeStarfieldProps) {
   return (
     <div
-      className={`globe-starfield ${visible ? 'is-visible' : ''}`}
+      className={cn(
+        'pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(28,76,138,0.22)_0%,rgba(6,16,33,0.55)_56%,rgba(2,6,13,0.92)_100%)] transition-opacity duration-400',
+        visible ? 'opacity-100' : 'opacity-0'
+      )}
       aria-hidden="true"
     >
       <svg
-        className="globe-starfield-svg"
+        className="block h-full w-full"
         viewBox="0 0 1920 1080"
         preserveAspectRatio="xMidYMid slice"
       >

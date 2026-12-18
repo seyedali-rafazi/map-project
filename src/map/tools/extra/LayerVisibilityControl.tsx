@@ -1,6 +1,8 @@
 import { useState, type MouseEvent } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Button, Checkbox, Separator } from '@/shared/components/ui'
+import { cn } from '@/shared/lib/utils'
 import { useLayerVisibility } from '../context/LayerVisibilityContext'
 import type { VisibilityToolKey } from '../types/mapTools.types'
 import {
@@ -17,6 +19,7 @@ import {
   SplitIcon,
 } from '../ui/Icons'
 import { Popover } from '../ui/Popover'
+import { ToolIconButton } from '../ui/ToolIconButton'
 
 interface VisibilityLayerItem {
   id: VisibilityToolKey
@@ -57,15 +60,14 @@ export function LayerVisibilityControl({
 
   return (
     <>
-      <button
-        type="button"
-        className={`mlt-icon-btn ${open ? 'mlt-icon-btn-active' : ''}`}
+      <ToolIconButton
+        active={open}
         style={{ width: buttonSize, height: buttonSize }}
         onClick={handleClick}
-        title={t('mapTools.layerVisibility.tooltip')}
+        tooltip={t('mapTools.layerVisibility.tooltip')}
       >
         {allVisible ? <EyeIcon size={18} /> : <EyeOffIcon size={18} />}
-      </button>
+      </ToolIconButton>
 
       <Popover
         open={open}
@@ -73,32 +75,26 @@ export function LayerVisibilityControl({
         onClose={() => setAnchorEl(null)}
         width={250}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}
-          >
-            <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>
+        <div className="flex flex-col gap-2.5">
+          <div className="flex items-center justify-between">
+            <span className="text-[0.9rem] font-bold">
               {t('mapTools.layerVisibility.title')}
             </span>
-            <button
+            <Button
               type="button"
-              className="mlt-btn mlt-btn-secondary"
+              variant="secondary"
+              size="xs"
               onClick={() => setAllVisibility(!allVisible)}
-              style={{ fontSize: '0.7rem', padding: '2px 6px' }}
             >
               {allVisible
                 ? t('mapTools.common.hideAll')
                 : t('mapTools.common.showAll')}
-            </button>
+            </Button>
           </div>
 
-          <div className="mlt-popover-divider" />
+          <Separator className="bg-border" />
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          <div className="flex flex-col gap-1">
             {LAYER_ITEMS.map((item) => {
               const Icon = item.icon
               const isVisible = visibility[item.id] ?? true
@@ -106,41 +102,29 @@ export function LayerVisibilityControl({
               return (
                 <div
                   key={item.id}
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    padding: '6px 8px',
-                    borderRadius: '6px',
-                    cursor: 'pointer',
-                  }}
+                  className="flex cursor-pointer items-center justify-between rounded-md px-2 py-1.5 transition-colors hover:bg-white/6"
                   onClick={() => toggleToolVisibility(item.id)}
                 >
-                  <div
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
-                  >
+                  <div className="flex items-center gap-2">
                     <Icon
                       size={16}
-                      style={{
-                        color: isVisible ? '#2563eb' : 'var(--mlt-text-muted)',
-                      }}
+                      className={cn(
+                        isVisible ? 'text-blue-500' : 'text-muted-foreground'
+                      )}
                     />
                     <span
-                      style={{
-                        fontSize: '0.82rem',
-                        color: isVisible
-                          ? 'var(--mlt-text)'
-                          : 'var(--mlt-text-muted)',
-                      }}
+                      className={cn(
+                        'text-[0.82rem]',
+                        isVisible ? 'text-foreground' : 'text-muted-foreground'
+                      )}
                     >
                       {t(item.labelKey)}
                     </span>
                   </div>
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     checked={isVisible}
-                    onChange={() => {}}
-                    style={{ cursor: 'pointer', accentColor: '#2563eb' }}
+                    onCheckedChange={() => toggleToolVisibility(item.id)}
+                    onClick={(e) => e.stopPropagation()}
                   />
                 </div>
               )

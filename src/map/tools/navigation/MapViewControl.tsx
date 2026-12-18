@@ -1,9 +1,11 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Keyboard } from 'lucide-react'
-import { toast } from '../../../shared/components/ui/Toast'
-import { isDarkColor } from '../../../shared/utils/color'
+import { toast } from '@/shared/components/ui/Toast'
+import { cn } from '@/shared/lib/utils'
+import { isDarkColor } from '@/shared/utils/color'
 import { FullscreenExitIcon, FullscreenIcon } from '../ui/Icons'
+import { ToolIconButton } from '../ui/ToolIconButton'
 
 export interface MapViewControlProps {
   backgroundColor?: string
@@ -53,36 +55,36 @@ export function MapViewControl({
 
   return (
     <div
-      className={`mlt-panel mlt-view-control ${isDark ? 'mlt-dark' : ''} ${className}`.trim()}
+      className={cn(
+        'flex w-fit flex-col items-center gap-[3px] rounded-[10px] border p-1 backdrop-blur-xl',
+        isDark
+          ? 'border-white/14 text-slate-100 shadow-[0_6px_20px_rgba(0,0,0,0.36)]'
+          : 'border-white/45 bg-white/92 text-slate-900 shadow-[0_8px_30px_rgba(0,0,0,0.14)]',
+        className
+      )}
       style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        padding: '4px',
-        gap: '3px',
-        width: 'fit-content',
         ...(backgroundColor ? { background: backgroundColor } : {}),
         ...style,
       }}
     >
       {onOpenShortcuts && (
-        <button
-          type="button"
-          className="mlt-icon-btn"
-          style={{ width: 32, height: 32 }}
+        <ToolIconButton
+          compact
+          light={!isDark}
+          tooltipSide="left"
           onClick={onOpenShortcuts}
-          title={t('mapTools.viewControl.keyboardShortcuts')}
-          aria-label={t('mapTools.viewControl.keyboardShortcuts')}
+          tooltip={t('mapTools.viewControl.keyboardShortcuts')}
         >
           <Keyboard size={16} />
-        </button>
+        </ToolIconButton>
       )}
-      <button
-        type="button"
-        className={`mlt-icon-btn ${isFullscreen ? 'mlt-icon-btn-active' : ''}`}
-        style={{ width: 32, height: 32 }}
+      <ToolIconButton
+        compact
+        light={!isDark}
+        tooltipSide="left"
+        active={isFullscreen}
         onClick={toggleFullscreen}
-        title={
+        tooltip={
           isFullscreen
             ? t('mapTools.viewControl.exitFullscreen')
             : t('mapTools.viewControl.enterFullscreen')
@@ -93,7 +95,7 @@ export function MapViewControl({
         ) : (
           <FullscreenIcon size={16} />
         )}
-      </button>
+      </ToolIconButton>
     </div>
   )
 }

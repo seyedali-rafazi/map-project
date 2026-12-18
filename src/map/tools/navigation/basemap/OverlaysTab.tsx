@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next'
+import { Checkbox, Slider } from '@/shared/components/ui'
+import { cn } from '@/shared/lib/utils'
 import type { MapOverlayDefinition } from '../../../layers/weather/weatherOverlays'
 
 export interface OverlaysTabProps {
@@ -20,16 +22,7 @@ export function OverlaysTab({
 }: OverlaysTabProps) {
   const { t } = useTranslation()
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '7px',
-        maxHeight: 340,
-        overflowY: 'auto',
-        paddingRight: '2px',
-      }}
-    >
+    <div className="thin-scrollbar flex max-h-[340px] flex-col gap-[7px] overflow-y-auto pe-0.5">
       {overlays.map((ov) => {
         const isChecked = activeOverlayIds.includes(ov.id)
         const opacity = overlayOpacities[ov.id] ?? 1
@@ -37,117 +30,61 @@ export function OverlaysTab({
         return (
           <div
             key={ov.id}
-            className={`mlt-overlay-row ${isChecked ? 'active' : ''}`}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '6px',
-              padding: '8px',
-              borderRadius: '8px',
-              border: isChecked
-                ? '1px solid rgba(37, 99, 235, 0.4)'
-                : '1px solid var(--mlt-border)',
-              backgroundColor: isChecked
-                ? 'rgba(37, 99, 235, 0.04)'
-                : 'transparent',
-              transition: 'all 0.15s ease',
-            }}
+            className={cn(
+              'flex flex-col gap-1.5 rounded-lg border p-2 transition-all',
+              isDark ? 'border-white/12' : 'border-black/10',
+              isChecked &&
+                (isDark
+                  ? 'border-blue-500/50 bg-blue-500/12'
+                  : 'border-blue-600/40 bg-blue-600/5')
+            )}
           >
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                cursor: 'pointer',
-              }}
+              className="flex cursor-pointer items-center justify-between gap-2"
               onClick={() => onToggleOverlay(ov)}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div className="flex items-center gap-2">
                 {ov.icon}
                 <div>
                   <div
-                    style={{
-                      fontSize: '0.82rem',
-                      fontWeight: isChecked ? 600 : 500,
-                      color: isChecked
-                        ? isDark
-                          ? '#f8fafc'
-                          : '#2563eb'
-                        : 'var(--mlt-text)',
-                    }}
+                    className={cn(
+                      'text-[0.82rem]',
+                      isChecked ? 'font-semibold' : 'font-medium',
+                      isChecked && !isDark && 'text-blue-600'
+                    )}
                   >
                     {ov.name}
                   </div>
                   {ov.description && (
-                    <div
-                      style={{
-                        fontSize: '0.7rem',
-                        color: isDark
-                          ? 'rgba(226, 232, 240, 0.72)'
-                          : 'var(--mlt-text-muted)',
-                      }}
-                    >
+                    <div className="text-[0.7rem] text-muted-foreground">
                       {ov.description}
                     </div>
                   )}
                 </div>
               </div>
 
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={isChecked}
-                onChange={() => {}}
-                style={{
-                  cursor: 'pointer',
-                  accentColor: '#2563eb',
-                  width: 16,
-                  height: 16,
-                }}
+                onCheckedChange={() => onToggleOverlay(ov)}
+                onClick={(e) => e.stopPropagation()}
               />
             </div>
 
             {isChecked && (
               <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '6px',
-                  paddingTop: '5px',
-                  borderTop: '1px dashed var(--mlt-border)',
-                }}
+                className="flex flex-col gap-1.5 border-t border-dashed border-border pt-1.5"
                 onClick={(e) => e.stopPropagation()}
               >
                 {Array.isArray(ov.legend) && ov.legend.length > 0 && (
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      flexWrap: 'wrap',
-                      gap: '6px',
-                    }}
-                  >
+                  <div className="flex flex-wrap items-center gap-1.5">
                     {ov.legend.map((stop, idx) => (
                       <span
                         key={`${ov.id}-leg-${idx}`}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px',
-                          fontSize: '0.66rem',
-                          color: isDark
-                            ? 'rgba(226, 232, 240, 0.82)'
-                            : 'var(--mlt-text-muted)',
-                        }}
+                        className="inline-flex items-center gap-1 text-[0.66rem] text-muted-foreground"
                       >
                         <span
-                          style={{
-                            width: 8,
-                            height: 8,
-                            borderRadius: '2px',
-                            backgroundColor: stop.color,
-                            border: '1px solid rgba(255,255,255,0.22)',
-                            flexShrink: 0,
-                          }}
+                          className="size-2 shrink-0 rounded-[2px] border border-white/22"
+                          style={{ backgroundColor: stop.color }}
                         />
                         {stop.label}
                       </span>
@@ -155,40 +92,24 @@ export function OverlaysTab({
                   </div>
                 )}
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span
-                    style={{
-                      fontSize: '0.7rem',
-                      color: 'var(--mlt-text-muted)',
-                      minWidth: 42,
-                    }}
-                  >
+                <div className="flex items-center gap-2">
+                  <span className="min-w-[42px] text-[0.7rem] text-muted-foreground">
                     {t('mapTools.common.opacityLabel')}
                   </span>
-                  <input
-                    type="range"
-                    min="0"
-                    max="1"
-                    step="0.05"
-                    value={opacity}
-                    onChange={(e) =>
-                      onOpacityChange(ov.id, parseFloat(e.target.value))
-                    }
-                    style={{
-                      flex: 1,
-                      cursor: 'pointer',
-                      accentColor: '#2563eb',
-                      height: '4px',
+                  <Slider
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={[opacity]}
+                    onValueChange={([val]) => {
+                      if (val !== undefined) onOpacityChange(ov.id, val)
                     }}
+                    className="flex-1"
+                    trackClassName="h-1 bg-white/20"
+                    rangeClassName="bg-blue-500"
+                    thumbClassName="size-3.5 bg-blue-500"
                   />
-                  <span
-                    style={{
-                      fontSize: '0.7rem',
-                      color: 'var(--mlt-text-muted)',
-                      minWidth: 32,
-                      textAlign: 'right',
-                    }}
-                  >
+                  <span className="min-w-8 text-end text-[0.7rem] tabular-nums text-muted-foreground">
                     {Math.round(opacity * 100)}%
                   </span>
                 </div>

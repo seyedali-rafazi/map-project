@@ -1,7 +1,9 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from '../../../shared/components/ui/Toast'
-import { isDarkColor } from '../../../shared/utils/color'
+import { Separator } from '@/shared/components/ui'
+import { toast } from '@/shared/components/ui/Toast'
+import { cn } from '@/shared/lib/utils'
+import { isDarkColor } from '@/shared/utils/color'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import type { OsmLayersState } from '../../core/mapTypes'
 import type { MapOverlayDefinition } from '../../layers/weather/weatherOverlays'
@@ -18,6 +20,7 @@ import {
   MinusIcon,
   PlusIcon,
 } from '../ui/Icons'
+import { ToolIconButton } from '../ui/ToolIconButton'
 import { BasemapSwitcher } from './basemap/BasemapSwitcher'
 
 export interface MapNavigatorProps {
@@ -120,98 +123,95 @@ export function MapNavigator({
   }
 
   const divider = (
-    <div
-      style={{
-        width: '70%',
-        height: '1px',
-        backgroundColor: 'var(--mlt-border)',
-        margin: '2px 0',
-      }}
+    <Separator
+      className={cn('my-0.5 w-[70%]', isDark ? 'bg-white/12' : 'bg-black/10')}
     />
   )
 
   return (
     <div
-      className={`mlt-panel mlt-navigator ${isDark ? 'mlt-dark' : ''} ${className}`.trim()}
+      className={cn(
+        'flex w-fit flex-col items-center gap-[3px] rounded-[14px] border p-1 backdrop-blur-xl',
+        isDark
+          ? 'border-white/14 text-slate-100 shadow-[0_6px_20px_rgba(0,0,0,0.36)]'
+          : 'border-white/45 bg-white/92 text-slate-900 shadow-[0_8px_30px_rgba(0,0,0,0.14)]',
+        className
+      )}
       style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        padding: '4px',
-        gap: '3px',
-        width: 'fit-content',
         ...(backgroundColor ? { background: backgroundColor } : {}),
         ...style,
       }}
     >
-      <button
-        type="button"
-        className="mlt-icon-btn"
-        style={{ width: 32, height: 32 }}
+      <ToolIconButton
+        compact
+        light={!isDark}
+        tooltipSide="right"
         onClick={handleFlyHome}
-        title={t('mapTools.navigator.flyHome')}
+        tooltip={t('mapTools.navigator.flyHome')}
       >
         <HomeIcon size={16} />
-      </button>
+      </ToolIconButton>
 
-      <button
-        type="button"
-        className="mlt-icon-btn"
-        style={{ width: 32, height: 32 }}
+      <ToolIconButton
+        compact
+        light={!isDark}
+        tooltipSide="right"
         onClick={handleResetBearing}
-        title={t('mapTools.navigator.resetNorth')}
+        tooltip={t('mapTools.navigator.resetNorth')}
       >
         <CompassIcon size={16} />
-      </button>
+      </ToolIconButton>
 
       {divider}
 
-      <button
-        type="button"
-        className="mlt-icon-btn"
-        style={{ width: 32, height: 32 }}
+      <ToolIconButton
+        compact
+        light={!isDark}
+        tooltipSide="right"
         onClick={() => map?.zoomIn()}
-        title={t('mapTools.navigator.zoomIn')}
+        tooltip={t('mapTools.navigator.zoomIn')}
       >
         <PlusIcon size={16} />
-      </button>
+      </ToolIconButton>
 
-      <button
-        type="button"
-        className="mlt-icon-btn"
-        style={{ width: 32, height: 32 }}
+      <ToolIconButton
+        compact
+        light={!isDark}
+        tooltipSide="right"
         onClick={() => map?.zoomOut()}
-        title={t('mapTools.navigator.zoomOut')}
+        tooltip={t('mapTools.navigator.zoomOut')}
       >
         <MinusIcon size={16} />
-      </button>
+      </ToolIconButton>
 
       {divider}
 
-      <button
-        type="button"
-        className={`mlt-icon-btn ${isLocating ? 'mlt-icon-btn-active' : ''}`}
-        style={{ width: 32, height: 32 }}
+      <ToolIconButton
+        compact
+        light={!isDark}
+        tooltipSide="right"
+        active={isLocating}
         onClick={handleLocateUser}
         disabled={isLocating}
-        title={t('mapTools.navigator.locateMe')}
+        tooltip={t('mapTools.navigator.locateMe')}
       >
         <GpsIcon size={16} />
-      </button>
+      </ToolIconButton>
 
-      <button
-        type="button"
-        className={`mlt-icon-btn ${isBoxZoom ? 'mlt-icon-btn-active' : ''}`}
-        style={{ width: 32, height: 32 }}
+      <ToolIconButton
+        compact
+        light={!isDark}
+        tooltipSide="right"
+        active={isBoxZoom}
         onClick={handleToggleBoxZoom}
-        title={
+        tooltip={
           isBoxZoom
             ? t('mapTools.navigator.boxZoomActive')
             : t('mapTools.navigator.boxZoom')
         }
       >
         <BoxZoomIcon size={16} />
-      </button>
+      </ToolIconButton>
 
       {(showBasemapSwitcher ||
         basemapLayers ||

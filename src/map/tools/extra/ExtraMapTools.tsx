@@ -1,9 +1,10 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Grid3X3 } from 'lucide-react'
-import { useAppDispatch, useAppSelector } from '../../../app/store/hooks'
-import { selectShowGraticule, toggleGraticule } from '../../../features/settings'
-import { toast } from '../../../shared/components/ui/Toast'
+import { useAppDispatch, useAppSelector } from '@/app/store/hooks'
+import { selectShowGraticule, toggleGraticule } from '@/features/settings'
+import { Separator } from '@/shared/components/ui'
+import { toast } from '@/shared/components/ui/Toast'
 import type { OsmLayersState } from '../../core/mapTypes'
 import type { MapOverlayDefinition } from '../../layers/weather/weatherOverlays'
 import type { BasemapLayerOption } from '../../overlays/basemapConfig'
@@ -16,6 +17,7 @@ import type {
 } from '../types/mapTools.types'
 import { ExpandableBox } from '../ui/ExpandableBox'
 import { MapIcon, ToolsIcon } from '../ui/Icons'
+import { ToolIconButton } from '../ui/ToolIconButton'
 import { CaptureAreaControl } from './CaptureAreaControl'
 import { DrawRulerControl } from './DrawRulerControl'
 import { GoToControl } from './GoToControl'
@@ -111,23 +113,21 @@ export function ExtraMapTools({
       )}
       {config?.layerVisibility?.visible !== false && <LayerVisibilityControl />}
 
-      <div className="mlt-divider" />
+      <Separator className="my-1 w-3/5 bg-white/12" />
 
-      <button
-        type="button"
-        className={`mlt-icon-btn ${showGraticule ? 'mlt-icon-btn-active' : ''}`}
+      <ToolIconButton
+        active={showGraticule}
         onClick={handleToggleGraticule}
-        title={t('mapTools.graticule.title')}
-        aria-label={t('mapTools.graticule.title')}
+        tooltip={t('mapTools.graticule.title')}
       >
         <Grid3X3 size={18} />
-      </button>
+      </ToolIconButton>
 
       <MapPrintControl openSignal={printOpenSignal} />
 
       {hasBasemap && (
         <>
-          <div className="mlt-divider" />
+          <Separator className="my-1 w-3/5 bg-white/12" />
           <BasemapSwitcher
             embedded
             icon={<MapIcon size={18} />}

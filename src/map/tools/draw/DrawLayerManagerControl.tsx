@@ -1,11 +1,13 @@
 import { useState, type DragEvent, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from '../../../shared/components/ui/Toast'
-import { downloadGeoJSON } from '../../../shared/utils/export'
+import { Badge, Button, Separator } from '@/shared/components/ui'
+import { toast } from '@/shared/components/ui/Toast'
+import { downloadGeoJSON } from '@/shared/utils/export'
 import { useDrawLayers } from '../context/DrawLayersContext'
 import type { DrawnLayerItem, ToolItemConfig } from '../types/mapTools.types'
 import { CloseIcon, DownloadIcon, LayersIcon, TrashIcon } from '../ui/Icons'
 import { Popover } from '../ui/Popover'
+import { ToolIconButton } from '../ui/ToolIconButton'
 import { DrawLayerRow } from './DrawLayerRow'
 
 export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
@@ -108,22 +110,22 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
 
   return (
     <>
-      <button
-        type="button"
-        className={`mlt-icon-btn ${open ? 'mlt-icon-btn-active' : ''}`}
+      <ToolIconButton
+        active={open}
         onClick={(e: MouseEvent<HTMLButtonElement>) =>
           setAnchorEl(anchorEl ? null : e.currentTarget)
         }
-        title={t('mapTools.drawManager.tooltip', {
+        tooltip={t('mapTools.drawManager.tooltip', {
           count: drawnLayers.length,
         })}
-        style={{ position: 'relative' }}
       >
         <LayersIcon size={18} />
         {drawnLayers.length > 0 && (
-          <span className="mlt-draw-badge">{drawnLayers.length}</span>
+          <span className="pointer-events-none absolute top-0.5 right-0.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-primary px-0.5 text-[9px] font-bold text-white shadow-xs">
+            {drawnLayers.length}
+          </span>
         )}
-      </button>
+      </ToolIconButton>
 
       <Popover
         open={open}
@@ -132,48 +134,25 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
         width={340}
         placement="auto"
       >
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '10px',
-            maxHeight: '100%',
-            overflow: 'hidden',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <LayersIcon size={16} color="var(--mlt-primary, #007aff)" />
-              <span style={{ fontWeight: 700, fontSize: '0.92rem' }}>
+        <div className="flex max-h-full flex-col gap-2.5 overflow-hidden">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              <LayersIcon size={16} className="text-sky-400" />
+              <span className="text-[0.92rem] font-bold">
                 {t('mapTools.drawManager.title')}
               </span>
-              <span
-                style={{
-                  fontSize: '0.75rem',
-                  color: 'var(--mlt-text-secondary)',
-                  backgroundColor: 'rgba(0, 0, 0, 0.06)',
-                  padding: '1px 6px',
-                  borderRadius: '10px',
-                  fontWeight: 600,
-                }}
-              >
+              <Badge variant="secondary" className="px-1.5 py-0 text-[0.72rem]">
                 {drawnLayers.length}
-              </span>
+              </Badge>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            <div className="flex items-center gap-1">
               {drawnLayers.length > 0 && (
-                <button
+                <Button
                   type="button"
-                  className="mlt-btn mlt-btn-secondary"
+                  variant="secondary"
+                  size="xs"
                   onClick={() => setAllDrawnLayersVisibility(!allVisible)}
-                  style={{ fontSize: '0.7rem', padding: '2px 7px' }}
                   title={
                     allVisible
                       ? t('mapTools.drawManager.hideAllTitle')
@@ -183,75 +162,37 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
                   {allVisible
                     ? t('mapTools.common.hideAll')
                     : t('mapTools.common.showAll')}
-                </button>
+                </Button>
               )}
-              <button
+              <Button
                 type="button"
-                className="mlt-icon-btn"
-                style={{ width: 22, height: 22 }}
+                variant="ghost"
+                size="icon-xs"
+                className="size-6 p-0"
                 onClick={handleClose}
                 title={t('mapTools.common.close')}
               >
                 <CloseIcon size={14} />
-              </button>
+              </Button>
             </div>
           </div>
 
-          <div className="mlt-popover-divider" />
+          <Separator className="bg-border" />
 
           {drawnLayers.length === 0 ? (
-            <div
-              style={{
-                padding: '24px 12px',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                textAlign: 'center',
-                gap: 8,
-                color: 'var(--mlt-text-secondary)',
-              }}
-            >
-              <div
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: '50%',
-                  backgroundColor: 'rgba(0, 122, 255, 0.08)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: 'var(--mlt-primary, #007aff)',
-                }}
-              >
+            <div className="flex flex-col items-center gap-2 px-3 py-6 text-center text-muted-foreground">
+              <div className="flex size-11 items-center justify-center rounded-full bg-sky-500/12 text-sky-400">
                 <LayersIcon size={22} />
               </div>
-              <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>
+              <span className="text-[0.88rem] font-semibold text-foreground/90">
                 {t('mapTools.drawManager.emptyTitle')}
               </span>
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: '0.78rem',
-                  lineHeight: 1.4,
-                  maxWidth: 240,
-                }}
-              >
+              <p className="m-0 max-w-[240px] text-[0.78rem] leading-snug">
                 {t('mapTools.drawManager.emptyDesc')}
               </p>
             </div>
           ) : (
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 6,
-                maxHeight: 'min(320px, calc(100vh - 260px))',
-                overflowY: 'auto',
-                paddingInlineEnd: 4,
-                flex: 1,
-                minHeight: 60,
-              }}
-            >
+            <div className="thin-scrollbar flex min-h-[60px] max-h-[min(320px,calc(100vh-260px))] flex-1 flex-col gap-1.5 overflow-y-auto pe-1">
               {displayItems.map(({ layer, actualIdx }) => (
                 <DrawLayerRow
                   key={layer.id}
@@ -281,47 +222,35 @@ export function DrawLayerManagerControl(_props?: { config?: ToolItemConfig }) {
 
           {drawnLayers.length > 0 && (
             <>
-              <div className="mlt-popover-divider" />
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: 6,
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: '0.72rem',
-                    color: 'var(--mlt-text-secondary)',
-                  }}
-                >
+              <Separator className="bg-border" />
+              <div className="flex items-center justify-between gap-1.5">
+                <span className="text-[0.72rem] text-muted-foreground">
                   {t('mapTools.drawManager.visibleCount', {
                     visible: drawnLayers.filter((l) => l.visible !== false)
                       .length,
                     total: drawnLayers.length,
                   })}
                 </span>
-                <div style={{ display: 'flex', gap: 6 }}>
-                  <button
+                <div className="flex gap-1.5">
+                  <Button
                     type="button"
-                    className="mlt-btn mlt-btn-outlined"
-                    style={{ fontSize: '0.7rem', padding: '3px 8px' }}
+                    variant="outline"
+                    size="xs"
                     onClick={handleExportAll}
                     title={t('mapTools.drawManager.exportTooltip')}
                   >
                     <DownloadIcon size={12} />
                     {t('mapTools.common.export')}
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
-                    className="mlt-btn mlt-btn-danger"
-                    style={{ fontSize: '0.7rem', padding: '3px 8px' }}
+                    variant="destructive-ghost"
+                    size="xs"
                     onClick={clearAllDrawnLayers}
                   >
                     <TrashIcon size={12} />
                     {t('mapTools.common.clearAll')}
-                  </button>
+                  </Button>
                 </div>
               </div>
             </>

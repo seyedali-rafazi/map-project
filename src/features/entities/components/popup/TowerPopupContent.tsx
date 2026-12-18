@@ -1,6 +1,7 @@
 import { Mountain, Radar, RadioTower, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import type { MaritimeTowerEntity } from '../../../../shared/types/entities'
+import { Badge, Button, Separator } from '@/shared/components/ui'
+import type { MaritimeTowerEntity } from '@/shared/types/entities'
 import { PopupInfoRow } from './PopupInfoRow'
 
 export interface TowerPopupContentProps {
@@ -16,54 +17,58 @@ export function TowerPopupContent({
 
   return (
     <>
-      <div
-        className="ase-popup-header"
-        style={{ background: 'rgba(124, 58, 237, 0.18)' }}
-      >
-        <div className="ase-popup-header-text">
-          <div className="ase-popup-title-row">
-            <RadioTower size={16} style={{ color: '#a78bfa' }} />
-            <span className="ase-popup-title">{twr.name}</span>
+      <div className="flex items-start justify-between gap-2 border-b border-white/8 bg-violet-600/18 px-3 py-2.5">
+        <div className="flex min-w-0 flex-col">
+          <div className="flex items-center gap-1.5">
+            <RadioTower size={16} className="shrink-0 text-violet-400" />
+            <span className="latin-digits text-[0.88rem] leading-tight font-bold text-white">
+              {twr.name}
+            </span>
           </div>
-          <span
-            className="ase-popup-chip"
-            style={{ background: '#7c3aed', color: '#fff', marginTop: 4 }}
-          >
+          <Badge className="latin-digits mt-1 w-fit border-0 bg-violet-600 px-2 py-0.5 text-[0.64rem] text-white">
             {twr.towerType}
-          </span>
+          </Badge>
         </div>
-        <button
+        <Button
           type="button"
-          className="ase-popup-close-inline"
+          variant="ghost"
+          size="icon-xs"
+          className="size-6 shrink-0 text-white/60 hover:bg-white/10 hover:text-white"
           onClick={onClose}
           aria-label={t('popup.closePopup')}
         >
           <X size={15} />
-        </button>
+        </Button>
       </div>
-      <div className="ase-popup-body">
-        <div className="ase-popup-metrics">
-          <div className="ase-metric-box">
-            <Radar size={13} style={{ color: '#a78bfa' }} />
-            <span className="ase-metric-label">{t('popup.radar')}</span>
-            <span className="ase-metric-val">
+      <div className="px-3 pt-2.5 pb-3">
+        <div className="mb-2 flex gap-2">
+          <div className="flex flex-1 flex-col items-center gap-0.5 rounded-lg bg-white/[0.06] px-1 py-1.5 text-center">
+            <Radar size={13} className="text-violet-400" />
+            <span className="text-[0.6rem] text-white/55">
+              {t('popup.radar')}
+            </span>
+            <span className="text-[0.72rem] font-bold text-white/92">
               {twr.radarRangeNm} {t('filter.units.NM')}
             </span>
           </div>
-          <div className="ase-metric-box">
-            <RadioTower size={13} style={{ color: '#a78bfa' }} />
-            <span className="ase-metric-label">{t('popup.ais')}</span>
-            <span className="ase-metric-val">
+          <div className="flex flex-1 flex-col items-center gap-0.5 rounded-lg bg-white/[0.06] px-1 py-1.5 text-center">
+            <RadioTower size={13} className="text-violet-400" />
+            <span className="text-[0.6rem] text-white/55">{t('popup.ais')}</span>
+            <span className="text-[0.72rem] font-bold text-white/92">
               {twr.aisRangeNm} {t('filter.units.NM')}
             </span>
           </div>
-          <div className="ase-metric-box">
-            <Mountain size={13} style={{ color: '#a78bfa' }} />
-            <span className="ase-metric-label">{t('popup.height')}</span>
-            <span className="ase-metric-val">{twr.heightM} m</span>
+          <div className="flex flex-1 flex-col items-center gap-0.5 rounded-lg bg-white/[0.06] px-1 py-1.5 text-center">
+            <Mountain size={13} className="text-violet-400" />
+            <span className="text-[0.6rem] text-white/55">
+              {t('popup.height')}
+            </span>
+            <span className="text-[0.72rem] font-bold text-white/92">
+              {twr.heightM} m
+            </span>
           </div>
         </div>
-        <div className="ase-popup-divider" />
+        <Separator className="mb-1.5 bg-white/8" />
         <PopupInfoRow label={t('popup.stationCode')} value={twr.code} latinDigits />
         <PopupInfoRow
           label={t('popup.waterway')}

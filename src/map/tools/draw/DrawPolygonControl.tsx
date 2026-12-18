@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next'
+import { Input, Label, Slider } from '@/shared/components/ui'
 import { useMapTool } from '../context/MapToolContext'
 import { CheckIcon, PolygonIcon } from '../ui/Icons'
 import { Modal } from '../ui/Modal'
+import { ToolIconButton } from '../ui/ToolIconButton'
 import type { DrawControlProps } from './DrawCircleControl'
 import { DrawModalFooter } from './DrawModalFooter'
 import { DrawQuickActions } from './DrawQuickActions'
@@ -45,35 +47,27 @@ export function DrawPolygonControl({
 
   return (
     <>
-      <button
-        type="button"
-        className={`mlt-icon-btn ${isPolyMode ? 'mlt-icon-btn-active' : ''}`}
+      <ToolIconButton
+        active={isPolyMode}
         onClick={() => setIsPolyMode(!isPolyMode)}
-        title={
+        tooltip={
           isPolyMode
             ? t('mapTools.polygon.activeTooltip')
             : t('mapTools.polygon.idleTooltip')
         }
       >
         <PolygonIcon size={18} />
-      </button>
+      </ToolIconButton>
 
       {isPolyMode && hasEnoughPoints && (
-        <button
-          type="button"
-          className="mlt-icon-btn"
+        <ToolIconButton
+          compact
           onClick={handleFinishPolygon}
-          title={t('mapTools.polygon.finishTooltip')}
-          style={{
-            width: 32,
-            height: 32,
-            backgroundColor: '#10b981',
-            color: '#ffffff',
-            boxShadow: '0 2px 6px rgba(16, 185, 129, 0.4)',
-          }}
+          tooltip={t('mapTools.polygon.finishTooltip')}
+          className="bg-emerald-500 text-white shadow-[0_2px_6px_rgba(16,185,129,0.4)] hover:bg-emerald-600 hover:text-white"
         >
           <CheckIcon size={16} />
-        </button>
+        </ToolIconButton>
       )}
 
       <Modal
@@ -93,13 +87,10 @@ export function DrawPolygonControl({
           />
         }
       >
-        <div className="mlt-form-group">
-          <label className="mlt-form-label">
-            {t('mapTools.common.nameLabel')}
-          </label>
-          <input
+        <div className="flex flex-col gap-1.5">
+          <Label>{t('mapTools.common.nameLabel')}</Label>
+          <Input
             type="text"
-            className="mlt-input"
             value={polyData.name}
             onChange={(e) => handlePropertyChange({ name: e.target.value })}
             placeholder={t('mapTools.polygon.placeholder')}
@@ -107,7 +98,7 @@ export function DrawPolygonControl({
         </div>
 
         {polyData.areaSqKm !== undefined && (
-          <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#2563eb' }}>
+          <div className="text-[0.85rem] font-semibold text-sky-400">
             {t('mapTools.polygon.calculatedArea', {
               areaKm: polyData.areaSqKm,
               areaM: polyData.areaSqM?.toLocaleString() ?? 0,
@@ -115,21 +106,12 @@ export function DrawPolygonControl({
           </div>
         )}
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '12px',
-            alignItems: 'center',
-          }}
-        >
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.common.fillColor')}
-            </label>
+        <div className="grid grid-cols-2 items-center gap-3">
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.common.fillColor')}</Label>
             <input
               type="color"
-              className="mlt-color-picker"
+              className="h-9 w-full cursor-pointer rounded-lg border border-white/15 bg-white/10 p-0.5"
               value={polyData.fillColor}
               onChange={(e) =>
                 handlePropertyChange({ fillColor: e.target.value })
@@ -137,13 +119,11 @@ export function DrawPolygonControl({
             />
           </div>
 
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.common.outlineColor')}
-            </label>
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.common.outlineColor')}</Label>
             <input
               type="color"
-              className="mlt-color-picker"
+              className="h-9 w-full cursor-pointer rounded-lg border border-white/15 bg-white/10 p-0.5"
               value={polyData.outlineColor}
               onChange={(e) =>
                 handlePropertyChange({ outlineColor: e.target.value })
@@ -152,19 +132,18 @@ export function DrawPolygonControl({
           </div>
         </div>
 
-        <div className="mlt-form-group">
-          <label className="mlt-form-label">
+        <div className="flex flex-col gap-2">
+          <Label>
             {t('mapTools.common.fillOpacity', { value: polyData.fillOpacity })}
-          </label>
-          <input
-            type="range"
-            className="mlt-slider"
+          </Label>
+          <Slider
             min={5}
             max={100}
-            value={polyData.fillOpacity}
-            onChange={(e) =>
-              handlePropertyChange({ fillOpacity: Number(e.target.value) })
-            }
+            step={1}
+            value={[polyData.fillOpacity]}
+            onValueChange={([val]) => {
+              if (val !== undefined) handlePropertyChange({ fillOpacity: val })
+            }}
           />
         </div>
 

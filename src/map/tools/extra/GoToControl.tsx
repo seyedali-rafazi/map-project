@@ -1,10 +1,12 @@
 import { useState, type FormEvent, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from '../../../shared/components/ui/Toast'
+import { Button, Input, Label } from '@/shared/components/ui'
+import { toast } from '@/shared/components/ui/Toast'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import type { ToolItemConfig } from '../types/mapTools.types'
 import { FlightIcon, GpsIcon } from '../ui/Icons'
 import { Popover } from '../ui/Popover'
+import { ToolIconButton } from '../ui/ToolIconButton'
 
 export function GoToControl(_props?: { config?: ToolItemConfig }) {
   const { t } = useTranslation()
@@ -48,33 +50,26 @@ export function GoToControl(_props?: { config?: ToolItemConfig }) {
 
   return (
     <>
-      <button
-        type="button"
-        className={`mlt-icon-btn ${open ? 'mlt-icon-btn-active' : ''}`}
+      <ToolIconButton
+        active={open}
         onClick={(e: MouseEvent<HTMLButtonElement>) =>
           setAnchorEl(anchorEl ? null : e.currentTarget)
         }
-        title={t('mapTools.goto.tooltip')}
+        tooltip={t('mapTools.goto.tooltip')}
       >
         <GpsIcon size={18} />
-      </button>
+      </ToolIconButton>
 
       <Popover open={open} anchorEl={anchorEl} onClose={handleClose} width={240}>
-        <form
-          onSubmit={handleFlyTo}
-          style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}
-        >
-          <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>
+        <form onSubmit={handleFlyTo} className="flex flex-col gap-2.5">
+          <div className="text-[0.9rem] font-bold">
             {t('mapTools.goto.title')}
           </div>
 
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.common.latitude')}
-            </label>
-            <input
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.common.latitude')}</Label>
+            <Input
               type="text"
-              className="mlt-input"
               placeholder={t('mapTools.goto.latPlaceholder')}
               value={lat}
               onChange={(e) => setLat(e.target.value)}
@@ -82,26 +77,20 @@ export function GoToControl(_props?: { config?: ToolItemConfig }) {
             />
           </div>
 
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.common.longitude')}
-            </label>
-            <input
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.common.longitude')}</Label>
+            <Input
               type="text"
-              className="mlt-input"
               placeholder={t('mapTools.goto.lngPlaceholder')}
               value={lng}
               onChange={(e) => setLng(e.target.value)}
             />
           </div>
 
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.goto.zoomLevel')}
-            </label>
-            <input
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.goto.zoomLevel')}</Label>
+            <Input
               type="number"
-              className="mlt-input"
               min={1}
               max={22}
               value={zoom}
@@ -109,13 +98,9 @@ export function GoToControl(_props?: { config?: ToolItemConfig }) {
             />
           </div>
 
-          <button
-            type="submit"
-            className="mlt-btn mlt-btn-primary"
-            style={{ marginTop: '4px', width: '100%', justifyContent: 'center' }}
-          >
+          <Button type="submit" className="mt-1 w-full">
             <FlightIcon size={14} /> {t('mapTools.goto.submit')}
-          </button>
+          </Button>
         </form>
       </Popover>
     </>

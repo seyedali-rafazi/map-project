@@ -1,8 +1,11 @@
 import { useTranslation } from 'react-i18next'
+import { Button, Label, Slider } from '@/shared/components/ui'
+import { cn } from '@/shared/lib/utils'
 import { useMapTool } from '../context/MapToolContext'
 import { ExtraActionButtons } from '../ui/ExtraActionButtons'
 import { FreehandIcon, TrashIcon } from '../ui/Icons'
 import { Popover } from '../ui/Popover'
+import { ToolIconButton } from '../ui/ToolIconButton'
 import type { DrawControlProps } from './DrawCircleControl'
 import { useFreeDraw } from './useFreeDraw'
 
@@ -40,9 +43,8 @@ export function FreeDrawControl({
 
   return (
     <>
-      <button
-        type="button"
-        className={`mlt-icon-btn ${isDrawingMode ? 'mlt-icon-btn-active' : ''}`}
+      <ToolIconButton
+        active={isDrawingMode}
         onClick={(e) => {
           if (!isDrawingMode) {
             setIsDrawingMode(true)
@@ -52,14 +54,14 @@ export function FreeDrawControl({
             setSettingsAnchor(null)
           }
         }}
-        title={
+        tooltip={
           isDrawingMode
             ? t('mapTools.freedraw.activeTooltip')
             : t('mapTools.freedraw.idleTooltip')
         }
       >
         <FreehandIcon size={18} />
-      </button>
+      </ToolIconButton>
 
       <Popover
         open={Boolean(settingsAnchor)}
@@ -67,104 +69,85 @@ export function FreeDrawControl({
         onClose={() => setSettingsAnchor(null)}
         width={240}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}
-          >
-            <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between">
+            <span className="text-[0.9rem] font-bold">
               {t('mapTools.freedraw.brushSettings')}
             </span>
             <div
+              className="rounded-full border-2 border-black/15"
               style={{
                 width: Math.min(24, Math.max(10, lineWidth * 1.5)),
                 height: Math.min(24, Math.max(10, lineWidth * 1.5)),
-                borderRadius: '50%',
                 backgroundColor: lineColor,
-                border: '2px solid rgba(0,0,0,0.15)',
                 boxShadow: `0 0 8px ${lineColor}66`,
               }}
               title={t('mapTools.freedraw.strokePreview')}
             />
           </div>
 
-          <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+          <div className="flex items-center gap-1.5">
             {PRESET_COLORS.map((c) => (
               <button
                 key={c}
                 type="button"
                 onClick={() => setLineColor(c)}
-                style={{
-                  width: 22,
-                  height: 22,
-                  borderRadius: '50%',
-                  backgroundColor: c,
-                  border:
-                    lineColor === c
-                      ? '2px solid #ffffff'
-                      : '1px solid rgba(0,0,0,0.15)',
-                  boxShadow:
-                    lineColor === c
-                      ? '0 0 0 2px var(--mlt-primary, #007aff)'
-                      : 'none',
-                  cursor: 'pointer',
-                  padding: 0,
-                }}
+                className={cn(
+                  'size-[22px] rounded-full p-0 transition-transform hover:scale-110',
+                  lineColor === c
+                    ? 'border-2 border-white ring-2 ring-sky-400'
+                    : 'border border-black/15'
+                )}
+                style={{ backgroundColor: c }}
               />
             ))}
           </div>
 
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">
-              {t('mapTools.freedraw.customColor')}
-            </label>
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('mapTools.freedraw.customColor')}</Label>
             <input
               type="color"
-              className="mlt-color-picker"
+              className="h-9 w-full cursor-pointer rounded-lg border border-white/15 bg-white/10 p-0.5"
               value={lineColor}
               onChange={(e) => setLineColor(e.target.value)}
             />
           </div>
 
-          <div className="mlt-form-group">
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <label className="mlt-form-label">
-                {t('mapTools.freedraw.strokeWidth')}
-              </label>
-              <span style={{ fontSize: '0.75rem', fontWeight: 600 }}>
+          <div className="flex flex-col gap-2">
+            <div className="flex justify-between">
+              <Label>{t('mapTools.freedraw.strokeWidth')}</Label>
+              <span className="text-xs font-semibold tabular-nums">
                 {lineWidth}px
               </span>
             </div>
-            <input
-              type="range"
-              className="mlt-slider"
+            <Slider
               min={1}
               max={20}
-              value={lineWidth}
-              onChange={(e) => setLineWidth(Number(e.target.value))}
+              step={1}
+              value={[lineWidth]}
+              onValueChange={([val]) => {
+                if (val !== undefined) setLineWidth(val)
+              }}
             />
           </div>
 
-          <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
-            <button
+          <div className="mt-1 flex gap-2">
+            <Button
               type="button"
-              className="mlt-btn mlt-btn-danger"
+              variant="destructive-ghost"
+              size="sm"
+              className="flex-1"
               onClick={clearAllFreeDraw}
-              style={{ fontSize: '0.75rem', padding: '5px 8px', flex: 1 }}
             >
               <TrashIcon size={13} /> {t('mapTools.common.clear')}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              className="mlt-btn mlt-btn-primary"
+              size="sm"
               onClick={() => setSettingsAnchor(null)}
-              style={{ fontSize: '0.75rem', padding: '5px 12px' }}
             >
               {t('mapTools.common.done')}
-            </button>
+            </Button>
           </div>
 
           <ExtraActionButtons

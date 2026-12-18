@@ -1,7 +1,8 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Map as MapLibreMap } from 'maplibre-gl'
-import { isDarkColor } from '../../../shared/utils/color'
+import { cn } from '@/shared/lib/utils'
+import { isDarkColor } from '@/shared/utils/color'
 import { useMapInstance } from '../../core/MapInstanceContext'
 
 export type ScaleUnitSystem = 'metric' | 'imperial' | 'nautical'
@@ -161,7 +162,13 @@ export function MapScaleBar({
   return (
     <button
       type="button"
-      className={`mlt-scale-bar ${isDark ? 'mlt-dark' : 'mlt-light'} ${className}`.trim()}
+      className={cn(
+        'inline-flex h-6 items-center gap-2 rounded-full border px-2.5 text-[10.5px] font-semibold backdrop-blur-md transition-all hover:border-sky-400/45',
+        isDark
+          ? 'border-white/14 bg-[#313334] text-slate-200 shadow-[0_2px_8px_rgba(0,0,0,0.26)]'
+          : 'border-black/12 bg-white/92 text-slate-900 shadow-[0_2px_8px_rgba(0,0,0,0.12)]',
+        className
+      )}
       style={{
         ...(backgroundColor ? { background: backgroundColor } : {}),
         ...style,
@@ -169,12 +176,15 @@ export function MapScaleBar({
       onClick={handleCycleUnit}
       title={t('mapTools.scaleBar.tooltip')}
     >
-      <span className="mlt-scale-label">
+      <span className="whitespace-nowrap tabular-nums">
         <span className="latin-digits">{scale.value.toLocaleString()}</span>{' '}
         {unitLabel}
       </span>
       <span
-        className="mlt-scale-track"
+        className={cn(
+          'inline-block h-1.5 border-[1.5px] border-t-0 bg-[linear-gradient(to_right,rgba(56,189,248,0.55)_0_50%,transparent_50%_100%)] transition-[width] duration-150',
+          isDark ? 'border-slate-200' : 'border-slate-900'
+        )}
         style={{ width: `${scale.widthPx}px` }}
       />
     </button>

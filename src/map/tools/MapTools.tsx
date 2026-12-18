@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import { Toaster } from '../../shared/components/ui/Toast'
-import { isDarkColor } from '../../shared/utils/color'
-import './styles/map-tools.css'
+import { Toaster } from '@/shared/components/ui/Toast'
+import { isDarkColor } from '@/shared/utils/color'
 import { AccordionGroupProvider } from './context/AccordionGroupContext'
 import { DrawLayersProvider } from './context/DrawLayersContext'
 import { LayerVisibilityProvider } from './context/LayerVisibilityContext'
@@ -201,7 +200,7 @@ function MapToolsBase({
 
               {(showCoordinates || showScaleBar) && (
                 <MapControlBox position={coordinatePosition}>
-                  <div className="mlt-bottom-hud-stack">
+                  <div className="flex flex-col items-start gap-1.5">
                     {showScaleBar && (
                       <MapScaleBar backgroundColor={effectiveCoordinateBg} />
                     )}

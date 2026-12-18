@@ -19,22 +19,31 @@
     "@tanstack/react-query": "^5.108.8",
     "@tanstack/react-query-devtools": "^5.108.8",
     "@tanstack/react-virtual": "^3.15.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "i18next": "^26.7.2",
     "lucide-react": "^1.47.0",
     "maplibre-gl": "^6.10.0",
+    "radix-ui": "^1.9.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-i18next": "^17.1.13",
     "react-redux": "^9.3.1",
     "redux-persist": "^6.0.0",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
     "vazirmatn": "^33.0.3"
   },
   "devDependencies": {
     "@rolldown/binding-win32-x64-msvc": "^0.15.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^4.3.4",
     "oxlint": "^1.81.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0",
     "vite": "^5.4.11"
   }
 }

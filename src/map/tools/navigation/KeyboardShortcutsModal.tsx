@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Button, Kbd } from '@/shared/components/ui'
 import { Modal } from '../ui/Modal'
 
 export interface KeyboardShortcutsModalProps {
@@ -58,38 +59,31 @@ export function KeyboardShortcutsModal({
       title={t('shortcuts.title')}
       maxWidth={460}
       footer={
-        <button
-          type="button"
-          className="mlt-btn mlt-btn-primary"
-          onClick={onClose}
-        >
+        <Button type="button" onClick={onClose}>
           {t('mapTools.common.close')}
-        </button>
+        </Button>
       }
     >
-      <div
-        style={{
-          fontSize: '0.78rem',
-          color: 'var(--mlt-text-muted)',
-          marginTop: -6,
-        }}
-      >
+      <div className="-mt-1.5 text-[0.78rem] text-muted-foreground">
         {t('shortcuts.subtitle')}
       </div>
 
-      <div className="mlt-shortcuts-groups">
+      <div className="flex flex-col gap-3.5">
         {SHORTCUT_GROUPS.map((group) => (
-          <div key={group.titleKey} className="mlt-shortcuts-group">
-            <div className="mlt-shortcuts-group-title">{t(group.titleKey)}</div>
-            <div className="mlt-shortcuts-list">
+          <div key={group.titleKey} className="flex flex-col gap-1.5">
+            <div className="text-[0.7rem] font-bold tracking-[0.05em] text-sky-400 uppercase">
+              {t(group.titleKey)}
+            </div>
+            <div className="flex flex-col gap-1">
               {group.items.map((item) => (
-                <div key={item.labelKey} className="mlt-shortcut-row">
-                  <span className="mlt-shortcut-desc">{t(item.labelKey)}</span>
-                  <span className="mlt-shortcut-keys">
+                <div
+                  key={item.labelKey}
+                  className="flex items-center justify-between gap-2.5 rounded-[7px] bg-white/[0.05] px-2 py-1.5 text-[0.78rem]"
+                >
+                  <span className="text-foreground">{t(item.labelKey)}</span>
+                  <span className="inline-flex shrink-0 items-center gap-1" dir="ltr">
                     {item.keys.map((k) => (
-                      <kbd key={k} className="mlt-kbd">
-                        {k}
-                      </kbd>
+                      <Kbd key={k}>{k}</Kbd>
                     ))}
                   </span>
                 </div>

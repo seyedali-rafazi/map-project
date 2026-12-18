@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Button, Input } from '@/shared/components/ui'
+import { cn } from '@/shared/lib/utils'
 import type { OsmLayerItem } from '../../types/mapTools.types'
 import { EyeIcon, EyeOffIcon } from '../../ui/Icons'
 
@@ -36,46 +38,31 @@ export function OsmLayersTab({
   }, [items, query])
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-        <input
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center gap-1.5">
+        <Input
           type="text"
-          className="mlt-input"
           placeholder={t('mapTools.basemap.searchOsm')}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          style={{ flex: 1, padding: '5px 9px', fontSize: '0.78rem' }}
+          className="h-7.5 flex-1 px-2.5 text-[0.78rem]"
         />
-        <button
+        <Button
           type="button"
-          className="mlt-btn mlt-btn-secondary"
+          variant="secondary"
+          size="xs"
+          className="h-7.5 whitespace-nowrap px-2.5 text-[0.72rem]"
           onClick={() => onSetAllLayers(!allVisible)}
-          style={{ fontSize: '0.72rem', padding: '5px 8px', whiteSpace: 'nowrap' }}
         >
           {allVisible
             ? t('mapTools.common.hideAll')
             : t('mapTools.common.showAll')}
-        </button>
+        </Button>
       </div>
 
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '5px',
-          maxHeight: 240,
-          overflowY: 'auto',
-        }}
-      >
+      <div className="thin-scrollbar flex max-h-[240px] flex-col gap-1.5 overflow-y-auto">
         {filteredItems.length === 0 ? (
-          <div
-            style={{
-              fontSize: '0.78rem',
-              color: 'var(--mlt-text-muted)',
-              textAlign: 'center',
-              padding: '12px 0',
-            }}
-          >
+          <div className="py-3 text-center text-[0.78rem] text-muted-foreground">
             {t('mapTools.basemap.noMatchingLayers', { query })}
           </div>
         ) : (
@@ -85,67 +72,42 @@ export function OsmLayersTab({
               <div
                 key={item.key}
                 onClick={() => onToggleLayer(item.key)}
-                className={`mlt-overlay-row ${isVisible ? 'active' : ''}`}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '6px 8px',
-                  borderRadius: '8px',
-                  cursor: 'pointer',
-                  border: isVisible
-                    ? '1px solid rgba(37, 99, 235, 0.4)'
-                    : '1px solid var(--mlt-border)',
-                  backgroundColor: isVisible
-                    ? 'rgba(37, 99, 235, 0.05)'
-                    : 'transparent',
-                  transition: 'all 0.15s ease',
-                }}
+                className={cn(
+                  'flex cursor-pointer items-center justify-between rounded-lg border px-2 py-1.5 transition-all',
+                  isDark ? 'border-white/12' : 'border-black/10',
+                  isVisible &&
+                    (isDark
+                      ? 'border-blue-500/50 bg-blue-500/12'
+                      : 'border-blue-600/40 bg-blue-600/5')
+                )}
               >
-                <div
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '1px',
-                    minWidth: 0,
-                  }}
-                >
+                <div className="flex min-w-0 flex-col gap-0.5">
                   <span
-                    style={{
-                      fontSize: '0.8rem',
-                      fontWeight: isVisible ? 600 : 500,
-                      color: isVisible
-                        ? 'var(--mlt-text)'
-                        : 'var(--mlt-text-muted)',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                    }}
+                    className={cn(
+                      'truncate text-[0.8rem]',
+                      isVisible
+                        ? 'font-semibold text-foreground'
+                        : 'font-medium text-muted-foreground'
+                    )}
                   >
                     {item.name}
                   </span>
-                  <span
-                    style={{
-                      fontSize: '0.68rem',
-                      color: isDark
-                        ? 'rgba(226, 232, 240, 0.72)'
-                        : 'var(--mlt-text-muted)',
-                    }}
-                  >
+                  <span className="text-[0.68rem] text-muted-foreground">
                     {item.source}
                   </span>
                 </div>
 
                 <span
+                  className="ms-2 inline-flex shrink-0 items-center"
                   style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    color: isVisible ? activeAccentColor : 'var(--mlt-text-muted)',
-                    flexShrink: 0,
-                    marginLeft: '8px',
+                    color: isVisible ? activeAccentColor : undefined,
                   }}
                 >
-                  {isVisible ? <EyeIcon size={16} /> : <EyeOffIcon size={16} />}
+                  {isVisible ? (
+                    <EyeIcon size={16} />
+                  ) : (
+                    <EyeOffIcon size={16} className="text-muted-foreground" />
+                  )}
                 </span>
               </div>
             )

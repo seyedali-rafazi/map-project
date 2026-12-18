@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { toast } from '../../../shared/components/ui/Toast'
-import { copyToClipboard } from '../../../shared/utils/export'
+import { Button, Separator } from '@/shared/components/ui'
+import { toast } from '@/shared/components/ui/Toast'
+import { copyToClipboard } from '@/shared/utils/export'
 import type { ExtraAction, ExtraActionContext } from '../types/mapTools.types'
 import { ExtraActionButtons } from '../ui/ExtraActionButtons'
 import { CopyIcon } from '../ui/Icons'
@@ -24,34 +25,23 @@ export function DrawQuickActions({
   const resolvedCopyLabel = copyLabel ?? t('mapTools.common.copyGeoJson')
 
   return (
-    <div
-      style={{
-        marginTop: '8px',
-        borderTop: '1px solid var(--mlt-border)',
-        paddingTop: '12px',
-      }}
-    >
-      <div
-        style={{
-          fontSize: '0.75rem',
-          fontWeight: 600,
-          color: 'var(--mlt-text-muted)',
-          marginBottom: '8px',
-        }}
-      >
+    <div className="mt-2 pt-3">
+      <Separator className="mb-3 bg-border" />
+      <div className="mb-2 text-xs font-semibold text-muted-foreground">
         {t('mapTools.common.quickActions')}
       </div>
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-        <button
+      <div className="flex flex-wrap gap-2">
+        <Button
           type="button"
-          className="mlt-btn mlt-btn-sm mlt-btn-outlined"
+          variant="outline"
+          size="sm"
           onClick={() => {
             void copyToClipboard(copyPayload)
             toast.success(copySuccessMessage)
           }}
         >
           <CopyIcon size={13} /> {resolvedCopyLabel}
-        </button>
+        </Button>
       </div>
 
       <ExtraActionButtons actions={actions} context={context} />

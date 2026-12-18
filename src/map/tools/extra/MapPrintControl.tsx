@@ -1,21 +1,33 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Printer, Download } from 'lucide-react'
-import { useAppSelector } from '../../../app/store/hooks'
+import { useAppSelector } from '@/app/store/hooks'
 import {
   selectCategoryEnabled,
   useEntityLookup,
-} from '../../../features/entities'
+} from '@/features/entities'
 import {
   selectCoordinateFormat,
   selectMapProjection,
   selectMapTheme,
-} from '../../../features/settings'
-import { isRtlLanguage } from '../../../i18n'
-import { toast } from '../../../shared/components/ui/Toast'
+} from '@/features/settings'
+import { isRtlLanguage } from '@/i18n'
+import {
+  Button,
+  Checkbox,
+  Input,
+  Label,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/shared/components/ui'
+import { toast } from '@/shared/components/ui/Toast'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import type { ToolItemConfig } from '../types/mapTools.types'
 import { Modal } from '../ui/Modal'
+import { ToolIconButton } from '../ui/ToolIconButton'
 import {
   captureMapCanvasDataUrl,
   downloadMapReportPng,
@@ -128,9 +140,7 @@ export function MapPrintControl({ openSignal }: MapPrintControlProps) {
       coordinateFormat,
       themeName: t(`basemaps.${theme}.name`),
       projectionLabel:
-        projection === 'globe'
-          ? t('sidebar.items.globe')
-          : '2D Mercator',
+        projection === 'globe' ? t('sidebar.items.globe') : '2D Mercator',
       isRtl,
       labels: {
         legendTitle: t('print.legendTitle'),
@@ -185,17 +195,42 @@ export function MapPrintControl({ openSignal }: MapPrintControlProps) {
     }
   }
 
+  const checkOptions = [
+    {
+      id: 'legend',
+      label: t('print.includeLegend'),
+      checked: includeLegend,
+      onChange: setIncludeLegend,
+    },
+    {
+      id: 'compass',
+      label: t('print.includeCompass'),
+      checked: includeCompass,
+      onChange: setIncludeCompass,
+    },
+    {
+      id: 'scaleBar',
+      label: t('print.includeScaleBar'),
+      checked: includeScaleBar,
+      onChange: setIncludeScaleBar,
+    },
+    {
+      id: 'metadata',
+      label: t('print.includeMetadata'),
+      checked: includeMetadata,
+      onChange: setIncludeMetadata,
+    },
+  ]
+
   return (
     <>
-      <button
-        type="button"
-        className={`mlt-icon-btn ${open ? 'mlt-icon-btn-active' : ''}`}
+      <ToolIconButton
+        active={open}
         onClick={openModal}
-        title={t('print.tooltip')}
-        aria-label={t('print.tooltip')}
+        tooltip={t('print.tooltip')}
       >
         <Printer size={18} />
-      </button>
+      </ToolIconButton>
 
       <Modal
         open={open}
@@ -204,45 +239,48 @@ export function MapPrintControl({ openSignal }: MapPrintControlProps) {
         maxWidth={480}
         footer={
           <>
-            <button
+            <Button
               type="button"
-              className="mlt-btn mlt-btn-secondary"
+              variant="secondary"
               onClick={() => setOpen(false)}
             >
               {t('mapTools.common.cancel')}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              className="mlt-btn mlt-btn-outlined"
+              variant="outline"
               disabled={isExporting}
               onClick={() => void handleDownloadPng()}
             >
               <Download size={14} /> {t('print.downloadPng')}
-            </button>
-            <button
-              type="button"
-              className="mlt-btn mlt-btn-primary"
-              onClick={handlePrintPdf}
-            >
+            </Button>
+            <Button type="button" onClick={handlePrintPdf}>
               <Printer size={14} /> {t('print.printPdf')}
-            </button>
+            </Button>
           </>
         }
       >
         {previewUrl && (
-          <div className="mlt-print-preview">
-            <img src={previewUrl} alt={t('print.previewAlt')} />
+          <div className="relative h-[170px] w-full overflow-hidden rounded-[10px] border border-border bg-black/20">
+            <img
+              src={previewUrl}
+              alt={t('print.previewAlt')}
+              className="block size-full object-cover"
+            />
             {includeCompass && (
-              <span className="mlt-print-preview-badge mlt-print-compass-badge">
+              <span className="absolute top-2 end-2 rounded-full border border-white/20 bg-slate-900/85 px-2 py-0.5 text-[0.68rem] font-extrabold text-red-400">
                 {t('print.north')} ▲
               </span>
             )}
             {includeLegend && legendItems.length > 0 && (
-              <div className="mlt-print-preview-legend">
+              <div className="absolute start-2 bottom-2 flex flex-wrap gap-1.5 rounded-md bg-slate-900/82 px-2 py-1 text-[0.66rem] text-slate-50">
                 {legendItems.map((item) => (
-                  <span key={item.label} className="mlt-print-preview-legend-item">
+                  <span
+                    key={item.label}
+                    className="inline-flex items-center gap-1"
+                  >
                     <span
-                      className="mlt-print-preview-swatch"
+                      className="inline-block size-2 rounded-[2px]"
                       style={{ background: item.color }}
                     />
                     {item.label}
@@ -253,88 +291,72 @@ export function MapPrintControl({ openSignal }: MapPrintControlProps) {
           </div>
         )}
 
-        <div className="mlt-form-group">
-          <label className="mlt-form-label">{t('print.reportTitle')}</label>
-          <input
+        <div className="flex flex-col gap-1.5">
+          <Label>{t('print.reportTitle')}</Label>
+          <Input
             type="text"
-            className="mlt-input"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
         </div>
 
-        <div className="mlt-form-group">
-          <label className="mlt-form-label">{t('print.subtitle')}</label>
-          <input
+        <div className="flex flex-col gap-1.5">
+          <Label>{t('print.subtitle')}</Label>
+          <Input
             type="text"
-            className="mlt-input"
             placeholder={t('print.subtitlePlaceholder')}
             value={subtitle}
             onChange={(e) => setSubtitle(e.target.value)}
           />
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">{t('print.paperSize')}</label>
-            <select
-              className="mlt-select"
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('print.paperSize')}</Label>
+            <Select
               value={paperSize}
-              onChange={(e) => setPaperSize(e.target.value as PaperSize)}
+              onValueChange={(v) => setPaperSize(v as PaperSize)}
             >
-              <option value="A4">A4</option>
-              <option value="A3">A3</option>
-              <option value="Letter">Letter</option>
-            </select>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="A4">A4</SelectItem>
+                <SelectItem value="A3">A3</SelectItem>
+                <SelectItem value="Letter">Letter</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
-          <div className="mlt-form-group">
-            <label className="mlt-form-label">{t('print.orientation')}</label>
-            <select
-              className="mlt-select"
+          <div className="flex flex-col gap-1.5">
+            <Label>{t('print.orientation')}</Label>
+            <Select
               value={orientation}
-              onChange={(e) =>
-                setOrientation(e.target.value as PageOrientation)
-              }
+              onValueChange={(v) => setOrientation(v as PageOrientation)}
             >
-              <option value="landscape">{t('print.landscape')}</option>
-              <option value="portrait">{t('print.portrait')}</option>
-            </select>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="landscape">{t('print.landscape')}</SelectItem>
+                <SelectItem value="portrait">{t('print.portrait')}</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         </div>
 
-        <div className="mlt-print-checks">
-          <label className="mlt-print-check">
-            <input
-              type="checkbox"
-              checked={includeLegend}
-              onChange={(e) => setIncludeLegend(e.target.checked)}
-            />
-            <span>{t('print.includeLegend')}</span>
-          </label>
-          <label className="mlt-print-check">
-            <input
-              type="checkbox"
-              checked={includeCompass}
-              onChange={(e) => setIncludeCompass(e.target.checked)}
-            />
-            <span>{t('print.includeCompass')}</span>
-          </label>
-          <label className="mlt-print-check">
-            <input
-              type="checkbox"
-              checked={includeScaleBar}
-              onChange={(e) => setIncludeScaleBar(e.target.checked)}
-            />
-            <span>{t('print.includeScaleBar')}</span>
-          </label>
-          <label className="mlt-print-check">
-            <input
-              type="checkbox"
-              checked={includeMetadata}
-              onChange={(e) => setIncludeMetadata(e.target.checked)}
-            />
-            <span>{t('print.includeMetadata')}</span>
-          </label>
+        <div className="grid grid-cols-2 gap-2 pt-1">
+          {checkOptions.map((opt) => (
+            <Label
+              key={opt.id}
+              className="inline-flex cursor-pointer items-center gap-2 text-[0.78rem] font-normal text-foreground"
+            >
+              <Checkbox
+                checked={opt.checked}
+                onCheckedChange={(checked) => opt.onChange(checked === true)}
+              />
+              <span>{opt.label}</span>
+            </Label>
+          ))}
         </div>
       </Modal>
     </>

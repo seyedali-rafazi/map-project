@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/shared/components/ui'
 import { TrashIcon } from '../ui/Icons'
 
 export interface DrawModalFooterProps {
@@ -19,29 +20,21 @@ export function DrawModalFooter({
   return (
     <>
       {isExisting && (
-        <button
+        <Button
           type="button"
-          className="mlt-btn mlt-btn-danger"
+          variant="destructive-ghost"
+          className="me-auto"
           onClick={onDelete}
-          style={{ marginInlineEnd: 'auto' }}
         >
           <TrashIcon size={14} /> {t('mapTools.common.delete')}
-        </button>
+        </Button>
       )}
-      <button
-        type="button"
-        className="mlt-btn mlt-btn-secondary"
-        onClick={onCancel}
-      >
+      <Button type="button" variant="secondary" onClick={onCancel}>
         {t('mapTools.common.cancel')}
-      </button>
-      <button
-        type="button"
-        className="mlt-btn mlt-btn-primary"
-        onClick={onSave}
-      >
+      </Button>
+      <Button type="button" onClick={onSave}>
         {t('mapTools.common.save')}
-      </button>
+      </Button>
     </>
   )
 }

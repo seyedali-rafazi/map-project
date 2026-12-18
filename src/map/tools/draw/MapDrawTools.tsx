@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Separator } from '@/shared/components/ui'
 import type { ExtraAction, ToolsConfigMap } from '../types/mapTools.types'
 import { ExpandableBox } from '../ui/ExpandableBox'
 import { DrawIcon } from '../ui/Icons'
@@ -81,7 +82,7 @@ export function MapDrawTools({
           extraActions={extraActions}
         />
       )}
-      <div className="mlt-divider" />
+      <Separator className="my-1 w-3/5 bg-white/12" />
       {config?.erase?.visible !== false && (
         <DrawEraseControl config={config?.erase} />
       )}

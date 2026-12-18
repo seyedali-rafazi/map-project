@@ -6,8 +6,10 @@ import {
   type ReactNode,
 } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from '../../../../shared/components/ui/Toast'
-import { isDarkColor } from '../../../../shared/utils/color'
+import { Button, Tabs, TabsList, TabsTrigger } from '@/shared/components/ui'
+import { toast } from '@/shared/components/ui/Toast'
+import { cn } from '@/shared/lib/utils'
+import { isDarkColor } from '@/shared/utils/color'
 import { useMapInstance } from '../../../core/MapInstanceContext'
 import type { OsmLayersState } from '../../../core/mapTypes'
 import type { MapOverlayDefinition } from '../../../layers/weather/weatherOverlays'
@@ -22,6 +24,7 @@ import type {
 import { CloseIcon, LayersIcon } from '../../ui/Icons'
 import { MapControlBox } from '../../ui/MapControlBox'
 import { Popover } from '../../ui/Popover'
+import { ToolIconButton } from '../../ui/ToolIconButton'
 import { BaseMapsTab } from './BaseMapsTab'
 import { OsmLayersTab } from './OsmLayersTab'
 import { OverlaysTab } from './OverlaysTab'
@@ -318,72 +321,39 @@ export function BasemapSwitcher({
   const buttonSize = size ?? (isInAccordion ? 36 : 32)
   const activeFeatureCount = activeOverlayIds.length + (activeDayNight ? 1 : 0)
 
-  const tabButtonStyle = (tab: ActiveTabId): CSSProperties => ({
-    flex: 1,
-    padding: '5px 6px',
-    fontSize: '0.73rem',
-    fontWeight: 600,
-    whiteSpace: 'nowrap',
-    border: 'none',
-    borderRadius: '6px',
-    cursor: 'pointer',
-    backgroundColor: activeTab === tab ? '#ffffff' : 'transparent',
-    color:
-      activeTab === tab
-        ? '#1d1d1f'
-        : isDark
-          ? '#cbd5e1'
-          : 'var(--mlt-text-muted)',
-    boxShadow: activeTab === tab ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
-    transition: 'all 0.15s ease',
-  })
-
   const buttonElement = (
-    <button
+    <ToolIconButton
       id={id}
-      type="button"
-      className={`mlt-icon-btn ${open ? 'active mlt-icon-btn-active' : ''} ${className}`.trim()}
+      compact={!isInAccordion}
+      light={!isDark}
+      active={open}
+      tooltip={resolvedTooltip}
+      tooltipSide={inNavigator ? 'right' : 'left'}
+      className={className}
       style={{
         width: buttonSize,
         height: buttonSize,
-        position: 'relative',
         ...(color ? { color } : {}),
         ...(!isStandalone ? style : {}),
       }}
       onClick={(e: MouseEvent<HTMLButtonElement>) =>
         setAnchorEl(anchorEl ? null : e.currentTarget)
       }
-      title={resolvedTooltip}
-      aria-label={resolvedTooltip}
     >
       {icon ?? <LayersIcon size={isInAccordion ? 18 : 16} />}
       {activeFeatureCount > 0 && (
         <span
-          className="mlt-button-badge"
-          style={{
-            position: 'absolute',
-            top: 2,
-            right: 2,
-            background:
-              activeDayNight && activeOverlayIds.length === 0
-                ? '#f5b400'
-                : '#2563eb',
-            color: '#ffffff',
-            fontSize: '9px',
-            width: 14,
-            height: 14,
-            borderRadius: '50%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontWeight: 700,
-            lineHeight: 1,
-          }}
+          className={cn(
+            'pointer-events-none absolute top-0.5 right-0.5 flex size-3.5 items-center justify-center rounded-full text-[9px] leading-none font-bold text-white shadow-xs',
+            activeDayNight && activeOverlayIds.length === 0
+              ? 'bg-[#f5b400]'
+              : 'bg-blue-600'
+          )}
         >
           {activeFeatureCount}
         </span>
       )}
-    </button>
+    </ToolIconButton>
   )
 
   const popoverContent = (
@@ -395,87 +365,67 @@ export function BasemapSwitcher({
       placement={popoverPlacement}
       backgroundColor={backgroundColor}
     >
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '10px',
-          minHeight: 0,
-          overflowY: 'auto',
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            paddingBottom: '4px',
-            borderBottom: '1px solid var(--mlt-border)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <LayersIcon size={16} style={{ color: '#2563eb' }} />
-            <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>
-              {resolvedTitle}
-            </span>
+      <div className="thin-scrollbar flex min-h-0 flex-col gap-2.5 overflow-y-auto">
+        <div className="flex items-center justify-between border-b border-border pb-1.5">
+          <div className="flex items-center gap-1.5">
+            <LayersIcon size={16} className="text-blue-500" />
+            <span className="text-[0.9rem] font-bold">{resolvedTitle}</span>
           </div>
-          <button
+          <Button
             type="button"
-            className="mlt-icon-btn"
-            style={{ width: 24, height: 24, padding: 0 }}
+            variant="ghost"
+            size="icon-xs"
+            className="size-6 p-0 text-muted-foreground hover:bg-white/12 hover:text-white"
             onClick={() => setAnchorEl(null)}
             title={t('mapTools.common.close')}
           >
             <CloseIcon size={14} />
-          </button>
+          </Button>
         </div>
 
         {(effectiveOverlays.length > 0 || hasOsmLayers) && (
-          <div
-            style={{
-              display: 'flex',
-              backgroundColor: isDark
-                ? 'rgba(255, 255, 255, 0.08)'
-                : 'rgba(0, 0, 0, 0.05)',
-              borderRadius: '8px',
-              padding: '2px',
-              gap: '2px',
-            }}
+          <Tabs
+            value={activeTab}
+            onValueChange={(v) => setActiveTab(v as ActiveTabId)}
           >
-            <button
-              type="button"
-              onClick={() => setActiveTab('layers')}
-              style={tabButtonStyle('layers')}
+            <TabsList
+              className={cn(
+                'flex h-auto w-full gap-0.5 rounded-lg border-0 p-0.5',
+                isDark ? 'bg-white/8' : 'bg-black/5'
+              )}
             >
-              {t('mapTools.basemap.baseMapsTab', {
-                count: effectiveLayers.length,
-              })}
-            </button>
-            {effectiveOverlays.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setActiveTab('overlays')}
-                style={tabButtonStyle('overlays')}
+              <TabsTrigger
+                value="layers"
+                className="flex-1 rounded-md px-1.5 py-1.5 text-[0.73rem] font-semibold data-[state=active]:bg-white data-[state=active]:text-slate-900 data-[state=active]:shadow-xs"
               >
-                {t('mapTools.basemap.overlaysTab', {
-                  active: activeOverlayIds.length,
-                  total: effectiveOverlays.length,
+                {t('mapTools.basemap.baseMapsTab', {
+                  count: effectiveLayers.length,
                 })}
-              </button>
-            )}
-            {hasOsmLayers && (
-              <button
-                type="button"
-                onClick={() => setActiveTab('osm-layers')}
-                style={tabButtonStyle('osm-layers')}
-              >
-                {t('mapTools.basemap.osmLayersTab', {
-                  visible: visibleOsmCount,
-                  total: localizedOsmItems.length,
-                })}
-              </button>
-            )}
-          </div>
+              </TabsTrigger>
+              {effectiveOverlays.length > 0 && (
+                <TabsTrigger
+                  value="overlays"
+                  className="flex-1 rounded-md px-1.5 py-1.5 text-[0.73rem] font-semibold data-[state=active]:bg-white data-[state=active]:text-slate-900 data-[state=active]:shadow-xs"
+                >
+                  {t('mapTools.basemap.overlaysTab', {
+                    active: activeOverlayIds.length,
+                    total: effectiveOverlays.length,
+                  })}
+                </TabsTrigger>
+              )}
+              {hasOsmLayers && (
+                <TabsTrigger
+                  value="osm-layers"
+                  className="flex-1 rounded-md px-1.5 py-1.5 text-[0.73rem] font-semibold data-[state=active]:bg-white data-[state=active]:text-slate-900 data-[state=active]:shadow-xs"
+                >
+                  {t('mapTools.basemap.osmLayersTab', {
+                    visible: visibleOsmCount,
+                    total: localizedOsmItems.length,
+                  })}
+                </TabsTrigger>
+              )}
+            </TabsList>
+          </Tabs>
         )}
 
         {(activeTab === 'layers' ||
@@ -526,13 +476,13 @@ export function BasemapSwitcher({
       <>
         <MapControlBox position={position ?? 'bottom-right'} margin={margin}>
           <div
-            className={`mlt-panel mlt-view-control ${isDark ? 'mlt-dark' : ''}`.trim()}
+            className={cn(
+              'flex w-fit flex-col items-center rounded-[10px] border p-1 backdrop-blur-xl',
+              isDark
+                ? 'border-white/14 text-slate-100 shadow-[0_6px_20px_rgba(0,0,0,0.36)]'
+                : 'border-white/45 bg-white/92 text-slate-900 shadow-[0_8px_30px_rgba(0,0,0,0.14)]'
+            )}
             style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              padding: '4px',
-              width: 'fit-content',
               ...(backgroundColor ? { background: backgroundColor } : {}),
               ...style,
             }}

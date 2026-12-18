@@ -1,6 +1,13 @@
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
 import type { Map as MapLibreMap } from 'maplibre-gl'
-import { isDarkColor } from '../../../shared/utils/color'
+import {
+  Button,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/shared/components/ui'
+import { cn } from '@/shared/lib/utils'
+import { isDarkColor } from '@/shared/utils/color'
 import { useMapInstance } from '../../core/MapInstanceContext'
 import { useAccordionContext } from '../context/AccordionContext'
 import type { ControlMargin, ControlPosition } from '../types/mapTools.types'
@@ -62,43 +69,65 @@ export function MapButton({
 
   const buttonSize = size ?? (isStandalone ? 32 : 36)
 
-  const buttonElement = (
-    <button
+  const rawButton = (
+    <Button
       id={id}
       type="button"
-      className={`mlt-icon-btn ${active ? 'active mlt-icon-btn-active' : ''} ${className}`.trim()}
+      variant="ghost"
+      size="icon"
+      className={cn(
+        'relative rounded-lg p-0 transition-all duration-150 hover:scale-105 active:scale-95',
+        !active &&
+          (isDark || isInAccordion
+            ? 'text-slate-200 hover:bg-white/10 hover:text-[#2e90fa]'
+            : 'text-slate-600 hover:bg-black/6 hover:text-primary'),
+        active &&
+          'bg-[#1d75d8] text-white shadow-[0_2px_10px_rgba(29,117,216,0.45)] hover:bg-[#1d75d8] hover:text-white',
+        className
+      )}
       style={{
         width: buttonSize,
         height: buttonSize,
-        position: 'relative',
         ...(color ? { color } : {}),
         ...(!isStandalone ? style : {}),
       }}
       onClick={handleClick}
-      title={effectiveTooltip}
       aria-label={effectiveTooltip}
       disabled={disabled}
     >
       {icon}
       {children}
       {label && !icon && !children && (
-        <span style={{ fontSize: '0.75rem', fontWeight: 600 }}>{label}</span>
+        <span className="text-xs font-semibold">{label}</span>
       )}
-      {badge !== undefined && <span className="mlt-button-badge">{badge}</span>}
-    </button>
+      {badge !== undefined && (
+        <span className="pointer-events-none absolute top-0.5 right-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-red-500 px-0.5 text-[0.62rem] leading-none font-bold text-white shadow-xs">
+          {badge}
+        </span>
+      )}
+    </Button>
+  )
+
+  const buttonElement = effectiveTooltip ? (
+    <Tooltip>
+      <TooltipTrigger asChild>{rawButton}</TooltipTrigger>
+      <TooltipContent>{effectiveTooltip}</TooltipContent>
+    </Tooltip>
+  ) : (
+    rawButton
   )
 
   if (isStandalone) {
     return (
       <MapControlBox position={position ?? 'bottom-right'} margin={margin}>
         <div
-          className={`mlt-panel mlt-view-control ${isDark ? 'mlt-dark' : ''}`.trim()}
+          className={cn(
+            'flex w-fit flex-col items-center rounded-[10px] border p-1 shadow-[0_6px_20px_rgba(0,0,0,0.36)] backdrop-blur-xl',
+            isDark
+              ? 'border-white/14 text-slate-100'
+              : 'border-white/45 bg-white/92 text-slate-900'
+          )}
           style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            padding: '4px',
-            width: 'fit-content',
             ...(backgroundColor ? { background: backgroundColor } : {}),
             ...style,
           }}
